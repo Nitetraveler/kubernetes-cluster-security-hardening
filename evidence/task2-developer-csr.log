@@ -1,0 +1,11 @@
+========== GENERATE PRIVATE KEY ==========
+========== GENERATE CSR ==========
+========== VERIFY CSR ==========
+Certificate request self-signature verify OK
+subject=CN = dev-alice, O = shop-devs
+========== VERIFY FILE PERMISSIONS ==========
+-rw------- 1 ubuntu ubuntu  920 Nov 26 18:12 certs/dev-alice.csr
+-rw------- 1 ubuntu ubuntu 1704 Nov 26 18:12 certs/dev-alice.key
+PASS: Developer private key generated
+PASS: Certificate request generated
+PASS: Task 2.2A completed

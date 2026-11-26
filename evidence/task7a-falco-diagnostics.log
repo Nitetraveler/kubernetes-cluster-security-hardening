@@ -1,0 +1,242 @@
+========== FALCO CONTAINER FAILURE DETAILS ==========
+{
+  "pod": "falco-kvq4h",
+  "container": "falco",
+  "ready": false,
+  "restarts": 5,
+  "state": {
+    "waiting": {
+      "message": "back-off 2m40s restarting failed container=falco pod=falco-kvq4h_falco(213aa94a-d612-4163-b6d6-517300860d78)",
+      "reason": "CrashLoopBackOff"
+    }
+  },
+  "lastState": {
+    "terminated": {
+      "containerID": "containerd://05b23a4b4349ddde1ef48d4f5ea523c1c8ee5f410b25ec7fd18010a926b16098",
+      "exitCode": 1,
+      "finishedAt": "2026-11-26T18:38:59Z",
+      "reason": "Error",
+      "startedAt": "2026-11-26T18:38:58Z"
+    }
+  }
+}
+{
+  "pod": "falco-kvq4h",
+  "container": "falcoctl-artifact-follow",
+  "ready": true,
+  "restarts": 0,
+  "state": {
+    "running": {
+      "startedAt": "2026-11-26T18:35:55Z"
+    }
+  },
+  "lastState": {}
+}
+{
+  "pod": "falco-s62hb",
+  "container": "falco",
+  "ready": false,
+  "restarts": 5,
+  "state": {
+    "waiting": {
+      "message": "back-off 2m40s restarting failed container=falco pod=falco-s62hb_falco(01d78217-fb70-4132-be0b-c13de28078ad)",
+      "reason": "CrashLoopBackOff"
+    }
+  },
+  "lastState": {
+    "terminated": {
+      "containerID": "containerd://657a9ddac9f17fde937c0a72ca174ab1aae4798d499ce25bbe5b6682154545a2",
+      "exitCode": 1,
+      "finishedAt": "2026-11-26T18:39:20Z",
+      "reason": "Error",
+      "startedAt": "2026-11-26T18:39:19Z"
+    }
+  }
+}
+{
+  "pod": "falco-s62hb",
+  "container": "falcoctl-artifact-follow",
+  "ready": true,
+  "restarts": 0,
+  "state": {
+    "running": {
+      "startedAt": "2026-11-26T18:35:53Z"
+    }
+  },
+  "lastState": {}
+}
+
+========== FALCO PREVIOUS CRASH LOGS ==========
+
+---------- falco-kvq4h ----------
+Thu Nov 26 18:38:58 2026: Falco version: 0.38.2 (x86_64)
+Thu Nov 26 18:38:58 2026: Falco initialized with configuration files:
+Thu Nov 26 18:38:58 2026:    /etc/falco/falco.yaml
+Thu Nov 26 18:38:58 2026: System info: Linux version 7.0.0-1014-aws (buildd@lcy02-amd64-100) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026
+Thu Nov 26 18:38:58 2026: Loading rules from file /etc/falco/falco_rules.yaml
+Thu Nov 26 18:38:58 2026: Loading rules from file /etc/falco/rules.d/shop-rules.yaml
+Thu Nov 26 18:38:58 2026: Hostname value has been overridden via environment variable to: secure-lab-worker
+Thu Nov 26 18:38:58 2026: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
+Thu Nov 26 18:38:58 2026: Starting health webserver with threadiness 2, listening on 0.0.0.0:8765
+Thu Nov 26 18:38:58 2026: Loaded event sources: syscall
+Thu Nov 26 18:38:58 2026: Enabled event sources: syscall
+Thu Nov 26 18:38:58 2026: Opening 'syscall' source with modern BPF probe.
+Thu Nov 26 18:38:58 2026: One ring buffer every '2' CPUs.
+Thu Nov 26 18:38:59 2026: An error occurred in an event source, forcing termination...
+Events detected: 0
+Rule counts by severity:
+Triggered rules by rule name:
+Error: Initialization issues during scap_init
+
+---------- falco-s62hb ----------
+Thu Nov 26 18:39:19 2026: Falco version: 0.38.2 (x86_64)
+Thu Nov 26 18:39:19 2026: Falco initialized with configuration files:
+Thu Nov 26 18:39:19 2026:    /etc/falco/falco.yaml
+Thu Nov 26 18:39:19 2026: System info: Linux version 7.0.0-1014-aws (buildd@lcy02-amd64-100) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026
+Thu Nov 26 18:39:19 2026: Loading rules from file /etc/falco/falco_rules.yaml
+Thu Nov 26 18:39:19 2026: Loading rules from file /etc/falco/rules.d/shop-rules.yaml
+Thu Nov 26 18:39:19 2026: Hostname value has been overridden via environment variable to: secure-lab-control-plane
+Thu Nov 26 18:39:19 2026: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
+Thu Nov 26 18:39:19 2026: Starting health webserver with threadiness 2, listening on 0.0.0.0:8765
+Thu Nov 26 18:39:19 2026: Loaded event sources: syscall
+Thu Nov 26 18:39:19 2026: Enabled event sources: syscall
+Thu Nov 26 18:39:19 2026: Opening 'syscall' source with modern BPF probe.
+Thu Nov 26 18:39:19 2026: One ring buffer every '2' CPUs.
+Thu Nov 26 18:39:20 2026: An error occurred in an event source, forcing termination...
+Events detected: 0
+Rule counts by severity:
+Triggered rules by rule name:
+Error: Initialization issues during scap_init
+
+========== FALCO CURRENT LOGS ==========
+Thu Nov 26 18:38:58 2026: Falco version: 0.38.2 (x86_64)
+Thu Nov 26 18:38:58 2026: Falco initialized with configuration files:
+Thu Nov 26 18:38:58 2026:    /etc/falco/falco.yaml
+Thu Nov 26 18:38:58 2026: System info: Linux version 7.0.0-1014-aws (buildd@lcy02-amd64-100) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026
+Thu Nov 26 18:38:58 2026: Loading rules from file /etc/falco/falco_rules.yaml
+Thu Nov 26 18:38:58 2026: Loading rules from file /etc/falco/rules.d/shop-rules.yaml
+Thu Nov 26 18:38:58 2026: Hostname value has been overridden via environment variable to: secure-lab-worker
+Thu Nov 26 18:38:58 2026: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
+Thu Nov 26 18:38:58 2026: Starting health webserver with threadiness 2, listening on 0.0.0.0:8765
+Thu Nov 26 18:38:58 2026: Loaded event sources: syscall
+Thu Nov 26 18:38:58 2026: Enabled event sources: syscall
+Thu Nov 26 18:38:58 2026: Opening 'syscall' source with modern BPF probe.
+Thu Nov 26 18:38:58 2026: One ring buffer every '2' CPUs.
+Thu Nov 26 18:38:59 2026: An error occurred in an event source, forcing termination...
+Events detected: 0
+Rule counts by severity:
+Triggered rules by rule name:
+Error: Initialization issues during scap_init
+Thu Nov 26 18:39:19 2026: Falco version: 0.38.2 (x86_64)
+Thu Nov 26 18:39:19 2026: Falco initialized with configuration files:
+Thu Nov 26 18:39:19 2026:    /etc/falco/falco.yaml
+Thu Nov 26 18:39:19 2026: System info: Linux version 7.0.0-1014-aws (buildd@lcy02-amd64-100) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026
+Thu Nov 26 18:39:19 2026: Loading rules from file /etc/falco/falco_rules.yaml
+Thu Nov 26 18:39:19 2026: Loading rules from file /etc/falco/rules.d/shop-rules.yaml
+Thu Nov 26 18:39:19 2026: Hostname value has been overridden via environment variable to: secure-lab-control-plane
+Thu Nov 26 18:39:19 2026: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
+Thu Nov 26 18:39:19 2026: Starting health webserver with threadiness 2, listening on 0.0.0.0:8765
+Thu Nov 26 18:39:19 2026: Loaded event sources: syscall
+Thu Nov 26 18:39:19 2026: Enabled event sources: syscall
+Thu Nov 26 18:39:19 2026: Opening 'syscall' source with modern BPF probe.
+Thu Nov 26 18:39:19 2026: One ring buffer every '2' CPUs.
+Thu Nov 26 18:39:20 2026: An error occurred in an event source, forcing termination...
+Events detected: 0
+Rule counts by severity:
+Triggered rules by rule name:
+Error: Initialization issues during scap_init
+
+========== FALCO RULE INSTALLATION LOGS ==========
+{"level":"INFO","msg":"Resolving dependencies ...","timestamp":"2026-11-26 18:35:44"}
+{"level":"INFO","msg":"Installing artifacts","refs":["ghcr.io/falcosecurity/rules/falco-rules:3"],"timestamp":"2026-11-26 18:35:44"}
+{"level":"INFO","msg":"Preparing to pull artifact","ref":"ghcr.io/falcosecurity/rules/falco-rules:3","timestamp":"2026-11-26 18:35:44"}
+{"level":"INFO","msg":"Pulling layer 8da145602705","timestamp":"2026-11-26 18:35:44"}
+{"level":"INFO","msg":"Pulling layer b3990bf0209c","timestamp":"2026-11-26 18:35:44"}
+{"level":"INFO","msg":"Pulling layer de2cd036fd7f","timestamp":"2026-11-26 18:35:44"}
+{"digest":"ghcr.io/falcosecurity/rules/falco-rules@sha256:de2cd036fd7f9bb87de5d62b36d0f35ff4fa8afbeb9a41aa9624e5f6f9a004e1","level":"INFO","msg":"Verifying signature for artifact","timestamp":"2026-11-26 18:35:44"}
+{"level":"INFO","msg":"Signature successfully verified!","timestamp":"2026-11-26 18:35:45"}
+{"file":"falco_rules.yaml.tar.gz","level":"INFO","msg":"Extracting and installing artifact","timestamp":"2026-11-26 18:35:45","type":"rulesfile"}
+{"digest":"sha256:de2cd036fd7f9bb87de5d62b36d0f35ff4fa8afbeb9a41aa9624e5f6f9a004e1","directory":"/rulesfiles","level":"INFO","msg":"Artifact successfully installed","name":"ghcr.io/falcosecurity/rules/falco-rules:3","timestamp":"2026-11-26 18:35:45","type":"rulesfile"}
+{"level":"INFO","msg":"Resolving dependencies ...","timestamp":"2026-11-26 18:35:43"}
+{"level":"INFO","msg":"Installing artifacts","refs":["ghcr.io/falcosecurity/rules/falco-rules:3"],"timestamp":"2026-11-26 18:35:43"}
+{"level":"INFO","msg":"Preparing to pull artifact","ref":"ghcr.io/falcosecurity/rules/falco-rules:3","timestamp":"2026-11-26 18:35:43"}
+{"level":"INFO","msg":"Pulling layer 8da145602705","timestamp":"2026-11-26 18:35:44"}
+{"level":"INFO","msg":"Pulling layer b3990bf0209c","timestamp":"2026-11-26 18:35:44"}
+{"level":"INFO","msg":"Pulling layer de2cd036fd7f","timestamp":"2026-11-26 18:35:44"}
+{"digest":"ghcr.io/falcosecurity/rules/falco-rules@sha256:de2cd036fd7f9bb87de5d62b36d0f35ff4fa8afbeb9a41aa9624e5f6f9a004e1","level":"INFO","msg":"Verifying signature for artifact","timestamp":"2026-11-26 18:35:44"}
+{"level":"INFO","msg":"Signature successfully verified!","timestamp":"2026-11-26 18:35:45"}
+{"file":"falco_rules.yaml.tar.gz","level":"INFO","msg":"Extracting and installing artifact","timestamp":"2026-11-26 18:35:45","type":"rulesfile"}
+{"digest":"sha256:de2cd036fd7f9bb87de5d62b36d0f35ff4fa8afbeb9a41aa9624e5f6f9a004e1","directory":"/rulesfiles","level":"INFO","msg":"Artifact successfully installed","name":"ghcr.io/falcosecurity/rules/falco-rules:3","timestamp":"2026-11-26 18:35:45","type":"rulesfile"}
+
+========== KERNEL COMPATIBILITY ==========
+Linux ip-172-31-10-229 7.0.0-1014-aws #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+-r--r--r-- 1 root root 6.9M Nov 26 17:15 /sys/kernel/btf/vmlinux
+
+========== NODE BTF ACCESS ==========
+---------- secure-lab-control-plane ----------
+-r--r--r-- 1 root root 6.9M Nov 26 18:40 /sys/kernel/btf/vmlinux
+---------- secure-lab-worker ----------
+-r--r--r-- 1 root root 6.9M Nov 26 18:40 /sys/kernel/btf/vmlinux
+
+========== FALCO EFFECTIVE CONFIGURATION ==========
+USER-SUPPLIED VALUES:
+customRules:
+  shop-rules.yaml: |-
+    - rule: Shop Package Manager In Container
+      desc: Detect package managers running inside containers
+      condition: >
+        spawned_process and container and
+        proc.name in (apk, apt, apt-get, dpkg, yum, dnf, pip, pip3)
+      output: >
+        Package manager launched in container
+        (user=%user.name cmd=%proc.cmdline ns=%k8s.ns.name
+        pod=%k8s.pod.name container=%container.name
+        image=%container.image.repository)
+      priority: WARNING
+      tags: [container, shop, mitre_persistence]
+driver:
+  kind: modern_ebpf
+resources:
+  limits:
+    memory: 768Mi
+  requests:
+    cpu: 100m
+    memory: 256Mi
+tty: true
+
+========== KERNEL ERROR MESSAGES ==========
+[Thu Nov 26 17:12:32 2026] systemd[1]: systemd 255.4-1ubuntu8.17 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+[Thu Nov 26 17:12:33 2026] systemd[1]: Listening on systemd-oomd.socket - Userspace Out-Of-Memory (OOM) Killer Socket.
+
+========== AVAILABLE FALCO VERSIONS ==========
+NAME                        	CHART VERSION	APP VERSION	DESCRIPTION                                       
+falcosecurity/falco         	9.2.2        	0.45.2     	Falco                                             
+falcosecurity/falco         	9.2.1        	0.45.1     	Falco                                             
+falcosecurity/falco         	9.2.0        	0.45.0     	Falco                                             
+falcosecurity/falco         	9.1.0        	0.44.1     	Falco                                             
+falcosecurity/falco         	9.0.0        	0.44.0     	Falco                                             
+falcosecurity/falco         	8.0.5        	0.43.1     	Falco                                             
+falcosecurity/falco         	8.0.4        	0.43.1     	Falco                                             
+falcosecurity/falco         	8.0.3        	0.43.1     	Falco                                             
+falcosecurity/falco         	8.0.2        	0.43.1     	Falco                                             
+falcosecurity/falco         	8.0.1        	0.43.0     	Falco                                             
+falcosecurity/falco         	8.0.0        	0.43.0     	Falco                                             
+falcosecurity/falco         	7.2.1        	0.42.1     	Falco                                             
+falcosecurity/falco         	7.2.0        	0.42.1     	Falco                                             
+falcosecurity/falco         	7.1.2        	0.42.1     	Falco                                             
+
+========== EXISTING CLUSTER HEALTH ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   66m   v1.30.0
+secure-lab-worker          Ready    <none>          66m   v1.30.0
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+api          1/1     1            1           24m
+rogue        1/1     1            1           24m
+storefront   1/1     1            1           5m54s
+web-client   1/1     1            1           24m
+NAME                        ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE   MESSAGE
+disallow-latest-tag         true        true         Enforce           True    18m   Ready
+require-requests-limits     true        true         Enforce           True    18m   Ready
+restrict-image-registries   true        true         Enforce           True    18m   Ready
+
+PASS: Diagnostic evidence collected

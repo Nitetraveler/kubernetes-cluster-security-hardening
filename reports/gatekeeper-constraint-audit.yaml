@@ -1,0 +1,78 @@
+apiVersion: constraints.gatekeeper.sh/v1beta1
+kind: K8sRequiredLabels
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"constraints.gatekeeper.sh/v1beta1","kind":"K8sRequiredLabels","metadata":{"annotations":{},"name":"ns-must-have-owner"},"spec":{"enforcementAction":"deny","match":{"kinds":[{"apiGroups":[""],"kinds":["Namespace"]}]},"parameters":{"labels":["owner"]}}}
+  creationTimestamp: "2026-11-26T18:19:29Z"
+  generation: 1
+  name: ns-must-have-owner
+  resourceVersion: "5374"
+  uid: 9362b065-902e-48a3-ab0b-8539c6920912
+spec:
+  enforcementAction: deny
+  match:
+    kinds:
+    - apiGroups:
+      - ""
+      kinds:
+      - Namespace
+  parameters:
+    labels:
+    - owner
+status:
+  auditTimestamp: "2026-11-26T18:20:18Z"
+  byPod:
+  - constraintUID: 9362b065-902e-48a3-ab0b-8539c6920912
+    enforced: true
+    id: gatekeeper-audit-78cdfcc9f9-5862r
+    observedGeneration: 1
+    operations:
+    - audit
+    - mutation-status
+    - status
+  - constraintUID: 9362b065-902e-48a3-ab0b-8539c6920912
+    enforced: true
+    id: gatekeeper-controller-manager-54657846d8-sph97
+    observedGeneration: 1
+    operations:
+    - mutation-webhook
+    - webhook
+  totalViolations: 6
+  violations:
+  - enforcementAction: deny
+    group: ""
+    kind: Namespace
+    message: 'you must provide labels: {"owner"}'
+    name: local-path-storage
+    version: v1
+  - enforcementAction: deny
+    group: ""
+    kind: Namespace
+    message: 'you must provide labels: {"owner"}'
+    name: kube-system
+    version: v1
+  - enforcementAction: deny
+    group: ""
+    kind: Namespace
+    message: 'you must provide labels: {"owner"}'
+    name: kube-public
+    version: v1
+  - enforcementAction: deny
+    group: ""
+    kind: Namespace
+    message: 'you must provide labels: {"owner"}'
+    name: kube-node-lease
+    version: v1
+  - enforcementAction: deny
+    group: ""
+    kind: Namespace
+    message: 'you must provide labels: {"owner"}'
+    name: gatekeeper-system
+    version: v1
+  - enforcementAction: deny
+    group: ""
+    kind: Namespace
+    message: 'you must provide labels: {"owner"}'
+    name: default
+    version: v1

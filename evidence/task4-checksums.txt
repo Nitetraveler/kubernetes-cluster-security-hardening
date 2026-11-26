@@ -1,0 +1,3 @@
+6d8f2a77b46b6c29d1a4da3c9e92f7d39b251c513028a069c91249375a269d35  manifests/netpol-default-deny.yaml
+8da12fd7e69076677162a9f2c5d0569d828ebc5a5f9939395c0f02a0df2fb657  manifests/netpol-allow.yaml
+a3d7d625f70f0011a1e051b8f875c5d96bf3e8050b334b539ee19af8acbb30b3  reports/networkpolicies-effective.yaml

@@ -1,0 +1,40 @@
+== Task 1: cluster foundation ==
+PASS  both nodes Ready
+PASS  calico-node running
+PASS  apiserver --profiling=false
+PASS  audit log being written
+== Task 2: identity and RBAC ==
+PASS  secret encrypted in etcd
+PASS  alice can list pods
+PASS  alice cannot get secrets
+PASS  ci-deployer can patch deploy
+PASS  ci-deployer cannot delete
+PASS  ci-deployer no secrets
+== Task 3: pod security ==
+PASS  shop enforces restricted
+PASS  insecure pod rejected
+PASS  api/web-client/rogue ready
+PASS  kubesec score api >= 5
+== Task 4: network policies ==
+PASS  web -> api allowed
+PASS  rogue -> api blocked
+PASS  egress to internet blocked
+PASS  DNS still works
+== Task 5: admission control ==
+PASS  gatekeeper removed
+PASS  kyverno policy disallow-latest-tag ready
+PASS  kyverno policy require-requests-limits ready
+PASS  kyverno policy restrict-image-registries ready
+PASS  busybox deployment denied
+== Task 6: supply chain ==
+PASS  registry running
+PASS  signed digest verifies
+PASS  tampered image fails
+PASS  storefront running
+== Task 7: runtime and audit ==
+PASS  falco daemonset ready
+PASS  custom falco rule fired
+PASS  exec recorded in audit log
+PASS  no secret values in audit log
+
+Result: 31 passed, 0 failed

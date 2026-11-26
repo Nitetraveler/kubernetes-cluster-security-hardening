@@ -1,0 +1,99 @@
+========== VERIFY HTTPS REGISTRY ==========
+true
+
+========== PRESERVE EXISTING DNS EVIDENCE ==========
+PASS: TLS registry DNS configuration generated
+configmap/coredns patched
+
+========== WAIT FOR TLS DNS PROPAGATION ==========
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+Non-authoritative answer:
+Name:	lab-registry-tls
+Address: 172.18.0.5
+
+Non-authoritative answer:
+Name:	lab-registry-tls
+Address: fc00:f853:ccd:e793::5
+
+PASS: TLS registry DNS resolution
+
+========== CONFIGURE CONTAINERD CERTIFICATE TRUST ==========
+---------- secure-lab-control-plane ----------
+Image is up to date for sha256:b75196db7026967153c9b2e782b617b73cd923e879a13fa6cdf8f37e28227bd0
+PASS: Trusted TLS image pull from secure-lab-control-plane
+---------- secure-lab-worker ----------
+Image is up to date for sha256:b75196db7026967153c9b2e782b617b73cd923e879a13fa6cdf8f37e28227bd0
+PASS: Trusted TLS image pull from secure-lab-worker
+
+========== CREATE KYVERNO PUBLIC CERTIFICATE CONFIGMAP ==========
+configmap/lab-registry-ca created
+
+========== PREPARE KYVERNO TRUST PATCH ==========
+PASS: Certificate trust patch generated
+PASS: Strict registry setting restored in patch
+
+========== APPLY KYVERNO CERTIFICATE TRUST ==========
+deployment.apps/kyverno-admission-controller patched
+Waiting for deployment spec update to be observed...
+Waiting for deployment "kyverno-admission-controller" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "kyverno-admission-controller" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "kyverno-admission-controller" rollout to finish: 1 old replicas are pending termination...
+deployment "kyverno-admission-controller" successfully rolled out
+
+========== VERIFY STRICT REGISTRY SECURITY ==========
+true
+PASS: Strict registry configuration restored
+
+========== PREPARE TLS SIGNATURE POLICY ==========
+PASS: policies/tests/challenge/challenge-signed-tls.json
+PASS: policies/tests/challenge/challenge-unsigned-tls.json
+clusterpolicy.kyverno.io/verify-shop-images configured (server dry run)
+clusterpolicy.kyverno.io/restrict-image-registries configured (server dry run)
+clusterpolicy.kyverno.io/restrict-image-registries configured
+clusterpolicy.kyverno.io/verify-shop-images configured
+clusterpolicy.kyverno.io/verify-shop-images condition met
+
+========== TEST TRUSTED SIGNED IMAGE ADMISSION ==========
+Signed TLS admission exit code: 0
+PASS: Signed image admitted over trusted HTTPS
+
+========== VERIFY SIGNED DIGEST MUTATION ==========
+true
+PASS: Exact signed digest verified
+
+========== VERIFY EXISTING LAB HEALTH ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   84m   v1.30.0
+secure-lab-worker          Ready    <none>          83m   v1.30.0
+ok
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+api          1/1     1            1           41m
+rogue        1/1     1            1           41m
+storefront   1/1     1            1           23m
+web-client   1/1     1            1           41m
+NAME                        ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE     MESSAGE
+disallow-latest-tag         true        true         Enforce           True    35m     Ready
+require-requests-limits     true        true         Enforce           True    35m     Ready
+restrict-image-registries   true        true         Enforce           True    35m     Ready
+verify-shop-images          true        false        Enforce           True    5m12s   Ready
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   2         2         2       2            2           <none>          13m
+PASS: Existing application connectivity preserved
+
+========== VERIFY PREVIOUS EVIDENCE ==========
+PASS: evidence/task5-checksums.txt
+PASS: evidence/task6b-checksums.txt
+PASS: evidence/task7a-checksums.txt
+PASS: evidence/task7b-audit-checksums.txt
+PASS: evidence/challenge-dns-checksums.txt
+
+========== TLS TRUST FINAL RESULT ==========
+PASS: Internal TLS registry DNS
+PASS: Trusted image pulls from both nodes
+PASS: Kyverno certificate trust configured
+PASS: Strict registry security restored
+PASS: Signed image admission
+PASS: Verified digest mutation
+PASS: Previous evidence preserved

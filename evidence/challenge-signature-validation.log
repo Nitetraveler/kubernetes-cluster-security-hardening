@@ -1,0 +1,188 @@
+========== VERIFY CHALLENGE PREFLIGHT ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   78m   v1.30.0
+secure-lab-worker          Ready    <none>          78m   v1.30.0
+ok
+PASS: Previous evidence preserved
+
+========== CONFIGURE POLICY-LEVEL HTTP REGISTRY ==========
+PASS: Scoped HTTP registry access configured
+clusterpolicy.kyverno.io/verify-shop-images created (server dry run)
+
+========== ACTIVATE REGISTRY ALLOWLIST ==========
+clusterpolicy.kyverno.io/restrict-image-registries configured
+clusterpolicy.kyverno.io/restrict-image-registries condition met
+
+========== ACTIVATE SIGNATURE VERIFICATION ==========
+clusterpolicy.kyverno.io/verify-shop-images created
+clusterpolicy.kyverno.io/verify-shop-images condition met
+NAME                        ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE   MESSAGE
+disallow-latest-tag         true        true         Enforce           True    30m   Ready
+require-requests-limits     true        true         Enforce           True    30m   Ready
+restrict-image-registries   true        true         Enforce           True    30m   Ready
+verify-shop-images          true        false        Enforce           True    0s    Ready
+
+========== VERIFY ENFORCEMENT SETTINGS ==========
+true
+PASS: Signature enforcement configuration verified
+
+========== PREPARE SIGNED AND UNSIGNED TESTS ==========
+PASS: policies/tests/challenge/challenge-signed.json
+PASS: policies/tests/challenge/challenge-unsigned.json
+
+========== VERIFY POLICY AUTOGENERATION ==========
+[
+  {
+    "exclude": {
+      "resources": {}
+    },
+    "generate": {
+      "clone": {},
+      "cloneList": {}
+    },
+    "match": {
+      "any": [
+        {
+          "resources": {
+            "kinds": [
+              "DaemonSet",
+              "Deployment",
+              "Job",
+              "ReplicaSet",
+              "ReplicationController",
+              "StatefulSet"
+            ],
+            "namespaces": [
+              "shop"
+            ]
+          }
+        }
+      ],
+      "resources": {}
+    },
+    "mutate": {},
+    "name": "autogen-verify-storefront-signature",
+    "skipBackgroundRequests": true,
+    "validate": {},
+    "verifyImages": [
+      {
+        "attestors": [
+          {
+            "count": 1,
+            "entries": [
+              {
+                "keys": {
+                  "ctlog": {
+                    "ignoreSCT": true
+                  },
+                  "publicKeys": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAENYQYU+glCe/tu2e8okYpKqfTGTQD\nLJjOK1fZ0oMMkAiUbkvbSgqHDRDZhvBMt/8G0qMHP3MJgjv0N03Mic2+VA==\n-----END PUBLIC KEY-----",
+                  "rekor": {
+                    "ignoreTlog": true,
+                    "url": ""
+                  },
+                  "signatureAlgorithm": "sha256"
+                }
+              }
+            ]
+          }
+        ],
+        "imageReferences": [
+          "lab-registry:5000/*"
+        ],
+        "imageRegistryCredentials": {
+          "allowInsecureRegistry": true
+        },
+        "mutateDigest": true,
+        "required": true,
+        "type": "Cosign",
+        "useCache": true,
+        "verifyDigest": true
+      }
+    ]
+  },
+  {
+    "exclude": {
+      "resources": {}
+    },
+    "generate": {
+      "clone": {},
+      "cloneList": {}
+    },
+    "match": {
+      "any": [
+        {
+          "resources": {
+            "kinds": [
+              "CronJob"
+            ],
+            "namespaces": [
+              "shop"
+            ]
+          }
+        }
+      ],
+      "resources": {}
+    },
+    "mutate": {},
+    "name": "autogen-cronjob-verify-storefront-signature",
+    "skipBackgroundRequests": true,
+    "validate": {},
+    "verifyImages": [
+      {
+        "attestors": [
+          {
+            "count": 1,
+            "entries": [
+              {
+                "keys": {
+                  "ctlog": {
+                    "ignoreSCT": true
+                  },
+                  "publicKeys": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAENYQYU+glCe/tu2e8okYpKqfTGTQD\nLJjOK1fZ0oMMkAiUbkvbSgqHDRDZhvBMt/8G0qMHP3MJgjv0N03Mic2+VA==\n-----END PUBLIC KEY-----",
+                  "rekor": {
+                    "ignoreTlog": true,
+                    "url": ""
+                  },
+                  "signatureAlgorithm": "sha256"
+                }
+              }
+            ]
+          }
+        ],
+        "imageReferences": [
+          "lab-registry:5000/*"
+        ],
+        "imageRegistryCredentials": {
+          "allowInsecureRegistry": true
+        },
+        "mutateDigest": true,
+        "required": true,
+        "type": "Cosign",
+        "useCache": true,
+        "verifyDigest": true
+      }
+    ]
+  }
+]
+
+========== TEST SIGNED IMAGE ADMISSION ==========
+Error from server: error when creating "policies/tests/challenge/challenge-signed.json": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Deployment/shop/challenge-signed was blocked due to the following policies 
+
+verify-shop-images:
+  autogen-verify-storefront-signature: 'failed to verify image lab-registry:5000/shop-web:1.0.0:
+    .attestors[0].entries[0].keys: Get "https://lab-registry:5000/v2/": http: server
+    gave HTTP response to HTTPS client'
+Signed admission exit code: 1
+FAIL: Signed image admission requires diagnosis
+2026-11-26T18:52:17Z	INFO	setup.cluster-policy	logging/controller.go:59	resource updated	{"type": "ClusterPolicy", "name": "restrict-image-registries"}
+2026-11-26T18:52:18Z	INFO	setup.cluster-policy	logging/controller.go:45	resource added	{"type": "ClusterPolicy", "name": "verify-shop-images"}
+2026-11-26T18:52:29Z	INFO	engine.verify	internal/imageverifier.go:129	missing image metadata in annotation	{"policy.name": "verify-shop-images", "policy.namespace": "", "policy.apply": "All", "new.kind": "Deployment", "new.namespace": "shop", "new.name": "challenge-signed", "rule.name": "autogen-verify-storefront-signature", "key": "kyverno.io/verify-images"}
+2026-11-26T18:52:29Z	INFO	engine.verify	internal/imageverifier.go:279	cache entry not found	{"policy.name": "verify-shop-images", "policy.namespace": "", "policy.apply": "All", "new.kind": "Deployment", "new.namespace": "shop", "new.name": "challenge-signed", "rule.name": "autogen-verify-storefront-signature", "namespace": "", "policy": "verify-shop-images", "ruleName": "autogen-verify-storefront-signature", "imageRef": "lab-registry:5000/shop-web:1.0.0"}
+2026-11-26T18:52:29Z	INFO	engine.verify	internal/imageverifier.go:335	verifying image signatures	{"policy.name": "verify-shop-images", "policy.namespace": "", "policy.apply": "All", "new.kind": "Deployment", "new.namespace": "shop", "new.name": "challenge-signed", "rule.name": "autogen-verify-storefront-signature", "image": "lab-registry:5000/shop-web:1.0.0", "attestors": 1, "attestations": 0}
+2026-11-26T18:52:29Z	INFO	cosign	cosign/cosign.go:67	image verification failed	{"error": "Get \"https://lab-registry:5000/v2/\": http: server gave HTTP response to HTTPS client"}
+2026-11-26T18:52:29Z	INFO	engine.verify	internal/imageverifier.go:526	image attestors verification failed	{"policy.name": "verify-shop-images", "policy.namespace": "", "policy.apply": "All", "new.kind": "Deployment", "new.namespace": "shop", "new.name": "challenge-signed", "rule.name": "autogen-verify-storefront-signature", "verifiedCount": 0, "requiredCount": 1, "errors": ".attestors[0].entries[0].keys: Get \"https://lab-registry:5000/v2/\": http: server gave HTTP response to HTTPS client"}
+2026-11-26T18:52:29Z	ERROR	engine.verify	internal/imageverifier.go:379	failed to verify image	{"policy.name": "verify-shop-images", "policy.namespace": "", "policy.apply": "All", "new.kind": "Deployment", "new.namespace": "shop", "new.name": "challenge-signed", "rule.name": "autogen-verify-storefront-signature", "error": ".attestors[0].entries[0].keys: Get \"https://lab-registry:5000/v2/\": http: server gave HTTP response to HTTPS client"}
+2026-11-26T18:52:29Z	INFO	webhooks.resource.mutate	utils/block.go:29	blocking admission request	{"gvk": "apps/v1, Kind=Deployment", "gvr": {"group":"apps","version":"v1","resource":"deployments"}, "namespace": "shop", "name": "challenge-signed", "operation": "CREATE", "uid": "f98e2b3e-7638-41a9-a3db-6efdad3c519e", "user": {"username":"kubernetes-admin","groups":["kubeadm:cluster-admins","system:authenticated"]}, "roles": [], "clusterroles": ["cluster-admin", "system:basic-user", "system:discovery", "system:public-info-viewer"], "resource.gvk": "apps/v1, Kind=Deployment", "kind": "Deployment", "URLParams": "", "policy": "verify-shop-images"}
+2026-11-26T18:52:29Z	ERROR	webhooks.resource.mutate	resource/handlers.go:213	image verification failed	{"gvk": "apps/v1, Kind=Deployment", "gvr": {"group":"apps","version":"v1","resource":"deployments"}, "namespace": "shop", "name": "challenge-signed", "operation": "CREATE", "uid": "f98e2b3e-7638-41a9-a3db-6efdad3c519e", "user": {"username":"kubernetes-admin","groups":["kubeadm:cluster-admins","system:authenticated"]}, "roles": [], "clusterroles": ["cluster-admin", "system:basic-user", "system:discovery", "system:public-info-viewer"], "resource.gvk": "apps/v1, Kind=Deployment", "kind": "Deployment", "URLParams": "", "error": "\n\nresource Deployment/shop/challenge-signed was blocked due to the following policies \n\nverify-shop-images:\n  autogen-verify-storefront-signature: 'failed to verify image lab-registry:5000/shop-web:1.0.0:\n    .attestors[0].entries[0].keys: Get \"https://lab-registry:5000/v2/\": http: server\n    gave HTTP response to HTTPS client'\n"}

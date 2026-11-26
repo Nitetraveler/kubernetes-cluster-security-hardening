@@ -1,0 +1,106 @@
+========== VERIFY OFFICIAL VALIDATION ==========
+Result: 31 passed, 0 failed
+validate.sh: OK
+evidence/official-validation.log: OK
+
+========== CREATE CHALLENGE VALIDATION SCRIPT ==========
+
+========== EXECUTE CHALLENGE-AWARE VALIDATION ==========
+========== CHECK 1: CLUSTER HEALTH ==========
+true
+PASS: Cluster healthy
+
+========== CHECK 2: TRUSTED REGISTRY ==========
+true
+PASS: Trusted HTTPS registry
+
+========== CHECK 3: STRICT KYVERNO SECURITY ==========
+true
+PASS: Global insecure registry disabled
+
+========== CHECK 4: SIGNATURE POLICY ==========
+true
+PASS: Mandatory signature enforcement
+
+========== CHECK 5: SIGNED ADMISSION ==========
+true
+PASS: Signed image admitted and digest pinned
+
+========== CHECK 6: UNSIGNED ADMISSION ==========
+Error from server: error when creating "policies/tests/challenge/challenge-unsigned-tls.json": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Deployment/shop/challenge-unsigned was blocked due to the following policies 
+
+verify-shop-images:
+  autogen-verify-storefront-signature: 'failed to verify image lab-registry-tls:5443/shop-web:1.0.1:
+    .attestors[0].entries[0].keys: no signatures found'
+PASS: Unsigned image rejected cryptographically
+
+========== CHECK 7: SIGNED RUNTIME ==========
+deployment "challenge-signed" successfully rolled out
+true
+PASS: Signed workload running
+
+========== CHECK 8: APPLICATION FUNCTION ==========
+PASS: Non-root signed application operational
+
+========== CHECK 9: ORIGINAL WORKLOADS ==========
+deployment "api" successfully rolled out
+deployment "web-client" successfully rolled out
+deployment "rogue" successfully rolled out
+deployment "storefront" successfully rolled out
+PASS: Original workloads preserved
+
+========== CHECK 10: EVIDENCE INTEGRITY ==========
+PASS: evidence/challenge-dns-checksums.txt
+PASS: evidence/challenge-final-checksums.txt
+PASS: evidence/cis-benchmark-checksums.txt
+PASS: evidence/official-validation-checksums.txt
+PASS: evidence/task3-checksums.txt
+PASS: evidence/task4-checksums.txt
+PASS: evidence/task5-checksums.txt
+PASS: evidence/task6a-checksums.txt
+PASS: evidence/task6b-checksums.txt
+PASS: evidence/task7a-checksums.txt
+PASS: evidence/task7b-audit-checksums.txt
+PASS: evidence/task7b-runtime-checksums.txt
+
+Challenge-aware result: 10 passed, 0 failed
+
+========== REVIEW REGISTRY ALIASES ==========
+{
+  "spec": {
+    "containers": [
+      {
+        "image": "localhost:5001/* | nginxinc/* | curlimages/* | lab-registry-tls:5443/*"
+      }
+    ]
+  }
+}
+[
+  "lab-registry-tls:5443/*"
+]
+
+========== PROJECT STORAGE INVENTORY ==========
+4.0K	./docs
+4.0K	./scripts
+20K	./falco
+32K	./certs
+36K	./supply-chain
+44K	./manifests
+76K	./policies
+328K	./cluster
+588K	./evidence
+1.6M	./reports
+371M	./bin
+415M	.
+
+========== LARGE FILE INVENTORY ==========
+162173112 bytes ./bin/trivy
+104977672 bytes ./bin/cosign
+52445336 bytes ./bin/helm
+51454104 bytes ./bin/kubectl
+43247220 bytes ./audit.log
+11407360 bytes ./bin/kubesec
+
+PASS: Consolidated validation phase completed

@@ -1,0 +1,5 @@
+server = "https://lab-registry-tls:5443"
+
+[host."https://lab-registry-tls:5443"]
+  capabilities = ["pull", "resolve"]
+  ca = "/etc/containerd/certs.d/lab-registry-tls:5443/ca.crt"

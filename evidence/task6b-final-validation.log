@@ -1,0 +1,301 @@
+========== 6.4: VERIFY SECURITY GATE EVIDENCE ==========
+supply-chain/shop-web/index.html: OK
+supply-chain/shop-web/Dockerfile: OK
+supply-chain/ci-gate.sh: OK
+reports/trivy-nginx-legacy.json: OK
+reports/trivy-nginx-hardened.json: OK
+reports/image-vulnerability-summary.json: OK
+reports/ci-gate-legacy.log: OK
+reports/ci-gate-storefront-before.log: OK
+reports/ci-gate-storefront.log: OK
+reports/Dockerfile.storefront-before: OK
+reports/trivy-storefront-gate.json: OK
+reports/storefront-remediation-summary.json: OK
+true
+PASS: Validated storefront ready for signing
+
+========== START LOCAL REGISTRY ==========
+027cb832b5c3cb7389d016e98df46728f8946ef47e49ddfc5b72a5718d08b85b
+curl: (56) Recv failure: Connection reset by peer
+{}
+PASS: Local registry operational
+
+========== PUSH VALIDATED STOREFRONT ==========
+The push refers to repository [localhost:5001/shop-web]
+6dd180aa0402: Pushed
+44136fa355b3: Pushed
+576fe098e846: Pushed
+945f5aaec3d7: Pushed
+048c29a61317: Pushed
+f79056b7935e: Pushed
+beacd715fa1b: Waiting
+063bed3539b1: Waiting
+8f7ead5f2dc0: Pushed
+f18232174bc9: Pushed
+513bae533eb2: Pushed
+063bed3539b1: Pushed
+b16687ec2b7b: Pushed
+beacd715fa1b: Pushed
+400c1de759f4: Pushed
+1.0.0: digest: sha256:e378331f93fbdcbe9b57f341efa7a4897aecffcf7aa842fe6d7a3693b80267e8 size: 856
+Immutable image reference: localhost:5001/shop-web@sha256:e378331f93fbdcbe9b57f341efa7a4897aecffcf7aa842fe6d7a3693b80267e8
+{"repositories":["shop-web"]}
+true
+PASS 1/4: Registry contains shop-web
+
+========== 6.5: GENERATE COSIGN KEY PAIR ==========
+Private key written to supply-chain/cosign.key
+Public key written to supply-chain/cosign.pub
+PASS: Signing key pair available
+
+========== SIGN IMMUTABLE IMAGE DIGEST ==========
+Pushing signature to: localhost:5001/shop-web
+
+========== VERIFY SIGNED IMAGE ==========
+WARNING: Skipping tlog verification is an insecure practice that lacks of transparency and auditability verification for the signature.
+
+Verification for localhost:5001/shop-web@sha256:e378331f93fbdcbe9b57f341efa7a4897aecffcf7aa842fe6d7a3693b80267e8 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - The signatures were verified against the specified public key
+true
+true
+PASS 2/4: Signed image cryptographically verified
+
+========== VERIFY REGISTRY SIGNATURE ARTIFACT ==========
+{"name":"shop-web","tags":["sha256-e378331f93fbdcbe9b57f341efa7a4897aecffcf7aa842fe6d7a3693b80267e8.sig","1.0.0"]}
+true
+PASS: Signature artifact exists
+
+========== 6.6: BUILD MODIFIED UNSIGNED IMAGE ==========
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 212B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/nginxinc/nginx-unprivileged:1.27-alpine
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 132B done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/nginxinc/nginx-unprivileged:1.27-alpine@sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0
+#5 resolve docker.io/nginxinc/nginx-unprivileged:1.27-alpine@sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0 0.0s done
+#5 DONE 0.2s
+
+#5 [1/3] FROM docker.io/nginxinc/nginx-unprivileged:1.27-alpine@sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0
+#5 extracting sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870
+#5 extracting sha256:f18232174bc91741fdf3da96d85011092101a032a93a388b79e99e69c2d5c870 0.2s done
+#5 extracting sha256:576fe098e8467d48ff489eb63f411a74b9e3769957a5c26462c4468a731c3e3d
+#5 extracting sha256:576fe098e8467d48ff489eb63f411a74b9e3769957a5c26462c4468a731c3e3d 0.1s done
+#5 DONE 0.5s
+
+#5 [1/3] FROM docker.io/nginxinc/nginx-unprivileged:1.27-alpine@sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0
+#5 extracting sha256:945f5aaec3d7649d815440e6030ec4e4f562488ee50fa779a69f920cab3c5871 0.0s done
+#5 extracting sha256:513bae533eb237e219e2d3412e0dbb9cd94c25b2b84530b5131fda9512c0e773 0.0s done
+#5 extracting sha256:048c29a613179205d158f722a495c6b3bbd77439864c075ea5db2d42331d1dcc 0.0s done
+#5 extracting sha256:8f7ead5f2dc0fb85f6d6b3c81284ccd4b80b783030d202a18ba5ccc5ee98f451 0.0s done
+#5 extracting sha256:b16687ec2b7bf8ddce81f21d836d6f9821f1b864f3e8e7fad1734d8295cb4a12 0.0s done
+#5 DONE 0.7s
+
+#5 [1/3] FROM docker.io/nginxinc/nginx-unprivileged:1.27-alpine@sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0
+#5 extracting sha256:f79056b7935ee1a11822640a4e32333a6fccfc86efddab21fd6d7300edf2d054 0.0s done
+#5 extracting sha256:400c1de759f415b6b2a0ba96bcef3e516f26171d5930757dcddc3d6971bf3e81
+#5 extracting sha256:400c1de759f415b6b2a0ba96bcef3e516f26171d5930757dcddc3d6971bf3e81 0.7s done
+#5 DONE 1.4s
+
+#6 [2/3] RUN apk upgrade --no-cache
+#6 0.342 fetch https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/APKINDEX.tar.gz
+#6 0.445 fetch https://dl-cdn.alpinelinux.org/alpine/v3.21/community/x86_64/APKINDEX.tar.gz
+#6 0.968 Upgrading critical system libraries and apk-tools:
+#6 0.968 (1/1) Upgrading apk-tools (2.14.6-r3 -> 2.14.13-r0)
+#6 0.976 Executing busybox-1.37.0-r12.trigger
+#6 1.091 Continuing the upgrade transaction with new apk-tools:
+#6 1.099 fetch https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/APKINDEX.tar.gz
+#6 1.191 fetch https://dl-cdn.alpinelinux.org/alpine/v3.21/community/x86_64/APKINDEX.tar.gz
+#6 1.630 (1/26) Upgrading musl (1.2.5-r9 -> 1.2.5-r12)
+#6 1.642 (2/26) Upgrading busybox (1.37.0-r12 -> 1.37.0-r14)
+#6 1.657 Executing busybox-1.37.0-r14.post-upgrade
+#6 1.697 (3/26) Upgrading busybox-binsh (1.37.0-r12 -> 1.37.0-r14)
+#6 1.703 (4/26) Upgrading alpine-release (3.21.3-r0 -> 3.21.10-r0)
+#6 1.707 (5/26) Upgrading ca-certificates-bundle (20241121-r1 -> 20261020-r0)
+#6 1.717 (6/26) Upgrading libcrypto3 (3.3.3-r0 -> 3.3.7-r2)
+#6 1.759 (7/26) Upgrading libssl3 (3.3.3-r0 -> 3.3.7-r2)
+#6 1.774 (8/26) Upgrading ssl_client (1.37.0-r12 -> 1.37.0-r14)
+#6 1.777 (9/26) Upgrading zlib (1.3.1-r2 -> 1.4-r0)
+#6 1.781 (10/26) Upgrading ca-certificates (20241121-r1 -> 20261020-r0)
+#6 1.798 (11/26) Upgrading brotli-libs (1.1.0-r2 -> 1.1.1-r0)
+#6 1.810 (12/26) Upgrading c-ares (1.34.5-r0 -> 1.34.9-r0)
+#6 1.815 (13/26) Upgrading nghttp2-libs (1.64.0-r0 -> 1.69.0-r0)
+#6 1.820 (14/26) Upgrading zstd-libs (1.5.6-r2 -> 1.6.0-r1)
+#6 1.830 (15/26) Upgrading libcurl (8.12.1-r1 -> 8.14.1-r3)
+#6 1.844 (16/26) Upgrading curl (8.12.1-r1 -> 8.14.1-r3)
+#6 1.849 (17/26) Upgrading musl-utils (1.2.5-r9 -> 1.2.5-r12)
+#6 1.853 (18/26) Upgrading pcre2 (10.43-r0 -> 10.43-r1)
+#6 1.865 (19/26) Upgrading libxpm (3.5.17-r0 -> 3.5.19-r0)
+#6 1.871 (20/26) Upgrading libexpat (2.7.0-r0 -> 2.11.0-r0)
+#6 1.876 (21/26) Upgrading libpng (1.6.47-r0 -> 1.6.59-r0)
+#6 1.881 (22/26) Upgrading tiff (4.7.0-r0 -> 4.7.2-r0)
+#6 1.890 (23/26) Upgrading xz-libs (5.6.3-r1 -> 5.8.4-r0)
+#6 1.897 (24/26) Upgrading libxml2 (2.13.4-r6 -> 2.13.9-r1)
+#6 1.912 (25/26) Upgrading libxslt (1.1.42-r2 -> 1.1.42-r3)
+#6 1.925 (26/26) Upgrading tzdata (2025b-r0 -> 2026f-r0)
+#6 1.994 Executing busybox-1.37.0-r14.trigger
+#6 2.001 Executing ca-certificates-20261020-r0.trigger
+#6 2.046 OK: 45 MiB in 68 packages
+#6 DONE 2.4s
+
+#7 [3/3] COPY --chown=101:101 index.html /usr/share/nginx/html/index.html
+#7 DONE 0.1s
+
+#8 exporting to image
+#8 exporting layers
+#8 exporting layers 2.3s done
+#8 exporting manifest sha256:38d410c5ca4ffa1f3ab2b3d3e3d5658bc8a77c0e883b36070964288c6dbf1277 0.0s done
+#8 exporting config sha256:765f358eab1bbb9424eb5e282a970e9412e3853c2ddebca3e0517c4b39b137b6 0.0s done
+#8 exporting attestation manifest sha256:21a66fbc1f1ec4aa7c93b567c08bdee6667db289053dec68e555f05e07862d3c 0.0s done
+#8 exporting manifest list sha256:6edf82f18d1ac25a285d2ac0e1febd7fdf6ab1d2bed57b2e063cb270ee255fa4
+#8 exporting manifest list sha256:6edf82f18d1ac25a285d2ac0e1febd7fdf6ab1d2bed57b2e063cb270ee255fa4 0.2s done
+#8 naming to localhost:5001/shop-web:1.0.1
+#8 naming to localhost:5001/shop-web:1.0.1 done
+#8 unpacking to localhost:5001/shop-web:1.0.1
+#8 unpacking to localhost:5001/shop-web:1.0.1 0.3s done
+#8 DONE 2.9s
+The push refers to repository [localhost:5001/shop-web]
+513bae533eb2: Layer already exists
+b16687ec2b7b: Layer already exists
+f79056b7935e: Layer already exists
+400c1de759f4: Layer already exists
+27a3d3c1726e: Pushed
+44136fa355b3: Already exists
+f18232174bc9: Layer already exists
+945f5aaec3d7: Layer already exists
+048c29a61317: Layer already exists
+8f7ead5f2dc0: Layer already exists
+576fe098e846: Layer already exists
+e7c4be8a253c: Pushed
+33bcda78a42e: Pushed
+1.0.1: digest: sha256:6edf82f18d1ac25a285d2ac0e1febd7fdf6ab1d2bed57b2e063cb270ee255fa4 size: 856
+PASS: Modified image has a different digest
+
+========== VERIFY UNSIGNED IMAGE IS REJECTED ==========
+WARNING: Skipping tlog verification is an insecure practice that lacks of transparency and auditability verification for the signature.
+Error: no signatures found
+main.go:69: error during command execution: no signatures found
+Unsigned image verification exit code: 10
+Error: no signatures found
+main.go:69: error during command execution: no signatures found
+PASS 3/4: Unsigned modified image rejected
+
+========== REVERIFY ORIGINAL SIGNED IMAGE ==========
+WARNING: Skipping tlog verification is an insecure practice that lacks of transparency and auditability verification for the signature.
+
+Verification for localhost:5001/shop-web@sha256:e378331f93fbdcbe9b57f341efa7a4897aecffcf7aa842fe6d7a3693b80267e8 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - The signatures were verified against the specified public key
+PASS: Original signature remains valid
+
+========== 6.7: IMPORT SIGNED STOREFRONT ==========
+unpacking localhost:5001/shop-web:1.0.0 (sha256:d892de0c132f978367ef0f6a1de341385094555b1c3b751735a7e61c25e184e0)...done
+PASS: Storefront imported into secure-lab-control-plane
+unpacking localhost:5001/shop-web:1.0.0 (sha256:d892de0c132f978367ef0f6a1de341385094555b1c3b751735a7e61c25e184e0)...done
+PASS: Storefront imported into secure-lab-worker
+
+========== CREATE HARDENED STOREFRONT DEPLOYMENT ==========
+
+========== VERIFY ADMISSION COMPLIANCE ==========
+deployment.apps/storefront created (server dry run)
+
+========== DEPLOY STOREFRONT ==========
+deployment.apps/storefront created
+Waiting for deployment "storefront" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "storefront" rollout to finish: 0 of 1 updated replicas are available...
+deployment "storefront" successfully rolled out
+
+========== VERIFY STOREFRONT RUNTIME ==========
+uid=101(nginx) gid=101(nginx) groups=101(nginx)
+<html><body><h1>ShopFast Storefront v1.0.0</h1></body></html>
+<html><body><h1>ShopFast Storefront v1.0.0</h1></body></html>
+PASS 4/4: Storefront deployment operational
+
+========== VERIFY ALL SHOP WORKLOADS ==========
+deployment "api" successfully rolled out
+deployment "web-client" successfully rolled out
+deployment "rogue" successfully rolled out
+deployment "storefront" successfully rolled out
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                    SELECTOR
+deployment.apps/api          1/1     1            1           18m   nginx        nginxinc/nginx-unprivileged:1.27-alpine   app=api
+deployment.apps/rogue        1/1     1            1           18m   curl         curlimages/curl:8.8.0                     app=rogue
+deployment.apps/storefront   1/1     1            1           3s    storefront   localhost:5001/shop-web:1.0.0             app=storefront
+deployment.apps/web-client   1/1     1            1           18m   curl         curlimages/curl:8.8.0                     app=web
+
+NAME                              READY   STATUS    RESTARTS   AGE     IP               NODE                NOMINATED NODE   READINESS GATES
+pod/api-fdc8749c9-56nph           1/1     Running   0          6m15s   192.168.74.149   secure-lab-worker   <none>           <none>
+pod/rogue-67485c777-kqlj6         1/1     Running   0          18m     192.168.74.135   secure-lab-worker   <none>           <none>
+pod/storefront-59f9dc66b4-jnlhb   1/1     Running   0          3s      192.168.74.155   secure-lab-worker   <none>           <none>
+pod/web-client-57745475fc-2dm5c   1/1     Running   0          18m     192.168.74.134   secure-lab-worker   <none>           <none>
+
+========== VERIFY EXISTING SECURITY CONTROLS ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   60m   v1.30.0
+secure-lab-worker          Ready    <none>          60m   v1.30.0
+NAME                        ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE   MESSAGE
+disallow-latest-tag         true        true         Enforce           True    12m   Ready
+require-requests-limits     true        true         Enforce           True    12m   Ready
+restrict-image-registries   true        true         Enforce           True    12m   Ready
+NAME                 POD-SELECTOR   AGE
+allow-dns-egress     <none>         16m
+api-allow-from-web   app=api        16m
+default-deny-all     <none>         16m
+web-allow-to-api     app=web        16m
+PASS: Existing application connectivity preserved
+
+========== PRESERVE TASK 6 EVIDENCE ==========
+supply-chain/digest.txt: OK
+supply-chain/tampered-digest.txt: OK
+supply-chain/cosign.pub: OK
+manifests/storefront.yaml: OK
+reports/registry-catalog.json: OK
+reports/registry-tags-signed.json: OK
+reports/cosign-signed-verification.json: OK
+reports/cosign-tampered-verification.log: OK
+reports/storefront-http-response.html: OK
+reports/storefront-effective.yaml: OK
+supply-chain/shop-web/index.html: OK
+supply-chain/shop-web/Dockerfile: OK
+supply-chain/ci-gate.sh: OK
+reports/trivy-nginx-legacy.json: OK
+reports/trivy-nginx-hardened.json: OK
+reports/image-vulnerability-summary.json: OK
+reports/ci-gate-legacy.log: OK
+reports/ci-gate-storefront-before.log: OK
+reports/ci-gate-storefront.log: OK
+reports/Dockerfile.storefront-before: OK
+reports/trivy-storefront-gate.json: OK
+reports/storefront-remediation-summary.json: OK
+
+========== RESOURCE MONITORING ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.3Gi       193Mi        19Mi       1.5Gi       1.4Gi
+Swap:          4.0Gi       1.3Gi       2.7Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   24G  4.9G  83% /
+
+========== TASK 6 FINAL RESULT ==========
+PASS: Vulnerability assessment
+PASS: CI security gate
+PASS: Local registry
+PASS: Cryptographic image signing
+PASS: Signature verification
+PASS: Unsigned image rejection
+PASS: Hardened storefront deployment
+PASS: Evidence integrity
+PASS: Task 6 grading checks 4/4
+PASS: Task 6 fully completed

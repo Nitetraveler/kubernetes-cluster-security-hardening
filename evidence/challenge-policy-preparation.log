@@ -1,0 +1,241 @@
+========== VERIFY REGISTRY CONNECTIVITY ==========
+true
+
+========== PRESERVE DNS EVIDENCE ==========
+cluster/registry/hosts.toml: OK
+cluster/registry/coredns-original.yaml: OK
+cluster/registry/Corefile: OK
+cluster/registry/coredns-patch.json: OK
+reports/challenge-registry-dns-test.json: OK
+
+========== VERIFY COSIGN PUBLIC KEY ==========
+PASS: Cosign public key valid
+
+========== GENERATE SIGNATURE VERIFICATION POLICY ==========
+PASS: Signature verification policy generated
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-shop-images
+spec:
+  validationFailureAction: Enforce
+  background: false
+  rules:
+    - name: verify-storefront-signature
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - shop
+      verifyImages:
+        - imageReferences:
+            - "lab-registry:5000/*"
+          type: Cosign
+          mutateDigest: true
+          verifyDigest: true
+          required: true
+          attestors:
+            - count: 1
+              entries:
+                - keys:
+                    rekor:
+                      ignoreTlog: true
+                    ctlog:
+                      ignoreSCT: true
+                    publicKeys: |-
+                      -----BEGIN PUBLIC KEY-----
+                      MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAENYQYU+glCe/tu2e8okYpKqfTGTQD
+                      LJjOK1fZ0oMMkAiUbkvbSgqHDRDZhvBMt/8G0qMHP3MJgjv0N03Mic2+VA==
+                      -----END PUBLIC KEY-----
+
+========== VALIDATE POLICY WITHOUT APPLYING ==========
+clusterpolicy.kyverno.io/verify-shop-images created (server dry run)
+PASS: Signature policy accepted by server
+
+========== PREPARE CHALLENGE REGISTRY ALLOWLIST ==========
+PASS: Challenge allowlist generated
+PASS: Original policy file preserved
+clusterpolicy.kyverno.io/restrict-image-registries configured (server dry run)
+
+========== INSPECT KYVERNO CONTROLLER COMMAND ==========
+{
+  "name": "kyverno",
+  "image": "ghcr.io/kyverno/kyverno:v1.12.5",
+  "command": null,
+  "args": [
+    "--caSecretName=kyverno-svc.kyverno.svc.kyverno-tls-ca",
+    "--tlsSecretName=kyverno-svc.kyverno.svc.kyverno-tls-pair",
+    "--backgroundServiceAccountName=system:serviceaccount:kyverno:kyverno-background-controller",
+    "--servicePort=443",
+    "--webhookServerPort=9443",
+    "--disableMetrics=false",
+    "--otelConfig=prometheus",
+    "--metricsPort=8000",
+    "--admissionReports=true",
+    "--maxAdmissionReports=1000",
+    "--autoUpdateWebhooks=true",
+    "--enableConfigMapCaching=true",
+    "--enableDeferredLoading=true",
+    "--dumpPayload=false",
+    "--forceFailurePolicyIgnore=false",
+    "--generateValidatingAdmissionPolicy=false",
+    "--maxAPICallResponseLength=2000000",
+    "--loggingFormat=text",
+    "--v=2",
+    "--omitEvents=PolicyApplied,PolicySkipped",
+    "--enablePolicyException=true",
+    "--protectManagedResources=false",
+    "--allowInsecureRegistry=false",
+    "--registryCredentialHelpers=default,google,amazon,azure,github"
+  ]
+}
+
+========== INSPECT PREVIOUS CLI DIAGNOSTICS ==========
+error: Internal error occurred: Internal error occurred: error executing command in container: failed to exec in container: failed to start exec "2dd20930ea06389416cdc0724bbc2a1c9ce6a3872a4209d06fe20d1d90f0ba06": OCI runtime exec failed: exec failed: unable to start container process: exec: "/kyverno": stat /kyverno: no such file or directory: unknown
+
+========== INSPECT REGISTRY CREDENTIAL SCHEMA ==========
+GROUP:      kyverno.io
+KIND:       ClusterPolicy
+VERSION:    v1
+
+FIELD: imageRegistryCredentials <Object>
+
+
+DESCRIPTION:
+    ImageRegistryCredentials provides credentials that will be used for
+    authentication with registry.
+    
+FIELDS:
+  allowInsecureRegistry	<boolean>
+    AllowInsecureRegistry allows insecure access to a registry.
+
+  providers	<[]string>
+    Providers specifies a list of OCI Registry names, whose authentication
+    providers are provided.
+    It can be of one of these values: default,google,azure,amazon,github.
+
+  secrets	<[]string>
+    Secrets specifies a list of secrets that are provided for credentials.
+    Secrets must live in the Kyverno namespace.
+
+
+
+========== INSPECT KYVERNO HELM CONFIGURATION ==========
+10:    extraArgs: {}
+14:      registry: ghcr.io
+43:    extraArgs: {}
+47:      registry: ghcr.io
+206:  extraArgs: {}
+212:    registry: ghcr.io
+354:  extraArgs: {}
+360:    registry: ghcr.io
+499:      registry: null
+533:      registry: null
+567:      registry: null
+602:      registry: null
+637:      registry: null
+667:  defaultRegistry: docker.io
+668:  enableDefaultRegistryMutation: true
+885:      registry: null
+911:      registry: ghcr.io
+991:  registryClient:
+992:    allowInsecure: false
+1016:    registry: null
+1061:    registry: null
+1094:  extraArgs: {}
+1100:    registry: ghcr.io
+1221:    registry: null
+1249:    registry: null
+
+========== INSPECT KYVERNO CONFIGMAP ==========
+apiVersion: v1
+data:
+  defaultRegistry: docker.io
+  enableDefaultRegistryMutation: "true"
+  excludeGroups: system:nodes
+  generateSuccessEvents: "false"
+  resourceFilters: '[*/*,kyverno,*] [Event,*,*] [*/*,kube-system,*] [*/*,kube-public,*]
+    [*/*,kube-node-lease,*] [Node,*,*] [Node/*,*,*] [APIService,*,*] [APIService/*,*,*]
+    [TokenReview,*,*] [SubjectAccessReview,*,*] [SelfSubjectAccessReview,*,*] [Binding,*,*]
+    [Pod/binding,*,*] [ReplicaSet,*,*] [ReplicaSet/*,*,*] [AdmissionReport,*,*] [AdmissionReport/*,*,*]
+    [ClusterAdmissionReport,*,*] [ClusterAdmissionReport/*,*,*] [BackgroundScanReport,*,*]
+    [BackgroundScanReport/*,*,*] [ClusterBackgroundScanReport,*,*] [ClusterBackgroundScanReport/*,*,*]
+    [ClusterRole,*,kyverno:admission-controller] [ClusterRole,*,kyverno:admission-controller:core]
+    [ClusterRole,*,kyverno:admission-controller:additional] [ClusterRole,*,kyverno:background-controller]
+    [ClusterRole,*,kyverno:background-controller:core] [ClusterRole,*,kyverno:background-controller:additional]
+    [ClusterRole,*,kyverno:cleanup-controller] [ClusterRole,*,kyverno:cleanup-controller:core]
+    [ClusterRole,*,kyverno:cleanup-controller:additional] [ClusterRole,*,kyverno:reports-controller]
+    [ClusterRole,*,kyverno:reports-controller:core] [ClusterRole,*,kyverno:reports-controller:additional]
+    [ClusterRoleBinding,*,kyverno:admission-controller] [ClusterRoleBinding,*,kyverno:background-controller]
+    [ClusterRoleBinding,*,kyverno:cleanup-controller] [ClusterRoleBinding,*,kyverno:reports-controller]
+    [ServiceAccount,kyverno,kyverno-admission-controller] [ServiceAccount/*,kyverno,kyverno-admission-controller]
+    [ServiceAccount,kyverno,kyverno-background-controller] [ServiceAccount/*,kyverno,kyverno-background-controller]
+    [ServiceAccount,kyverno,kyverno-cleanup-controller] [ServiceAccount/*,kyverno,kyverno-cleanup-controller]
+    [ServiceAccount,kyverno,kyverno-reports-controller] [ServiceAccount/*,kyverno,kyverno-reports-controller]
+    [Role,kyverno,kyverno:admission-controller] [Role,kyverno,kyverno:background-controller]
+    [Role,kyverno,kyverno:cleanup-controller] [Role,kyverno,kyverno:reports-controller]
+    [RoleBinding,kyverno,kyverno:admission-controller] [RoleBinding,kyverno,kyverno:background-controller]
+    [RoleBinding,kyverno,kyverno:cleanup-controller] [RoleBinding,kyverno,kyverno:reports-controller]
+    [ConfigMap,kyverno,kyverno] [ConfigMap,kyverno,kyverno-metrics] [Deployment,kyverno,kyverno-admission-controller]
+    [Deployment/*,kyverno,kyverno-admission-controller] [Deployment,kyverno,kyverno-background-controller]
+    [Deployment/*,kyverno,kyverno-background-controller] [Deployment,kyverno,kyverno-cleanup-controller]
+    [Deployment/*,kyverno,kyverno-cleanup-controller] [Deployment,kyverno,kyverno-reports-controller]
+    [Deployment/*,kyverno,kyverno-reports-controller] [Pod,kyverno,kyverno-admission-controller-*]
+    [Pod/*,kyverno,kyverno-admission-controller-*] [Pod,kyverno,kyverno-background-controller-*]
+    [Pod/*,kyverno,kyverno-background-controller-*] [Pod,kyverno,kyverno-cleanup-controller-*]
+    [Pod/*,kyverno,kyverno-cleanup-controller-*] [Pod,kyverno,kyverno-reports-controller-*]
+    [Pod/*,kyverno,kyverno-reports-controller-*] [Job,kyverno,kyverno-hook-pre-delete]
+    [Job/*,kyverno,kyverno-hook-pre-delete] [NetworkPolicy,kyverno,kyverno-admission-controller]
+    [NetworkPolicy/*,kyverno,kyverno-admission-controller] [NetworkPolicy,kyverno,kyverno-background-controller]
+    [NetworkPolicy/*,kyverno,kyverno-background-controller] [NetworkPolicy,kyverno,kyverno-cleanup-controller]
+    [NetworkPolicy/*,kyverno,kyverno-cleanup-controller] [NetworkPolicy,kyverno,kyverno-reports-controller]
+    [NetworkPolicy/*,kyverno,kyverno-reports-controller] [PodDisruptionBudget,kyverno,kyverno-admission-controller]
+    [PodDisruptionBudget/*,kyverno,kyverno-admission-controller] [PodDisruptionBudget,kyverno,kyverno-background-controller]
+    [PodDisruptionBudget/*,kyverno,kyverno-background-controller] [PodDisruptionBudget,kyverno,kyverno-cleanup-controller]
+    [PodDisruptionBudget/*,kyverno,kyverno-cleanup-controller] [PodDisruptionBudget,kyverno,kyverno-reports-controller]
+    [PodDisruptionBudget/*,kyverno,kyverno-reports-controller] [Service,kyverno,kyverno-svc]
+    [Service/*,kyverno,kyverno-svc] [Service,kyverno,kyverno-svc-metrics] [Service/*,kyverno,kyverno-svc-metrics]
+    [Service,kyverno,kyverno-background-controller-metrics] [Service/*,kyverno,kyverno-background-controller-metrics]
+    [Service,kyverno,kyverno-cleanup-controller] [Service/*,kyverno,kyverno-cleanup-controller]
+    [Service,kyverno,kyverno-cleanup-controller-metrics] [Service/*,kyverno,kyverno-cleanup-controller-metrics]
+    [Service,kyverno,kyverno-reports-controller-metrics] [Service/*,kyverno,kyverno-reports-controller-metrics]
+    [ServiceMonitor,kyverno,kyverno-admission-controller] [ServiceMonitor,kyverno,kyverno-background-controller]
+    [ServiceMonitor,kyverno,kyverno-cleanup-controller] [ServiceMonitor,kyverno,kyverno-reports-controller]
+    [Secret,kyverno,kyverno-svc.kyverno.svc.*] [Secret,kyverno,kyverno-cleanup-controller.kyverno.svc.*]'
+  webhookAnnotations: '{"admissions.enforcer/disabled":"true"}'
+  webhooks: '[{"namespaceSelector":{"matchExpressions":[{"key":"kubernetes.io/metadata.name","operator":"NotIn","values":["kube-system"]},{"key":"kubernetes.io/metadata.name","operator":"NotIn","values":["kyverno"]}],"matchLabels":null}}]'
+kind: ConfigMap
+metadata:
+  annotations:
+    helm.sh/resource-policy: keep
+    meta.helm.sh/release-name: kyverno
+    meta.helm.sh/release-namespace: kyverno
+  creationTimestamp: "2026-11-26T18:21:30Z"
+  labels:
+    app.kubernetes.io/component: config
+    app.kubernetes.io/instance: kyverno
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: kyverno
+    app.kubernetes.io/version: 3.2.6
+    helm.sh/chart: kyverno-3.2.6
+  name: kyverno
+  namespace: kyverno
+  resourceVersion: "5581"
+  uid: 1af2bf4d-fb2c-4a23-8ece-8481d4400834
+
+========== VERIFY EXISTING EVIDENCE ==========
+PASS: evidence/task5-checksums.txt
+PASS: evidence/task6b-checksums.txt
+PASS: evidence/task7a-checksums.txt
+PASS: evidence/task7b-audit-checksums.txt
+PASS: evidence/challenge-dns-checksums.txt
+
+========== CHALLENGE POLICY PREPARATION RESULT ==========
+PASS: Registry DNS verified
+PASS: Cosign public key validated
+PASS: Signature policy generated
+PASS: Signature policy server-side validation
+PASS: Challenge registry allowlist prepared
+PASS: Original evidence preserved

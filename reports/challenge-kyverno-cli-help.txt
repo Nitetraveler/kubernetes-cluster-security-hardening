@@ -1,0 +1,1 @@
+error: Internal error occurred: Internal error occurred: error executing command in container: failed to exec in container: failed to start exec "2dd20930ea06389416cdc0724bbc2a1c9ce6a3872a4209d06fe20d1d90f0ba06": OCI runtime exec failed: exec failed: unable to start container process: exec: "/kyverno": stat /kyverno: no such file or directory: unknown

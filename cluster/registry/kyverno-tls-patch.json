@@ -1,0 +1,60 @@
+{
+  "spec": {
+    "template": {
+      "spec": {
+        "volumes": [
+          {
+            "name": "lab-registry-ca",
+            "configMap": {
+              "name": "lab-registry-ca"
+            }
+          }
+        ],
+        "containers": [
+          {
+            "name": "kyverno",
+            "args": [
+              "--caSecretName=kyverno-svc.kyverno.svc.kyverno-tls-ca",
+              "--tlsSecretName=kyverno-svc.kyverno.svc.kyverno-tls-pair",
+              "--backgroundServiceAccountName=system:serviceaccount:kyverno:kyverno-background-controller",
+              "--servicePort=443",
+              "--webhookServerPort=9443",
+              "--disableMetrics=false",
+              "--otelConfig=prometheus",
+              "--metricsPort=8000",
+              "--admissionReports=true",
+              "--maxAdmissionReports=1000",
+              "--autoUpdateWebhooks=true",
+              "--enableConfigMapCaching=true",
+              "--enableDeferredLoading=true",
+              "--dumpPayload=false",
+              "--forceFailurePolicyIgnore=false",
+              "--generateValidatingAdmissionPolicy=false",
+              "--maxAPICallResponseLength=2000000",
+              "--loggingFormat=text",
+              "--v=2",
+              "--omitEvents=PolicyApplied,PolicySkipped",
+              "--enablePolicyException=true",
+              "--protectManagedResources=false",
+              "--allowInsecureRegistry=false",
+              "--registryCredentialHelpers=default,google,amazon,azure,github"
+            ],
+            "env": [
+              {
+                "name": "SSL_CERT_DIR",
+                "value": "/etc/ssl/certs:/lab-registry-ca"
+              }
+            ],
+            "volumeMounts": [
+              {
+                "name": "lab-registry-ca",
+                "mountPath": "/lab-registry-ca",
+                "readOnly": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

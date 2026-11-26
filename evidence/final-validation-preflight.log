@@ -1,0 +1,44 @@
+========== CHECK EXISTING VALIDATION SCRIPTS ==========
+
+========== VERIFY CIS BENCHMARK EVIDENCE ==========
+-rw-rw-r-- 1 ubuntu ubuntu 11K Nov 26 18:08 kube-bench-after.txt
+-rw-rw-r-- 1 ubuntu ubuntu 11K Nov 26 18:03 kube-bench-before.txt
+
+========== VERIFY ALL EVIDENCE CHECKSUMS ==========
+Checking: evidence/challenge-dns-checksums.txt
+PASS: evidence/challenge-dns-checksums.txt
+Checking: evidence/challenge-final-checksums.txt
+PASS: evidence/challenge-final-checksums.txt
+Checking: evidence/cis-benchmark-checksums.txt
+PASS: evidence/cis-benchmark-checksums.txt
+Checking: evidence/task3-checksums.txt
+PASS: evidence/task3-checksums.txt
+Checking: evidence/task4-checksums.txt
+PASS: evidence/task4-checksums.txt
+Checking: evidence/task5-checksums.txt
+PASS: evidence/task5-checksums.txt
+Checking: evidence/task6a-checksums.txt
+PASS: evidence/task6a-checksums.txt
+Checking: evidence/task6b-checksums.txt
+PASS: evidence/task6b-checksums.txt
+Checking: evidence/task7a-checksums.txt
+PASS: evidence/task7a-checksums.txt
+Checking: evidence/task7b-audit-checksums.txt
+PASS: evidence/task7b-audit-checksums.txt
+Checking: evidence/task7b-runtime-checksums.txt
+PASS: evidence/task7b-runtime-checksums.txt
+
+========== CHECK GIT STATUS ==========
+Git repository not initialized
+
+========== CHECK PROJECT SIZE ==========
+415M	.
+576K	evidence
+1.6M	reports
+
+========== VERIFY CLUSTER HEALTH ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   85m   v1.30.0
+secure-lab-worker          Ready    <none>          85m   v1.30.0
+ok
+PASS: Final validation preflight completed

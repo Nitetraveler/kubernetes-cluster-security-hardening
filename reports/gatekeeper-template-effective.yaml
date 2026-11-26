@@ -1,0 +1,53 @@
+apiVersion: templates.gatekeeper.sh/v1
+kind: ConstraintTemplate
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"templates.gatekeeper.sh/v1","kind":"ConstraintTemplate","metadata":{"annotations":{},"name":"k8srequiredlabels"},"spec":{"crd":{"spec":{"names":{"kind":"K8sRequiredLabels"},"validation":{"openAPIV3Schema":{"properties":{"labels":{"items":{"type":"string"},"type":"array"}},"type":"object"}}}},"targets":[{"rego":"package k8srequiredlabels\n\nviolation[{\"msg\": msg, \"details\": {\"missing_labels\": missing}}] {\n  provided := {label | input.review.object.metadata.labels[label]}\n  required := {label | label := input.parameters.labels[_]}\n  missing := required - provided\n  count(missing) \u003e 0\n  msg := sprintf(\"you must provide labels: %v\", [missing])\n}\n","target":"admission.k8s.gatekeeper.sh"}]}}
+  creationTimestamp: "2026-11-26T18:19:26Z"
+  generation: 1
+  name: k8srequiredlabels
+  resourceVersion: "5287"
+  uid: e915f365-fd78-4fc6-9235-025982b9099a
+spec:
+  crd:
+    spec:
+      names:
+        kind: K8sRequiredLabels
+      validation:
+        legacySchema: false
+        openAPIV3Schema:
+          properties:
+            labels:
+              items:
+                type: string
+              type: array
+          type: object
+  targets:
+  - rego: |
+      package k8srequiredlabels
+
+      violation[{"msg": msg, "details": {"missing_labels": missing}}] {
+        provided := {label | input.review.object.metadata.labels[label]}
+        required := {label | label := input.parameters.labels[_]}
+        missing := required - provided
+        count(missing) > 0
+        msg := sprintf("you must provide labels: %v", [missing])
+      }
+    target: admission.k8s.gatekeeper.sh
+status:
+  byPod:
+  - id: gatekeeper-audit-78cdfcc9f9-5862r
+    observedGeneration: 1
+    operations:
+    - audit
+    - mutation-status
+    - status
+    templateUID: e915f365-fd78-4fc6-9235-025982b9099a
+  - id: gatekeeper-controller-manager-54657846d8-sph97
+    observedGeneration: 1
+    operations:
+    - mutation-webhook
+    - webhook
+    templateUID: e915f365-fd78-4fc6-9235-025982b9099a
+  created: true

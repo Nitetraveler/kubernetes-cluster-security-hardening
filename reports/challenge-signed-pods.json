@@ -1,0 +1,187 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "cni.projectcalico.org/containerID": "7decf474b1444cb1a7ef52c153dbd33663e3222c3fcd2d94d6331dddd267dbfa",
+                    "cni.projectcalico.org/podIP": "192.168.74.172/32",
+                    "cni.projectcalico.org/podIPs": "192.168.74.172/32",
+                    "kyverno.io/verify-images": "{\"lab-registry-tls:5443/shop-web@sha256:e378331f93fbdcbe9b57f341efa7a4897aecffcf7aa842fe6d7a3693b80267e8\":\"pass\"}"
+                },
+                "creationTimestamp": "2026-11-26T18:58:16Z",
+                "generateName": "challenge-signed-dfbd44bd5-",
+                "labels": {
+                    "app": "challenge-signed",
+                    "pod-template-hash": "dfbd44bd5"
+                },
+                "name": "challenge-signed-dfbd44bd5-pldrp",
+                "namespace": "shop",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "challenge-signed-dfbd44bd5",
+                        "uid": "e5bdfbce-73bb-45b4-943f-71963dab6c86"
+                    }
+                ],
+                "resourceVersion": "15068",
+                "uid": "c5afd435-ef03-4c39-a779-c3078c734ec2"
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "image": "lab-registry-tls:5443/shop-web:1.0.0@sha256:e378331f93fbdcbe9b57f341efa7a4897aecffcf7aa842fe6d7a3693b80267e8",
+                        "imagePullPolicy": "Always",
+                        "name": "storefront",
+                        "ports": [
+                            {
+                                "containerPort": 8080,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "resources": {
+                            "limits": {
+                                "cpu": "200m",
+                                "memory": "128Mi"
+                            },
+                            "requests": {
+                                "cpu": "10m",
+                                "memory": "32Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/tmp",
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "secure-lab-worker",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "runAsNonRoot": true,
+                    "runAsUser": 101,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "emptyDir": {},
+                        "name": "tmp"
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-26T18:58:18Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-26T18:58:16Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-26T18:58:18Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-26T18:58:18Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-26T18:58:16Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "containerd://ca0d5da768bd7c31276c86334fdd862fce0dd791d53c5a08cbb2db6ab90c5668",
+                        "image": "lab-registry-tls:5443/shop-web:1.0.0",
+                        "imageID": "lab-registry-tls:5443/shop-web@sha256:e378331f93fbdcbe9b57f341efa7a4897aecffcf7aa842fe6d7a3693b80267e8",
+                        "lastState": {},
+                        "name": "storefront",
+                        "ready": true,
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-26T18:58:17Z"
+                            }
+                        }
+                    }
+                ],
+                "hostIP": "172.18.0.3",
+                "hostIPs": [
+                    {
+                        "ip": "172.18.0.3"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "192.168.74.172",
+                "podIPs": [
+                    {
+                        "ip": "192.168.74.172"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-11-26T18:58:16Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

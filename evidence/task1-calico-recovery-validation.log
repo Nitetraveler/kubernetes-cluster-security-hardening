@@ -1,0 +1,13 @@
+========== VERIFY IMAGE PULL POLICIES ==========
+upgrade-ipam	docker.io/calico/cni:v3.28.0	IfNotPresent
+install-cni	docker.io/calico/cni:v3.28.0	IfNotPresent
+mount-bpffs	docker.io/calico/node:v3.28.0	IfNotPresent
+calico-node	docker.io/calico/node:v3.28.0	IfNotPresent
+
+========== RESTART FAILED CALICO PODS ==========
+pod "calico-node-s2tn5" deleted
+pod "calico-node-zv9tq" deleted
+
+========== WAIT FOR CALICO DAEMONSET ==========
+Waiting for daemon set "calico-node" rollout to finish: 0 of 2 updated pods are available...
+error: timed out waiting for the condition

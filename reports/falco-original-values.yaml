@@ -1,0 +1,24 @@
+USER-SUPPLIED VALUES:
+customRules:
+  shop-rules.yaml: |-
+    - rule: Shop Package Manager In Container
+      desc: Detect package managers running inside containers
+      condition: >
+        spawned_process and container and
+        proc.name in (apk, apt, apt-get, dpkg, yum, dnf, pip, pip3)
+      output: >
+        Package manager launched in container
+        (user=%user.name cmd=%proc.cmdline ns=%k8s.ns.name
+        pod=%k8s.pod.name container=%container.name
+        image=%container.image.repository)
+      priority: WARNING
+      tags: [container, shop, mitre_persistence]
+driver:
+  kind: modern_ebpf
+resources:
+  limits:
+    memory: 768Mi
+  requests:
+    cpu: 100m
+    memory: 256Mi
+tty: true

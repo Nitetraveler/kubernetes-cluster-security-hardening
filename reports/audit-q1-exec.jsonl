@@ -1,0 +1,2 @@
+{"timestamp":"2026-11-26T18:46:08.550374Z","user":"kubernetes-admin","namespace":"sandbox","pod":"attacker","operation":"exec","verb":"get","status":101,"stage":"ResponseStarted"}
+{"timestamp":"2026-11-26T18:46:12.558476Z","user":"kubernetes-admin","namespace":"sandbox","pod":"attacker","operation":"exec","verb":"get","status":101,"stage":"ResponseComplete"}

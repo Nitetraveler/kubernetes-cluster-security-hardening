@@ -1,0 +1,10 @@
+========== VERIFY KUBE-BENCH IMAGE ==========
+PASS: aquasec/kube-bench:v0.8.0 linux/amd64
+
+========== IMPORT KUBE-BENCH ==========
+unpacking docker.io/aquasec/kube-bench:v0.8.0 (sha256:c69c22c5a00d579af21135e38905f089e88ba9b54a1bbddb6ea1a3077ee68dcc)...done
+
+========== VERIFY IMPORT ==========
+docker.io/aquasec/kube-bench                    v0.8.0               07fb05cfeb13c       54.5MB
+
+PASS: CIS benchmark image ready

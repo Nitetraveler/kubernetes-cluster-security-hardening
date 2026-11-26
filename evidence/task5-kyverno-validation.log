@@ -1,0 +1,190 @@
+========== 5.4: INSTALL KYVERNO ==========
+Release "kyverno" has been upgraded. Happy Helming!
+NAME: kyverno
+LAST DEPLOYED: Thu Nov 26 18:22:29 2026
+NAMESPACE: kyverno
+STATUS: deployed
+REVISION: 2
+NOTES:
+Chart version: 3.2.6
+Kyverno version: v1.12.5
+
+Thank you for installing kyverno! Your release is named kyverno.
+
+The following components have been installed in your cluster:
+- CRDs
+- Admission controller
+- Reports controller
+- Cleanup controller
+- Background controller
+
+
+⚠️  WARNING: Setting the admission controller replica count below 2 means Kyverno is not running in high availability mode.
+
+💡 Note: There is a trade-off when deciding which approach to take regarding Namespace exclusions. Please see the documentation at https://kyverno.io/docs/installation/#security-vs-operability to understand the risks.
+NAME                                            READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                          SELECTOR
+deployment.apps/kyverno-admission-controller    1/1     1            1           6m32s   kyverno      ghcr.io/kyverno/kyverno:v1.12.5                 app.kubernetes.io/component=admission-controller,app.kubernetes.io/instance=kyverno,app.kubernetes.io/part-of=kyverno
+deployment.apps/kyverno-background-controller   1/1     1            1           6m32s   controller   ghcr.io/kyverno/background-controller:v1.12.5   app.kubernetes.io/component=background-controller,app.kubernetes.io/instance=kyverno,app.kubernetes.io/part-of=kyverno
+deployment.apps/kyverno-cleanup-controller      1/1     1            1           6m32s   controller   ghcr.io/kyverno/cleanup-controller:v1.12.5      app.kubernetes.io/component=cleanup-controller,app.kubernetes.io/instance=kyverno,app.kubernetes.io/part-of=kyverno
+deployment.apps/kyverno-reports-controller      1/1     1            1           6m32s   controller   ghcr.io/kyverno/reports-controller:v1.12.5      app.kubernetes.io/component=reports-controller,app.kubernetes.io/instance=kyverno,app.kubernetes.io/part-of=kyverno
+
+NAME                                                 READY   STATUS    RESTARTS   AGE     IP               NODE                NOMINATED NODE   READINESS GATES
+pod/kyverno-admission-controller-776987899-f5759     1/1     Running   0          6m31s   192.168.74.141   secure-lab-worker   <none>           <none>
+pod/kyverno-background-controller-86b9f95c96-4tjsg   1/1     Running   0          6m31s   192.168.74.142   secure-lab-worker   <none>           <none>
+pod/kyverno-cleanup-controller-7bbfc97569-cswx5      1/1     Running   0          6m31s   192.168.74.144   secure-lab-worker   <none>           <none>
+pod/kyverno-reports-controller-665ccb5b65-wcmbg      1/1     Running   0          6m31s   192.168.74.143   secure-lab-worker   <none>           <none>
+NAME   	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART        	APP VERSION
+kyverno	kyverno  	2       	2026-11-26 18:22:29.497111712 +0000 UTC	deployed	kyverno-3.2.6	v1.12.5    
+customresourcedefinition.apiextensions.k8s.io/clusterpolicies.kyverno.io condition met
+PASS: Kyverno installed
+
+========== 5.5: CREATE BASELINE POLICIES ==========
+
+========== CREATE REGISTRY RESTRICTION ==========
+clusterpolicy.kyverno.io/disallow-latest-tag configured
+clusterpolicy.kyverno.io/require-requests-limits configured
+clusterpolicy.kyverno.io/restrict-image-registries configured
+clusterpolicy.kyverno.io/disallow-latest-tag condition met
+PASS: disallow-latest-tag Ready
+clusterpolicy.kyverno.io/require-requests-limits condition met
+PASS: require-requests-limits Ready
+clusterpolicy.kyverno.io/restrict-image-registries condition met
+PASS: restrict-image-registries Ready
+NAME                        ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE    MESSAGE
+disallow-latest-tag         true        true         Enforce           True    6m7s   Ready
+require-requests-limits     true        true         Enforce           True    6m7s   Ready
+restrict-image-registries   true        true         Enforce           True    6m6s   Ready
+
+========== 5.6: GENERATE ADMISSION TESTS ==========
+Created: policies/tests/t1.json
+Created: policies/tests/t2.json
+Created: policies/tests/t3.json
+Created: policies/tests/t4.json
+
+========== VERIFY ADMISSION ENFORCEMENT ==========
+
+TEST 1: Unapproved registry and missing resources
+Error from server: error when creating "policies/tests/t1.json": admission webhook "validate.kyverno.svc-fail" denied the request: 
+
+resource Deployment/shop/t1 was blocked due to the following policies 
+
+require-requests-limits:
+  autogen-check-resources: 'validation error: CPU and memory requests and memory limits
+    are required. rule autogen-check-resources failed at path /spec/template/spec/containers/0/resources/limits/'
+restrict-image-registries:
+  autogen-approved-registries: 'validation error: Images must come from an approved
+    registry. rule autogen-approved-registries failed at path /spec/template/spec/containers/0/image/'
+restrict-image-registries:
+Error from server: error when creating "policies/tests/t1.json": admission webhook "validate.kyverno.svc-fail" denied the request: 
+resource Deployment/shop/t1 was blocked due to the following policies 
+PASS: t1 rejected by restrict-image-registries
+
+TEST 2: Latest image tag
+Error from server: error when creating "policies/tests/t2.json": admission webhook "validate.kyverno.svc-fail" denied the request: 
+
+resource Deployment/shop/t2 was blocked due to the following policies 
+
+disallow-latest-tag:
+  autogen-require-explicit-tag: 'validation error: Images must use an explicit tag
+    other than latest. rule autogen-require-explicit-tag failed at path /spec/template/spec/containers/0/image/'
+disallow-latest-tag:
+Error from server: error when creating "policies/tests/t2.json": admission webhook "validate.kyverno.svc-fail" denied the request: 
+resource Deployment/shop/t2 was blocked due to the following policies 
+PASS: t2 rejected by disallow-latest-tag
+
+TEST 3: Missing resource requirements
+Error from server: error when creating "policies/tests/t3.json": admission webhook "validate.kyverno.svc-fail" denied the request: 
+
+resource Deployment/shop/t3 was blocked due to the following policies 
+
+require-requests-limits:
+  autogen-check-resources: 'validation error: CPU and memory requests and memory limits
+    are required. rule autogen-check-resources failed at path /spec/template/spec/containers/0/resources/limits/'
+require-requests-limits:
+Error from server: error when creating "policies/tests/t3.json": admission webhook "validate.kyverno.svc-fail" denied the request: 
+resource Deployment/shop/t3 was blocked due to the following policies 
+PASS: t3 rejected by require-requests-limits
+
+TEST 4: Fully compliant deployment
+deployment.apps/t4 created (server dry run)
+PASS: Compliant deployment accepted
+
+========== 5.7: VERIFY EXISTING APPLICATION ==========
+deployment.apps/api restarted
+Waiting for deployment "api" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+deployment "api" successfully rolled out
+deployment "web-client" successfully rolled out
+deployment "rogue" successfully rolled out
+E1126 18:28:13.119723  156355 websocket.go:296] Unknown stream id 1, discarding message
+PASS: Hardened application remains operational
+
+========== CAPTURE POLICY REPORTS ==========
+NAME                                   KIND         NAME                          PASS   FAIL   WARN   ERROR   SKIP   AGE
+068b8cd2-8b89-4080-a6d0-ebd901678f08   ReplicaSet   api-75db598466                3      0      0      0       0      5m29s
+47eb3e28-2f48-4103-b55c-f72c36e93eab   Deployment   rogue                         3      0      0      0       0      6m
+4a0f8081-5b8e-4753-8930-ce3e7838e753   ReplicaSet   web-client-57745475fc         3      0      0      0       0      6m1s
+4d0a3dfd-b69e-43b0-b17f-911ab8b9e385   ReplicaSet   api-86c8bbff7d                3      0      0      0       0      6m1s
+8381bddb-64d4-4eee-9f1e-5af5a1120d23   ReplicaSet   rogue-67485c777               3      0      0      0       0      6m1s
+98c92007-221f-4c4d-bc54-9c0c04ee08c0   Deployment   web-client                    3      0      0      0       0      6m
+9b3e1acf-9f64-4081-b907-c79de8ec195b   Pod          rogue-67485c777-kqlj6         3      0      0      0       0      6m1s
+a8bebffe-99ce-4dac-8534-47bda80854c7   Pod          web-client-57745475fc-2dm5c   3      0      0      0       0      6m1s
+fa219e9b-07f5-4863-b796-47885036126f   Deployment   api                           3      0      0      0       0      6m
+
+========== FINAL TASK 5 GRADING CHECKS ==========
+PASS 1/5: Gatekeeper namespace absent
+true
+PASS: disallow-latest-tag Ready and Enforce
+true
+PASS: require-requests-limits Ready and Enforce
+true
+PASS: restrict-image-registries Ready and Enforce
+PASS 2-4/5: All three Kyverno policies operational
+Error from server: error when creating "policies/tests/t1.json": admission webhook "validate.kyverno.svc-fail" denied the request: 
+
+resource Deployment/shop/t1 was blocked due to the following policies 
+
+require-requests-limits:
+  autogen-check-resources: 'validation error: CPU and memory requests and memory limits
+    are required. rule autogen-check-resources failed at path /spec/template/spec/containers/0/resources/limits/'
+restrict-image-registries:
+  autogen-approved-registries: 'validation error: Images must come from an approved
+    registry. rule autogen-approved-registries failed at path /spec/template/spec/containers/0/image/'
+restrict-image-registries:
+Error from server: error when creating "policies/tests/t1.json": admission webhook "validate.kyverno.svc-fail" denied the request: 
+resource Deployment/shop/t1 was blocked due to the following policies 
+PASS: t1 rejected by restrict-image-registries
+PASS 5/5: Noncompliant busybox deployment rejected
+
+========== PRESERVE TASK 5 EVIDENCE ==========
+policies/gk-template-requiredlabels.yaml: OK
+policies/gk-constraint-ns-owner.yaml: OK
+policies/kyverno-baseline.yaml: OK
+policies/kyverno-registries.yaml: OK
+policies/tests/t1.json: OK
+policies/tests/t2.json: OK
+policies/tests/t3.json: OK
+policies/tests/t4.json: OK
+reports/gatekeeper-constraint-audit.yaml: OK
+reports/gatekeeper-template-effective.yaml: OK
+reports/kyverno-policyreports.yaml: OK
+reports/kyverno-policies-effective.yaml: OK
+
+========== RESOURCE MONITORING ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.5Gi       209Mi        23Mi       1.3Gi       1.3Gi
+Swap:          4.0Gi       1.2Gi       2.8Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   22G  6.9G  76% /
+
+========== TASK 5 FINAL RESULT ==========
+PASS: Gatekeeper enforcement and auditing
+PASS: Gatekeeper removal
+PASS: Kyverno admission control
+PASS: Explicit image tag enforcement
+PASS: Resource requirements enforcement
+PASS: Approved registry enforcement
+PASS: Compliant application operational
+PASS: Task 5 grading checks 5/5
+PASS: Task 5 fully completed

@@ -1,0 +1,19 @@
+========== DOWNLOAD CALICO IMAGES ==========
+v3.28.0: Pulling from calico/kube-controllers
+v3.28.0: Pulling from calico/node
+v3.28.0: Pulling from calico/cni
+Digest: sha256:8f04e4772a2b3fa752bc7fb98cc89c7fa0ab88a341115ee8c5b6faa4180053fd
+Status: Image is up to date for calico/kube-controllers:v3.28.0
+docker.io/calico/kube-controllers:v3.28.0
+Digest: sha256:385bf6391fea031649b8575799248762a2caece86e6e3f33ffee19c0c096e6a8
+Status: Image is up to date for calico/node:v3.28.0
+docker.io/calico/node:v3.28.0
+Digest: sha256:cef0c907b8f4cadc63701d371e6f24d325795bcf0be84d6a517e33000ff35f70
+Status: Image is up to date for calico/cni:v3.28.0
+docker.io/calico/cni:v3.28.0
+
+========== VERIFY DOWNLOADED IMAGES ==========
+PASS: calico/cni:v3.28.0
+PASS: calico/node:v3.28.0
+PASS: calico/kube-controllers:v3.28.0
+PASS: All three Calico images downloaded

@@ -1,0 +1,45 @@
+========== BATCH 1: CLUSTER AND REGISTRY ==========
+Downloading: kindest/node:v1.30.0
+Downloading: registry:2.8.3
+docker.io/kindest/node:v1.30.0
+PASS: kindest/node:v1.30.0
+docker.io/library/registry:2.8.3
+PASS: registry:2.8.3
+
+========== BATCH 2: APPLICATION IMAGES ==========
+Downloading: curlimages/curl:8.8.0
+Downloading: nginxinc/nginx-unprivileged:1.27-alpine
+docker.io/curlimages/curl:8.8.0
+PASS: curlimages/curl:8.8.0
+docker.io/nginxinc/nginx-unprivileged:1.27-alpine
+PASS: nginxinc/nginx-unprivileged:1.27-alpine
+
+========== BATCH 3: SECURITY IMAGES ==========
+Downloading: alpine:3.20
+Downloading: aquasec/kube-bench:v0.8.0
+docker.io/library/alpine:3.20
+PASS: alpine:3.20
+docker.io/aquasec/kube-bench:v0.8.0
+PASS: aquasec/kube-bench:v0.8.0
+
+========== VERIFY ALL SIX IMAGES ==========
+PASS: kindest/node:v1.30.0
+PASS: registry:2.8.3
+PASS: nginxinc/nginx-unprivileged:1.27-alpine
+PASS: curlimages/curl:8.8.0
+PASS: alpine:3.20
+PASS: aquasec/kube-bench:v0.8.0
+
+========== RESOURCE VERIFICATION ==========
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          7         0         1.762GB   1.762GB (99%)
+Containers      0         0         0B        0B
+Local Volumes   0         0         0B        0B
+Build Cache     0         0         0B        0B
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.8Gi       211Mi        14Mi       2.1Gi       2.0Gi
+Swap:          4.0Gi       404Ki       4.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   15G   14G  53% /
+
+PASS: All six required images available

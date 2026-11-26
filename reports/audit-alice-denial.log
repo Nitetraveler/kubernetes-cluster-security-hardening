@@ -1,0 +1,1 @@
+Error from server (Forbidden): pods "audit-rbac-probe" is forbidden: User "dev-alice" cannot delete resource "pods" in API group "" in the namespace "shop"

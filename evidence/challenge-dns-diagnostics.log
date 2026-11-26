@@ -1,0 +1,173 @@
+========== VERIFY COREDNS HEALTH ==========
+NAME                       READY   STATUS    RESTARTS   AGE   IP               NODE                       NOMINATED NODE   READINESS GATES
+coredns-58f5f95584-6qwrn   1/1     Running   0          89s   192.168.49.71    secure-lab-control-plane   <none>           <none>
+coredns-58f5f95584-cvkfz   1/1     Running   0          89s   192.168.74.164   secure-lab-worker          <none>           <none>
+NAME       TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)                  AGE
+kube-dns   ClusterIP   10.96.0.10   <none>        53/UDP,53/TCP,9153/TCP   76m
+
+========== VERIFY ACTIVE COREDNS CONFIGURATION ==========
+.:53 {
+    errors
+    health {
+       lameduck 5s
+    }
+    ready
+    kubernetes cluster.local in-addr.arpa ip6.arpa {
+       pods insecure
+       fallthrough in-addr.arpa ip6.arpa
+       ttl 30
+    }
+    hosts {
+        172.18.0.4 lab-registry
+        fallthrough
+    }
+    prometheus :9153
+    forward . /etc/resolv.conf {
+       max_concurrent 1000
+    }
+    cache 30
+    loop
+    reload
+    loadbalance
+}
+
+
+========== INSPECT SANDBOX DNS SETTINGS ==========
+search sandbox.svc.cluster.local svc.cluster.local cluster.local ec2.internal
+nameserver 10.96.0.10
+options ndots:5
+
+========== TEST ABSOLUTE REGISTRY HOSTNAME ==========
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+Name:	lab-registry
+Address: 172.18.0.4
+
+
+
+========== TEST SHORT HOSTNAME ==========
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+
+Name:	lab-registry
+Address: 172.18.0.4
+
+
+========== QUERY EACH COREDNS REPLICA ==========
+---------- DNS server: 192.168.49.71 ----------
+Server:		192.168.49.71
+Address:	192.168.49.71:53
+
+
+Name:	lab-registry
+Address: 172.18.0.4
+
+---------- DNS server: 192.168.74.164 ----------
+Server:		192.168.74.164
+Address:	192.168.74.164:53
+
+Name:	lab-registry
+Address: 172.18.0.4
+
+
+
+========== TEST REGISTRY HTTP CONNECTIVITY ==========
+---------- Registry: 172.18.0.4 ----------
+{"repositories":["shop-web"]}
+
+---------- Registry: lab-registry ----------
+{"repositories":["shop-web"]}
+
+---------- Registry: lab-registry. ----------
+{"repositories":["shop-web"]}
+
+
+========== INSPECT COREDNS LOGS ==========
+.:53
+[INFO] plugin/reload: Running configuration SHA512 = fc8cef441174a3559511c2b6de43520fc11bef78063bd32d670a12c6800a2a9e1bc9e676688c6925a7bb88ededd0768faacc03a70ffa28cc9bb71d99a3b087b9
+CoreDNS-1.11.1
+linux/amd64, go1.20.7, ae2bbc2
+.:53
+[INFO] plugin/reload: Running configuration SHA512 = fc8cef441174a3559511c2b6de43520fc11bef78063bd32d670a12c6800a2a9e1bc9e676688c6925a7bb88ededd0768faacc03a70ffa28cc9bb71d99a3b087b9
+CoreDNS-1.11.1
+linux/amd64, go1.20.7, ae2bbc2
+
+========== INSPECT KYVERNO REGISTRY FLAGS ==========
+
+========== INSPECT SIGNATURE VERIFICATION SCHEMA ==========
+GROUP:      kyverno.io
+KIND:       ClusterPolicy
+VERSION:    v1
+
+FIELD: rekor <Object>
+
+
+DESCRIPTION:
+    Rekor provides configuration for the Rekor transparency log service. If an
+    empty object
+    is provided the public instance of Rekor (https://rekor.sigstore.dev) is
+    used.
+    
+FIELDS:
+  ignoreTlog	<boolean>
+    IgnoreTlog skips transparency log verification.
+
+  pubkey	<string>
+    RekorPubKey is an optional PEM-encoded public key to use for a custom Rekor.
+    If set, this will be used to validate transparency log signatures from a
+    custom Rekor.
+
+  url	<string>
+    URL is the address of the transparency log. Defaults to the public Rekor log
+    instance https://rekor.sigstore.dev.
+
+
+GROUP:      kyverno.io
+KIND:       ClusterPolicy
+VERSION:    v1
+
+FIELD: ctlog <Object>
+
+
+DESCRIPTION:
+    CTLog (certificate timestamp log) provides a configuration for validation of
+    Signed Certificate
+    Timestamps (SCTs). If the value is unset, the default behavior by Cosign is
+    used.
+    
+FIELDS:
+  ignoreSCT	<boolean>
+    IgnoreSCT defines whether to use the Signed Certificate Timestamp (SCT) log
+    to check for a certificate
+    timestamp. Default is false. Set to true if this was opted out during
+    signing.
+
+  pubkey	<string>
+    PubKey, if set, is used to validate SCTs against a custom source.
+
+
+
+========== VERIFY EXISTING LAB HEALTH ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   77m   v1.30.0
+secure-lab-worker          Ready    <none>          76m   v1.30.0
+ok
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+api          1/1     1            1           34m
+rogue        1/1     1            1           34m
+storefront   1/1     1            1           16m
+web-client   1/1     1            1           34m
+PASS: Existing shop connectivity preserved
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   2         2         2       2            2           <none>          5m59s
+NAME                        ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE   MESSAGE
+disallow-latest-tag         true        true         Enforce           True    28m   Ready
+require-requests-limits     true        true         Enforce           True    28m   Ready
+restrict-image-registries   true        true         Enforce           True    28m   Ready
+
+========== VERIFY PREVIOUS EVIDENCE ==========
+PASS: Previous evidence preserved
+
+========== DIAGNOSTICS COMPLETED ==========

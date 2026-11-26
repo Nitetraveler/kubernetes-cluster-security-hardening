@@ -1,0 +1,2 @@
+c0c880e8bd1770eb86800e3e3339f6404b488e8257334a50127843abc9bd5c1f  kube-bench-before.txt
+04fbe288cd87daad39b5b841c056b0ee1e241aec1de049f23b16638b6a41f41e  kube-bench-after.txt

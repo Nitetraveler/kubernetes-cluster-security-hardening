@@ -1,0 +1,97 @@
+========== 4.1: VERIFY BASELINE ==========
+NAME                          READY   STATUS    RESTARTS   AGE    IP               NODE                NOMINATED NODE   READINESS GATES
+api-86c8bbff7d-cnjdl          1/1     Running   0          110s   192.168.74.136   secure-lab-worker   <none>           <none>
+rogue-67485c777-kqlj6         1/1     Running   0          110s   192.168.74.135   secure-lab-worker   <none>           <none>
+web-client-57745475fc-2dm5c   1/1     Running   0          110s   192.168.74.134   secure-lab-worker   <none>           <none>
+No resources found in shop namespace.
+
+========== BASELINE CONNECTIVITY ==========
+web-client -> http://api.shop.svc.cluster.local:8080/ HTTP=200 RC=0
+rogue -> http://api.shop.svc.cluster.local:8080/ HTTP=200 RC=0
+rogue -> https://example.com/ HTTP=200 RC=0
+PASS: Unrestricted baseline verified
+
+========== 4.2: DEFAULT DENY POLICY ==========
+networkpolicy.networking.k8s.io/default-deny-all created
+
+========== VERIFY DEFAULT DENY ==========
+command terminated with exit code 28
+web-client -> http://10.96.2.102:8080/ HTTP=000 RC=28
+command terminated with exit code 28
+rogue -> http://10.96.2.102:8080/ HTTP=000 RC=28
+;; connection timed out; no servers could be reached
+
+command terminated with exit code 1
+PASS: DNS blocked by default deny
+PASS: Default deny enforcement verified
+
+========== 4.3: EXPLICIT ALLOW POLICIES ==========
+networkpolicy.networking.k8s.io/allow-dns-egress created (server dry run)
+networkpolicy.networking.k8s.io/api-allow-from-web created (server dry run)
+networkpolicy.networking.k8s.io/web-allow-to-api created (server dry run)
+networkpolicy.networking.k8s.io/allow-dns-egress created
+networkpolicy.networking.k8s.io/api-allow-from-web created
+networkpolicy.networking.k8s.io/web-allow-to-api created
+
+========== 4.4: FINAL CONNECTIVITY MATRIX ==========
+CHECK 1: Authorized web-to-API traffic
+web-client -> http://api.shop.svc.cluster.local:8080/ HTTP=200 RC=0
+PASS: Web-client can access API
+
+CHECK 2: Unauthorized rogue-to-API traffic
+command terminated with exit code 28
+rogue -> http://api.shop.svc.cluster.local:8080/ HTTP=000 RC=28
+PASS: Rogue cannot access API
+
+CHECK 3: Unauthorized internet egress
+command terminated with exit code 28
+web-client -> https://example.com/ HTTP=000 RC=28
+command terminated with exit code 28
+rogue -> https://example.com/ HTTP=000 RC=28
+PASS: Internet egress blocked
+
+CHECK 4: DNS remains functional
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+
+Name:	api.shop.svc.cluster.local
+Address: 10.96.2.102
+
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+
+Name:	api.shop.svc.cluster.local
+Address: 10.96.2.102
+
+PASS: DNS resolution preserved
+
+========== VERIFY NETWORKPOLICY OBJECTS ==========
+NAME                 POD-SELECTOR   AGE
+allow-dns-egress     <none>         16s
+api-allow-from-web   app=api        16s
+default-deny-all     <none>         33s
+web-allow-to-api     app=web        16s
+true
+PASS: All four NetworkPolicies present
+
+========== VERIFY WORKLOAD HEALTH ==========
+deployment "api" successfully rolled out
+deployment "web-client" successfully rolled out
+deployment "rogue" successfully rolled out
+
+========== PRESERVE NETWORK POLICY EVIDENCE ==========
+manifests/netpol-default-deny.yaml: OK
+manifests/netpol-allow.yaml: OK
+reports/networkpolicies-effective.yaml: OK
+
+========== TASK 4 FINAL RESULT ==========
+PASS: Unrestricted baseline verified
+PASS: Default-deny enforcement
+PASS: Authorized application connectivity
+PASS: Unauthorized lateral traffic blocked
+PASS: Internet egress blocked
+PASS: DNS connectivity preserved
+PASS: Task 4 grading checks 4/4
+PASS: Task 4 fully completed

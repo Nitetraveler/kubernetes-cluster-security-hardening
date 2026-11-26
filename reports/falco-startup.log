@@ -1,0 +1,62 @@
+Thu Nov 26 18:44:45 2026: Falco version: 0.45.2 (x86_64)
+Thu Nov 26 18:44:45 2026: Falco initialized with configuration files:
+Thu Nov 26 18:44:45 2026:    /etc/falco/falco.yaml | schema validation: ok
+Thu Nov 26 18:44:45 2026: System info: Linux version 7.0.0-1014-aws (buildd@lcy02-amd64-100) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026
+Thu Nov 26 18:44:45 2026: Loaded plugin 'container@0.7.6' from file /usr/share/falco/plugins/libcontainer.so
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'podman' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/podman/podman.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'docker' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/var/run/docker.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'cri' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/containerd/containerd.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/crio/crio.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/k3s/containerd/containerd.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/host-containerd/containerd.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'containerd' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/host-containerd/containerd.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'lxc' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'libvirt_lxc' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'bpm' container engine.
+Thu Nov 26 18:44:45 2026: Loading rules from:
+Thu Nov 26 18:44:46 2026:    /etc/falco/falco_rules.yaml | schema validation: ok
+Thu Nov 26 18:44:46 2026:    /etc/falco/rules.d/shop-rules.yaml | schema validation: ok
+Thu Nov 26 18:44:46 2026: Hostname value has been overridden via environment variable to: secure-lab-worker
+Thu Nov 26 18:44:46 2026: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
+Thu Nov 26 18:44:46 2026: Starting health webserver with threadiness 2, listening on 0.0.0.0:8765
+Thu Nov 26 18:44:46 2026: Loaded event sources: syscall
+Thu Nov 26 18:44:46 2026: Enabled event sources: syscall
+Thu Nov 26 18:44:46 2026: Opening 'syscall' source with modern BPF probe.
+Thu Nov 26 18:44:46 2026: One ring buffer every '2' CPUs.
+Thu Nov 26 18:44:46 2026: [libs]: Trying to open the right engine!
+Thu Nov 26 18:44:46 2026: [libs]: libpman: disabled BPF iterators (not running in the root PID namespace, or failed to determine it)
+Thu Nov 26 18:44:45 2026: Falco version: 0.45.2 (x86_64)
+Thu Nov 26 18:44:45 2026: Falco initialized with configuration files:
+Thu Nov 26 18:44:45 2026:    /etc/falco/falco.yaml | schema validation: ok
+Thu Nov 26 18:44:45 2026: System info: Linux version 7.0.0-1014-aws (buildd@lcy02-amd64-100) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026
+Thu Nov 26 18:44:45 2026: Loaded plugin 'container@0.7.6' from file /usr/share/falco/plugins/libcontainer.so
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'podman' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/podman/podman.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'docker' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/var/run/docker.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'cri' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/containerd/containerd.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/crio/crio.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/k3s/containerd/containerd.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/host-containerd/containerd.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'containerd' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/host-containerd/containerd.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'lxc' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'libvirt_lxc' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'bpm' container engine.
+Thu Nov 26 18:44:45 2026: Loading rules from:
+Thu Nov 26 18:44:46 2026:    /etc/falco/falco_rules.yaml | schema validation: ok
+Thu Nov 26 18:44:46 2026:    /etc/falco/rules.d/shop-rules.yaml | schema validation: ok
+Thu Nov 26 18:44:46 2026: Hostname value has been overridden via environment variable to: secure-lab-control-plane
+Thu Nov 26 18:44:46 2026: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
+Thu Nov 26 18:44:46 2026: Starting health webserver with threadiness 2, listening on 0.0.0.0:8765
+Thu Nov 26 18:44:46 2026: Loaded event sources: syscall
+Thu Nov 26 18:44:46 2026: Enabled event sources: syscall
+Thu Nov 26 18:44:46 2026: Opening 'syscall' source with modern BPF probe.
+Thu Nov 26 18:44:46 2026: One ring buffer every '2' CPUs.
+Thu Nov 26 18:44:46 2026: [libs]: Trying to open the right engine!
+Thu Nov 26 18:44:46 2026: [libs]: libpman: disabled BPF iterators (not running in the root PID namespace, or failed to determine it)

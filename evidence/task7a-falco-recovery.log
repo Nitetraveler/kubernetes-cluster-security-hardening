@@ -1,0 +1,210 @@
+========== VERIFY RECOVERY PREFLIGHT ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   71m   v1.30.0
+secure-lab-worker          Ready    <none>          70m   v1.30.0
+ok
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.3Gi       199Mi        15Mi       1.5Gi       1.4Gi
+Swap:          4.0Gi       1.3Gi       2.7Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   24G  4.3G  85% /
+
+========== PRESERVE ORIGINAL FALCO EVIDENCE ==========
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+
+========== PREPARE COMPATIBLE FALCO RELEASE ==========
+apiVersion: v2
+appVersion: 0.45.2
+dependencies:
+- condition: falcosidekick.enabled
+  name: falcosidekick
+  repository: https://falcosecurity.github.io/charts
+  version: 0.14.*
+- condition: collectors.kubernetes.enabled
+  name: k8s-metacollector
+  repository: https://falcosecurity.github.io/charts
+  version: 0.3.*
+- condition: responseActions.enabled
+  name: falco-talon
+  repository: https://falcosecurity.github.io/charts
+  version: 0.4.*
+description: Falco
+home: https://falco.org
+icon: https://raw.githubusercontent.com/cncf/artwork/master/projects/falco/horizontal/color/falco-horizontal-color.svg
+keywords:
+- monitoring
+- security
+- alerting
+- metric
+- troubleshooting
+- run-time
+maintainers:
+- email: cncf-falco-dev@lists.cncf.io
+  name: The Falco Authors
+name: falco
+sources:
+- https://github.com/falcosecurity/falco
+version: 9.2.2
+
+
+========== VALIDATE NEW HELM CONFIGURATION ==========
+45:      kind: modern_ebpf
+46:      modern_ebpf:
+214:    - rule: Shop Package Manager In Container
+263:          image: docker.io/falcosecurity/falco:0.45.2
+352:          image: docker.io/falcosecurity/falcoctl:0.14.3
+370:          image: docker.io/falcosecurity/falcoctl:0.14.3
+PASS: Configuration and custom rule preserved
+
+========== REMOVE FAILED FALCO RELEASE ONLY ==========
+release "falco" uninstalled
+
+========== INSTALL FALCO 0.45.2 ==========
+Release "falco" does not exist. Installing it now.
+NAME: falco
+LAST DEPLOYED: Thu Nov 26 18:44:29 2026
+NAMESPACE: falco
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+Falco agents are spinning up on each node in your cluster. After a few
+seconds, they are going to start monitoring your containers looking for
+security issues.
+
+TIP:
+You can easily forward Falco events to Slack, Kafka, AWS Lambda and more with falcosidekick.
+Full list of outputs: https://github.com/falcosecurity/charts/tree/master/charts/falcosidekick.
+You can enable its deployment with `--set falcosidekick.enabled=true` or in your values.yaml.
+See: https://github.com/falcosecurity/charts/blob/master/charts/falcosidekick/values.yaml for configuration values.
+
+========== VERIFY FALCO READINESS ==========
+daemon set "falco" successfully rolled out
+NAME                   DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE   CONTAINERS                       IMAGES                                                                         SELECTOR
+daemonset.apps/falco   2         2         2       2            2           <none>          33s   falco,falcoctl-artifact-follow   docker.io/falcosecurity/falco:0.45.2,docker.io/falcosecurity/falcoctl:0.14.3   app.kubernetes.io/instance=falco,app.kubernetes.io/name=falco
+
+NAME              READY   STATUS    RESTARTS   AGE   IP               NODE                       NOMINATED NODE   READINESS GATES
+pod/falco-j97hz   2/2     Running   0          33s   192.168.74.162   secure-lab-worker          <none>           <none>
+pod/falco-r774h   2/2     Running   0          33s   192.168.49.68    secure-lab-control-plane   <none>           <none>
+true
+PASS: Falco DaemonSet 2/2 Ready
+
+========== VERIFY RUNTIME STARTUP ==========
+Thu Nov 26 18:44:45 2026: Falco version: 0.45.2 (x86_64)
+Thu Nov 26 18:44:45 2026: Falco initialized with configuration files:
+Thu Nov 26 18:44:45 2026:    /etc/falco/falco.yaml | schema validation: ok
+Thu Nov 26 18:44:45 2026: System info: Linux version 7.0.0-1014-aws (buildd@lcy02-amd64-100) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026
+Thu Nov 26 18:44:45 2026: Loaded plugin 'container@0.7.6' from file /usr/share/falco/plugins/libcontainer.so
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'podman' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/podman/podman.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'docker' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/var/run/docker.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'cri' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/containerd/containerd.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/crio/crio.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/k3s/containerd/containerd.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/host-containerd/containerd.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'containerd' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/host-containerd/containerd.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'lxc' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'libvirt_lxc' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'bpm' container engine.
+Thu Nov 26 18:44:45 2026: Loading rules from:
+Thu Nov 26 18:44:46 2026:    /etc/falco/falco_rules.yaml | schema validation: ok
+Thu Nov 26 18:44:46 2026:    /etc/falco/rules.d/shop-rules.yaml | schema validation: ok
+Thu Nov 26 18:44:46 2026: Hostname value has been overridden via environment variable to: secure-lab-worker
+Thu Nov 26 18:44:46 2026: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
+Thu Nov 26 18:44:46 2026: Starting health webserver with threadiness 2, listening on 0.0.0.0:8765
+Thu Nov 26 18:44:46 2026: Loaded event sources: syscall
+Thu Nov 26 18:44:46 2026: Enabled event sources: syscall
+Thu Nov 26 18:44:46 2026: Opening 'syscall' source with modern BPF probe.
+Thu Nov 26 18:44:46 2026: One ring buffer every '2' CPUs.
+Thu Nov 26 18:44:46 2026: [libs]: Trying to open the right engine!
+Thu Nov 26 18:44:46 2026: [libs]: libpman: disabled BPF iterators (not running in the root PID namespace, or failed to determine it)
+Thu Nov 26 18:44:45 2026: Falco version: 0.45.2 (x86_64)
+Thu Nov 26 18:44:45 2026: Falco initialized with configuration files:
+Thu Nov 26 18:44:45 2026:    /etc/falco/falco.yaml | schema validation: ok
+Thu Nov 26 18:44:45 2026: System info: Linux version 7.0.0-1014-aws (buildd@lcy02-amd64-100) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #14~24.04.1-Ubuntu SMP PREEMPT Fri Sep 18 21:24:59 UTC 2026
+Thu Nov 26 18:44:45 2026: Loaded plugin 'container@0.7.6' from file /usr/share/falco/plugins/libcontainer.so
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'podman' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/podman/podman.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'docker' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/var/run/docker.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'cri' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/containerd/containerd.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/crio/crio.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/k3s/containerd/containerd.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/host-containerd/containerd.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'containerd' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: * enabled container runtime socket at '/host/run/host-containerd/containerd.sock'
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'lxc' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'libvirt_lxc' container engine.
+Thu Nov 26 18:44:45 2026: [libs]: container: Enabled 'bpm' container engine.
+Thu Nov 26 18:44:45 2026: Loading rules from:
+Thu Nov 26 18:44:46 2026:    /etc/falco/falco_rules.yaml | schema validation: ok
+Thu Nov 26 18:44:46 2026:    /etc/falco/rules.d/shop-rules.yaml | schema validation: ok
+Thu Nov 26 18:44:46 2026: Hostname value has been overridden via environment variable to: secure-lab-control-plane
+Thu Nov 26 18:44:46 2026: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
+Thu Nov 26 18:44:46 2026: Starting health webserver with threadiness 2, listening on 0.0.0.0:8765
+Thu Nov 26 18:44:46 2026: Loaded event sources: syscall
+Thu Nov 26 18:44:46 2026: Enabled event sources: syscall
+Thu Nov 26 18:44:46 2026: Opening 'syscall' source with modern BPF probe.
+Thu Nov 26 18:44:46 2026: One ring buffer every '2' CPUs.
+Thu Nov 26 18:44:46 2026: [libs]: Trying to open the right engine!
+Thu Nov 26 18:44:46 2026: [libs]: libpman: disabled BPF iterators (not running in the root PID namespace, or failed to determine it)
+
+========== VERIFY STABLE OPERATION ==========
+true
+NAME          READY   STATUS    RESTARTS   AGE
+falco-j97hz   2/2     Running   0          49s
+falco-r774h   2/2     Running   0          49s
+
+========== VERIFY PREVIOUS LAB TASKS ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   71m   v1.30.0
+secure-lab-worker          Ready    <none>          71m   v1.30.0
+ok
+deployment "api" successfully rolled out
+deployment "web-client" successfully rolled out
+deployment "rogue" successfully rolled out
+deployment "storefront" successfully rolled out
+NAME                        ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE   MESSAGE
+disallow-latest-tag         true        true         Enforce           True    23m   Ready
+require-requests-limits     true        true         Enforce           True    23m   Ready
+restrict-image-registries   true        true         Enforce           True    23m   Ready
+NAME                 POD-SELECTOR   AGE
+allow-dns-egress     <none>         27m
+api-allow-from-web   app=api        27m
+default-deny-all     <none>         27m
+web-allow-to-api     app=web        27m
+
+========== VERIFY SUPPLY CHAIN EVIDENCE ==========
+PASS: All 22 Task 6 checksums preserved
+
+========== DOCUMENT COMPATIBILITY EXCEPTION ==========
+
+========== PRESERVE RECOVERY EVIDENCE ==========
+NAME 	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART      	APP VERSION
+falco	falco    	1       	2026-11-26 18:44:29.681809689 +0000 UTC	deployed	falco-9.2.2	0.45.2     
+falco/values.yaml: OK
+falco/chart-version.txt: OK
+falco/values-v0.38.2.yaml: OK
+falco/chart-version-original.txt: OK
+reports/falco-startup.log: OK
+reports/falco-daemonset-effective.yaml: OK
+reports/falco-compatibility.md: OK
+
+========== RESOURCE MONITORING ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.4Gi       519Mi        14Mi       1.1Gi       1.4Gi
+Swap:          4.0Gi       1.5Gi       2.5Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   25G  3.8G  87% /
+
+========== TASK 7A FINAL RESULT ==========
+PASS: Falco compatibility recovery
+PASS: Falco DaemonSet 2/2 Ready
+PASS: Existing workloads preserved
+PASS: Evidence integrity verified
+PASS: Task 7A completed

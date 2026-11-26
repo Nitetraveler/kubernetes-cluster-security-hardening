@@ -1,0 +1,57 @@
+========== VERIFY FALCO PREFLIGHT ==========
+true
+
+========== CREATE ISOLATED SANDBOX ==========
+namespace/sandbox created
+namespace/sandbox labeled
+
+========== CREATE RUNTIME TEST POD ==========
+pod/attacker created
+pod/attacker condition met
+NAME       READY   STATUS    RESTARTS   AGE   IP               NODE                NOMINATED NODE   READINESS GATES
+attacker   1/1     Running   0          3s    192.168.74.163   secure-lab-worker   <none>           <none>
+
+========== GENERATE CONTROLLED SECURITY EVENTS ==========
+PASS: Controlled sensitive-file access executed
+Package manager exit code: 0
+PASS: Controlled package manager invocation executed
+done
+
+========== COLLECT FALCO DETECTIONS ==========
+
+========== SECURITY ALERTS ==========
+18:46:08.684614139: Warning Sensitive file opened for reading by non-trusted program | file=/etc/shadow gparent=containerd-shim ggparent=<NA> gggparent=<NA> evt_type=open user=root user_uid=0 user_loginuid=-1 process=cat proc_exepath=/bin/busybox parent=sh command=cat /etc/shadow terminal=34816 container_id=13273a2afd43 container_name=attacker container_image_repository=docker.io/library/alpine container_image_tag=3.20 k8s_pod_name=attacker k8s_ns_name=sandbox
+18:46:08.685575502: Warning Package manager launched in container (user=root cmd=apk add --no-cache nmap ns=sandbox pod=attacker container=attacker image=docker.io/library/alpine) container_id=13273a2afd43 container_name=attacker container_image_repository=docker.io/library/alpine container_image_tag=3.20 k8s_pod_name=attacker k8s_ns_name=sandbox
+18:46:08.684611632: Warning Sensitive file opened for reading by non-trusted program | file=/etc/shadow gparent=containerd-shim ggparent=<NA> gggparent=<NA> evt_type=open user=root user_uid=0 user_loginuid=-1 process=cat proc_exepath=/bin/busybox parent=sh command=cat /etc/shadow terminal=34816 container_id=13273a2afd43 container_name=<NA> container_image_repository=<NA> container_image_tag=<NA> k8s_pod_name=<NA> k8s_ns_name=<NA>
+18:46:08.685564698: Warning Package manager launched in container (user=root cmd=apk add --no-cache nmap ns=<NA> pod=<NA> container=<NA> image=<NA>) container_id=13273a2afd43 container_name=<NA> container_image_repository=<NA> container_image_tag=<NA> k8s_pod_name=<NA> k8s_ns_name=<NA>
+
+========== VERIFY CUSTOM DETECTION ==========
+Custom package manager alerts: 2
+PASS: Custom runtime detection triggered
+
+========== VERIFY TEST POD ATTRIBUTION ==========
+18:46:08.685575502: Warning Package manager launched in container (user=root cmd=apk add --no-cache nmap ns=sandbox pod=attacker container=attacker image=docker.io/library/alpine) container_id=13273a2afd43 container_name=attacker container_image_repository=docker.io/library/alpine container_image_tag=3.20 k8s_pod_name=attacker k8s_ns_name=sandbox
+PASS: Runtime alert attributed to lab sandbox
+
+========== VERIFY FALCO HEALTH ==========
+NAME                   DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+daemonset.apps/falco   2         2         2       2            2           <none>          102s
+
+NAME              READY   STATUS    RESTARTS   AGE
+pod/falco-j97hz   2/2     Running   0          102s
+pod/falco-r774h   2/2     Running   0          102s
+true
+
+========== VERIFY PREVIOUS EVIDENCE ==========
+PASS: Task 7A evidence preserved
+
+========== SAVE RUNTIME DETECTION EVIDENCE ==========
+manifests/runtime-attacker.yaml: OK
+reports/falco-runtime-events.log: OK
+
+========== TASK 7B.1 RESULT ==========
+PASS: Sandbox test pod operational
+PASS: Controlled runtime events generated
+PASS: Custom Falco detection verified
+PASS: Falco DaemonSet remains healthy
+PASS: Runtime evidence preserved

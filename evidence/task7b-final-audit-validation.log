@@ -1,0 +1,130 @@
+========== VERIFY AUDIT LOG AVAILABILITY ==========
+-rw------- 1 root root 42M Nov 26 18:47 /var/log/kubernetes/audit.log
+PASS: Kubernetes audit logging operational
+
+========== GENERATE DENIED RBAC EVENT ==========
+Error from server (Forbidden): pods "audit-rbac-probe" is forbidden: User "dev-alice" cannot delete resource "pods" in API group "" in the namespace "shop"
+PASS: Unauthorized operation denied
+
+========== GENERATE SECRET LIFECYCLE EVENTS ==========
+secret/temp-token created
+secret "temp-token" deleted from shop namespace
+PASS: Temporary secret created and deleted
+
+========== COLLECT PRIVATE AUDIT SNAPSHOT ==========
+Audit snapshot size:
+42M	audit.log
+
+========== Q1: SANDBOX EXEC AUDIT EVENTS ==========
+{"timestamp":"2026-11-26T18:46:08.550374Z","user":"kubernetes-admin","namespace":"sandbox","pod":"attacker","operation":"exec","verb":"get","status":101,"stage":"ResponseStarted"}
+{"timestamp":"2026-11-26T18:46:12.558476Z","user":"kubernetes-admin","namespace":"sandbox","pod":"attacker","operation":"exec","verb":"get","status":101,"stage":"ResponseComplete"}
+true
+PASS: Successful sandbox exec audit event verified
+
+========== Q2: DEV-ALICE RBAC DENIALS ==========
+{"timestamp":"2026-11-26T18:13:35.941659Z","user":"dev-alice","verb":"list","namespace":"shop","resource":"secrets","name":null,"status":403}
+{"timestamp":"2026-11-26T18:13:36.018966Z","user":"dev-alice","verb":"delete","namespace":"shop","resource":"pods","name":"audit-rbac-probe","status":403}
+{"timestamp":"2026-11-26T18:47:01.226390Z","user":"dev-alice","verb":"delete","namespace":"shop","resource":"pods","name":"audit-rbac-probe","status":403}
+PASS: Forbidden developer operations audited
+
+========== Q3: SECRET DELETION AUDIT ==========
+{"timestamp":"2026-11-26T18:47:01.832511Z","user":"kubernetes-admin","namespace":"shop","secret":"temp-token","verb":"delete","status":200,"auditLevel":"Metadata"}
+PASS: Secret deletion audit verified
+
+========== VERIFY SECRET CONFIDENTIALITY ==========
+Total audit events: 17294
+Secret metadata events: 588
+PASS: Plaintext secret values absent
+PASS: Base64 secret values absent
+PASS: Secret audit events contain metadata only
+
+========== VERIFY TEMPORARY SECRET REMOVED ==========
+PASS: Temporary secret removed
+
+========== GENERATE AUDIT ANALYSIS REPORT ==========
+{
+  "sandbox_exec": {
+    "event_count": 2,
+    "users": [
+      "kubernetes-admin"
+    ],
+    "status_codes": [
+      101
+    ],
+    "result": "PASS"
+  },
+  "developer_denials": {
+    "event_count": 3,
+    "users": [
+      "dev-alice"
+    ],
+    "status_codes": [
+      403
+    ],
+    "result": "PASS"
+  },
+  "secret_deletion": {
+    "event_count": 1,
+    "users": [
+      "kubernetes-admin"
+    ],
+    "status_codes": [
+      200
+    ],
+    "result": "PASS"
+  },
+  "secret_confidentiality": {
+    "plaintext_exposed": false,
+    "encoded_secret_exposed": false,
+    "metadata_only": true,
+    "result": "PASS"
+  }
+}
+
+========== TASK 7 FINAL GRADING CHECKS ==========
+PASS 1/4: Falco DaemonSet ready
+PASS 2/4: Custom Falco rule triggered
+PASS 3/4: Kubernetes exec audit event present
+PASS 4/4: Secret confidentiality preserved
+
+========== VERIFY PREVIOUS TASK EVIDENCE ==========
+PASS: Previous evidence preserved
+
+========== SAVE AUDIT EVIDENCE CHECKSUMS ==========
+reports/audit-alice-denial.log: OK
+reports/audit-q1-exec.jsonl: OK
+reports/audit-q2-rbac-denials.jsonl: OK
+reports/audit-q3-secret-deletion.jsonl: OK
+reports/audit-analysis-summary.json: OK
+
+========== FINAL CLUSTER HEALTH ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   73m   v1.30.0
+secure-lab-worker          Ready    <none>          73m   v1.30.0
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+api          1/1     1            1           31m
+rogue        1/1     1            1           31m
+storefront   1/1     1            1           12m
+web-client   1/1     1            1           31m
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   2         2         2       2            2           <none>          2m45s
+NAME                        ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE   MESSAGE
+disallow-latest-tag         true        true         Enforce           True    25m   Ready
+require-requests-limits     true        true         Enforce           True    25m   Ready
+restrict-image-registries   true        true         Enforce           True    25m   Ready
+
+========== RESOURCE MONITORING ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.4Gi       448Mi        13Mi       1.2Gi       1.4Gi
+Swap:          4.0Gi       1.5Gi       2.5Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   25G  3.8G  87% /
+
+========== TASK 7 FINAL RESULT ==========
+PASS: Q1 sandbox exec audit
+PASS: Q2 developer RBAC denial audit
+PASS: Q3 secret deletion audit
+PASS: Secret confidentiality
+PASS: Task 7 grading checks 4/4
+PASS: Audit evidence integrity verified
+PASS: Task 7 completed

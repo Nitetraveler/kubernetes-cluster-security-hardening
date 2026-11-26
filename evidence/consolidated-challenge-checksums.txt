@@ -1,0 +1,2 @@
+e6ac04d99b5c25a1a6ceca0de272996157c822461f5cbf5d18cb55a0348f0e3d  validate-challenge-aware.sh
+a9cf6eff635738cf71461934ce6f77255dcc8ee60612adbe1245371a1aec690c  evidence/final-challenge-aware-validation.log

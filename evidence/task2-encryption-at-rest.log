@@ -1,0 +1,36 @@
+========== VERIFY CLUSTER HEALTH ==========
+ok
+========== CREATE SHOP NAMESPACE ==========
+namespace/shop created
+namespace/shop labeled
+
+========== VERIFY NAMESPACE ==========
+NAME   STATUS   AGE   LABELS
+shop   Active   0s    kubernetes.io/metadata.name=shop,owner=platform-team
+true
+
+========== CREATE DATABASE SECRET ==========
+secret/db-credentials created
+
+========== VERIFY SECRET METADATA ==========
+NAME             TYPE     DATA   AGE
+db-credentials   Opaque   2      0s
+true
+
+========== VERIFY ENCRYPTION AT REST ==========
+E1126 18:09:08.181851  104457 websocket.go:296] Unknown stream id 1, discarding message
+Encryption prefix: k8s:enc:aescbc:v1:key1:
+Encrypted record bytes: 696
+PASS: AES-CBC encryption at rest verified
+PASS: Plaintext username absent from etcd
+PASS: Plaintext password absent from etcd
+
+========== VERIFY API DECRYPTION ==========
+PASS: Kubernetes API decrypts secret correctly
+
+========== TASK 2.1 RESULT ==========
+PASS: Shop namespace created
+PASS: Namespace ownership label verified
+PASS: Database secret created
+PASS: Encryption at rest verified
+PASS: Task 2.1 completed

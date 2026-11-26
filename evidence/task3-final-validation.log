@@ -1,0 +1,67 @@
+========== 3.1: VERIFY CLUSTER ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   42m   v1.30.0
+secure-lab-worker          Ready    <none>          41m   v1.30.0
+ok
+========== ENABLE RESTRICTED POD SECURITY ==========
+namespace/shop labeled
+NAME   STATUS   AGE     LABELS
+shop   Active   6m38s   kubernetes.io/metadata.name=shop,owner=platform-team,pod-security.kubernetes.io/audit=restricted,pod-security.kubernetes.io/enforce-version=v1.30,pod-security.kubernetes.io/enforce=restricted,pod-security.kubernetes.io/warn=restricted
+
+========== 3.2: CREATE INSECURE MANIFEST ==========
+
+========== VERIFY PSA REJECTION ==========
+Error from server (Forbidden): error when creating "manifests/insecure-pod.yaml": pods "insecure" is forbidden: violates PodSecurity "restricted:v1.30": host namespaces (hostNetwork=true), privileged (container "nginx" must not set securityContext.privileged=true), allowPrivilegeEscalation != false (container "nginx" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "nginx" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "nginx" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "nginx" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+PASS: Restricted PSA rejects insecure pod
+
+========== 3.3: PRELOAD REQUIRED IMAGES ==========
+unpacking docker.io/nginxinc/nginx-unprivileged:1.27-alpine (sha256:28d91bdce70ad09025ea901458fdd149259d8e05982ade79d4ef2c0d9470eb48)...done
+PASS: nginxinc/nginx-unprivileged:1.27-alpine loaded on secure-lab-control-plane
+unpacking docker.io/nginxinc/nginx-unprivileged:1.27-alpine (sha256:28d91bdce70ad09025ea901458fdd149259d8e05982ade79d4ef2c0d9470eb48)...done
+PASS: nginxinc/nginx-unprivileged:1.27-alpine loaded on secure-lab-worker
+unpacking docker.io/curlimages/curl:8.8.0 (sha256:cbe461f2f26e573c5f4296c5f6c904011e3f1296dabf53e73b3f126d689c3463)...done
+PASS: curlimages/curl:8.8.0 loaded on secure-lab-control-plane
+unpacking docker.io/curlimages/curl:8.8.0 (sha256:cbe461f2f26e573c5f4296c5f6c904011e3f1296dabf53e73b3f126d689c3463)...done
+PASS: curlimages/curl:8.8.0 loaded on secure-lab-worker
+
+========== 3.4: CREATE HARDENED APPLICATION ==========
+
+========== CREATE SECURE CLIENT WORKLOADS ==========
+
+========== VALIDATE AND DEPLOY ==========
+deployment.apps/api created (server dry run)
+service/api created (server dry run)
+deployment.apps/web-client created (server dry run)
+deployment.apps/rogue created (server dry run)
+deployment.apps/api created
+service/api created
+deployment.apps/web-client created
+deployment.apps/rogue created
+Waiting for deployment "api" rollout to finish: 0 of 1 updated replicas are available...
+deployment "api" successfully rolled out
+PASS: api rollout completed
+deployment "web-client" successfully rolled out
+PASS: web-client rollout completed
+deployment "rogue" successfully rolled out
+PASS: rogue rollout completed
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                    SELECTOR
+deployment.apps/api          1/1     1            1           3s    nginx        nginxinc/nginx-unprivileged:1.27-alpine   app=api
+deployment.apps/rogue        1/1     1            1           3s    curl         curlimages/curl:8.8.0                     app=rogue
+deployment.apps/web-client   1/1     1            1           3s    curl         curlimages/curl:8.8.0                     app=web
+
+NAME                              READY   STATUS    RESTARTS   AGE   IP               NODE                NOMINATED NODE   READINESS GATES
+pod/api-86c8bbff7d-cnjdl          1/1     Running   0          3s    192.168.74.136   secure-lab-worker   <none>           <none>
+pod/rogue-67485c777-kqlj6         1/1     Running   0          3s    192.168.74.135   secure-lab-worker   <none>           <none>
+pod/web-client-57745475fc-2dm5c   1/1     Running   0          3s    192.168.74.134   secure-lab-worker   <none>           <none>
+
+NAME          TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/api   ClusterIP   10.96.2.102   <none>        8080/TCP   3s    app=api
+
+========== 3.5: VERIFY RUNTIME HARDENING ==========
+uid=100(curl_user) gid=101(curl_group) groups=101(curl_group)
+PASS: Container runs as non-root UID 100
+touch: /test: Read-only file system
+PASS: Read-only root filesystem verified
+PASS: Application connectivity verified
+
+========== 3.6: KUBESEC SECURITY SCANNING ==========

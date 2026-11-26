@@ -1,0 +1,5 @@
+0b2e87e4432050ed537bafd412eac73928b4545f1a3ddee281c1d813d600acb9  reports/audit-alice-denial.log
+7849186957da5d9f18b5994e8ce3a815cd75379b98f9f6024d3f59daea306acf  reports/audit-q1-exec.jsonl
+b5e02d8e29fb31db45fd520c11b5c5403ef251d8b7d1c7fccc3988a8f26ea0f8  reports/audit-q2-rbac-denials.jsonl
+904d3dca9e5dc7f28a3d6179a6806ae0d6f9d312fe1642689e7f68b78721e4d0  reports/audit-q3-secret-deletion.jsonl
+e6cc8cb5b565154c33ae107d4a370e205f945f06d3991a2294e471dadbdf6e79  reports/audit-analysis-summary.json

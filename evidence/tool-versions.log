@@ -1,0 +1,17 @@
+========== VERIFY TOOL LOCATIONS ==========
+kind         /usr/local/bin/kind
+kubectl      /usr/local/bin/kubectl
+helm         /usr/local/bin/helm
+trivy        /usr/local/bin/trivy
+cosign       /usr/local/bin/cosign
+kubesec      /usr/local/bin/kubesec
+
+========== STRICT VERSION VERIFICATION ==========
+kind v0.23.0 go1.21.10 linux/amd64
+Client Version: v1.30.2
+v3.15.2+g1a500d5
+Version: 0.69.3
+GitVersion:    v2.2.4
+version 2.14.0
+
+PASS: All six pinned versions verified

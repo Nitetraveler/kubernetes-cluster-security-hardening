@@ -1,0 +1,29 @@
+========== IDENTIFY FAILED HELM PROCESS ==========
+    PID     ELAPSED COMMAND
+ 177197       06:20 helm upgrade --install falco falcosecurity/falco --version 4.8.3 --namespace falco --create-namespace -f falco/values.yaml --wait --timeout 8m
+
+========== INTERRUPT FAILED INSTALLATION ==========
+
+========== VERIFY HELM PROCESS STOPPED ==========
+PASS: No active Falco installation process
+
+========== VERIFY RELEASE STATUS ==========
+NAME 	NAMESPACE	REVISION	UPDATED                                	STATUS	CHART      	APP VERSION
+falco	falco    	1       	2026-11-26 18:35:37.794894216 +0000 UTC	failed	falco-4.8.3	0.38.2     
+
+========== VERIFY CLUSTER HEALTH ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   68m   v1.30.0
+secure-lab-worker          Ready    <none>          68m   v1.30.0
+ok
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+api          1/1     1            1           26m
+rogue        1/1     1            1           26m
+storefront   1/1     1            1           7m37s
+web-client   1/1     1            1           26m
+NAME                        ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE   MESSAGE
+disallow-latest-tag         true        true         Enforce           True    19m   Ready
+require-requests-limits     true        true         Enforce           True    19m   Ready
+restrict-image-registries   true        true         Enforce           True    19m   Ready
+
+PASS: Safe Helm interruption completed

@@ -1,0 +1,56 @@
+========== VERIFY BASELINE INTEGRITY ==========
+kube-bench-before.txt: OK
+
+========== REMOVE PREVIOUS BENCHMARK JOB ==========
+job.batch "kube-bench-master" deleted
+
+========== RUN POST-HARDENING BENCHMARK ==========
+job.batch/kube-bench-master created
+job.batch/kube-bench-master condition met
+
+========== SAVE POST-HARDENING REPORT ==========
+
+========== BEFORE HARDENING ==========
+== Summary total ==
+41 checks PASS
+8 checks FAIL
+11 checks WARN
+0 checks INFO
+
+
+========== AFTER HARDENING ==========
+== Summary total ==
+44 checks PASS
+5 checks FAIL
+11 checks WARN
+0 checks INFO
+
+
+========== VERIFY REMEDIATED CIS CONTROLS ==========
+[PASS] 1.2.16 Ensure that the --profiling argument is set to false (Automated)
+PASS: CIS 1.2.16 remediated
+[PASS] 1.3.2 Ensure that the --profiling argument is set to false (Automated)
+PASS: CIS 1.3.2 remediated
+[PASS] 1.4.1 Ensure that the --profiling argument is set to false (Automated)
+PASS: CIS 1.4.1 remediated
+
+========== COMPARE RESULTS ==========
+PASS before: 41
+PASS after:  44
+FAIL before: 8
+FAIL after:  5
+
+========== REMAINING CIS FINDINGS ==========
+[FAIL] 1.1.12 Ensure that the etcd data directory ownership is set to etcd:etcd (Automated)
+[FAIL] 1.2.5 Ensure that the --kubelet-certificate-authority argument is set as appropriate (Automated)
+[FAIL] 1.2.18 Ensure that the --audit-log-maxage argument is set to 30 or as appropriate (Automated)
+[FAIL] 1.2.19 Ensure that the --audit-log-maxbackup argument is set to 10 or as appropriate (Automated)
+[FAIL] 1.2.20 Ensure that the --audit-log-maxsize argument is set to 100 or as appropriate (Automated)
+
+========== PRESERVE EVIDENCE ==========
+c0c880e8bd1770eb86800e3e3339f6404b488e8257334a50127843abc9bd5c1f  kube-bench-before.txt
+04fbe288cd87daad39b5b841c056b0ee1e241aec1de049f23b16638b6a41f41e  kube-bench-after.txt
+
+PASS: All three CIS profiling controls remediated
+PASS: CIS benchmark improvement verified
+PASS: Task 1.9 completed

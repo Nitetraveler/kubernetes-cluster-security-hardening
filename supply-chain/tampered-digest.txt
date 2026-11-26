@@ -1,0 +1,1 @@
+localhost:5001/shop-web@sha256:6edf82f18d1ac25a285d2ac0e1febd7fdf6ab1d2bed57b2e063cb270ee255fa4

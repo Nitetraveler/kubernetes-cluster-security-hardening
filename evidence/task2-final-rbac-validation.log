@@ -1,0 +1,93 @@
+========== 2.2B: CERTIFICATE APPROVAL ==========
+certificatesigningrequest.certificates.k8s.io/dev-alice created
+certificatesigningrequest.certificates.k8s.io/dev-alice approved
+subject=O = shop-devs, CN = dev-alice
+issuer=CN = kubernetes
+notBefore=Nov 26 18:08:33 2026 GMT
+notAfter=Nov 27 18:08:33 2026 GMT
+User "dev-alice" set.
+Context "alice" created.
+true
+PASS: Developer authentication
+
+========== VERIFY ACCESS BEFORE RBAC ==========
+PASS: Default access denied
+
+========== 2.3: DEVELOPER RBAC ==========
+role.rbac.authorization.k8s.io/pod-reader created
+rolebinding.rbac.authorization.k8s.io/shop-devs-read created
+Alice: yes expected=yes get pods
+Alice: yes expected=yes list pods
+Alice: yes expected=yes watch pods
+Alice: yes expected=yes get pods --subresource=log
+Alice: yes expected=yes list services
+Alice: yes expected=yes list endpoints
+Alice: yes expected=yes list deployments
+Alice: yes expected=yes list replicasets
+Alice: no  expected=no  get secrets
+Alice: no  expected=no  list secrets
+Alice: no  expected=no  delete pods
+Alice: no  expected=no  create pods
+Alice: no  expected=no  patch deployments
+Alice: no  expected=no  create rolebindings
+No resources found in shop namespace.
+Error from server (Forbidden): secrets is forbidden: User "dev-alice" cannot list resource "secrets" in API group "" in the namespace "shop"
+PASS: Developer permission matrix 14/14
+
+========== GENERATE DENIED AUDIT EVENT ==========
+Error from server (Forbidden): pods "audit-rbac-probe" is forbidden: User "dev-alice" cannot delete resource "pods" in API group "" in the namespace "shop"
+PASS: Forbidden audit request generated
+
+========== 2.4: CI SERVICE ACCOUNT ==========
+serviceaccount/ci-deployer created
+role.rbac.authorization.k8s.io/ci-deployer created
+rolebinding.rbac.authorization.k8s.io/ci-deployer created
+true
+CI: yes expected=yes create deployments
+CI: yes expected=yes patch deployments
+CI: no  expected=no  delete deployments
+CI: yes expected=yes create services
+CI: yes expected=yes get configmaps
+CI: no  expected=no  update configmaps
+CI: no  expected=no  get secrets
+CI: no  expected=no  create pods
+PASS: CI permission matrix 8/8
+
+========== SHORT-LIVED TOKEN ==========
+Subject: system:serviceaccount:shop:ci-deployer
+Token lifetime: 600 seconds
+PASS: Short-lived token verified
+
+========== REAL API TOKEN VERIFICATION ==========
+Deployments API HTTP: 200
+Secrets API HTTP:     403
+PASS: Actual token authorization verified
+
+========== FINAL TASK 2 VALIDATION ==========
+NAME                                         CREATED AT
+role.rbac.authorization.k8s.io/ci-deployer   2026-11-26T18:13:36Z
+role.rbac.authorization.k8s.io/pod-reader    2026-11-26T18:13:34Z
+
+NAME                                                   ROLE               AGE
+rolebinding.rbac.authorization.k8s.io/ci-deployer      Role/ci-deployer   1s
+rolebinding.rbac.authorization.k8s.io/shop-devs-read   Role/pod-reader    3s
+
+NAME                         SECRETS   AGE
+serviceaccount/ci-deployer   0         1s
+serviceaccount/default       0         4m30s
+PASS: Encryption at rest preserved
+Alice: yes expected=yes list pods
+Alice: no  expected=no  get secrets
+CI: yes expected=yes patch deployments
+CI: no  expected=no  delete deployments
+CI: no  expected=no  get secrets
+
+========== TASK 2 FINAL RESULT ==========
+PASS: Developer certificate authentication
+PASS: Developer least-privilege RBAC
+PASS: CI least-privilege RBAC
+PASS: All 22 permission matrix checks
+PASS: Short-lived token authentication
+PASS: Encryption at rest
+PASS: Task 2 grading checks 6/6
+PASS: Task 2 fully completed

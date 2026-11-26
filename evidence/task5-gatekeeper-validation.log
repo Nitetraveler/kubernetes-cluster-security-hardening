@@ -1,0 +1,174 @@
+========== 5.1: RESOURCE PREFLIGHT ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.7Gi       276Mi        21Mi       2.0Gi       2.0Gi
+Swap:          4.0Gi       987Mi       3.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   20G  8.6G  70% /
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   45m   v1.30.0
+secure-lab-worker          Ready    <none>          45m   v1.30.0
+
+========== FIX KIND CONTAINERD PROXY ==========
+Configuring secure-lab-control-plane
+active
+node/secure-lab-control-plane condition met
+PASS: secure-lab-control-plane containerd operational
+Configuring secure-lab-worker
+active
+node/secure-lab-worker condition met
+PASS: secure-lab-worker containerd operational
+ok
+deployment "api" successfully rolled out
+deployment "web-client" successfully rolled out
+deployment "rogue" successfully rolled out
+PASS: Existing workloads preserved
+
+========== CONFIGURE DIRECT HELM ACCESS ==========
+"gatekeeper" has been added to your repositories
+"kyverno" has been added to your repositories
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "gatekeeper" chart repository
+...Successfully got an update from the "kyverno" chart repository
+Update Complete. ⎈Happy Helming!⎈
+
+========== VERIFY PINNED CHARTS ==========
+apiVersion: v2
+appVersion: v3.16.3
+description: A Helm chart for Gatekeeper
+home: https://github.com/open-policy-agent/gatekeeper
+icon: https://open-policy-agent.github.io/gatekeeper/website/img/logo.svg
+keywords:
+- open policy agent
+name: gatekeeper
+sources:
+- https://github.com/open-policy-agent/gatekeeper.git
+version: 3.16.3
+
+annotations:
+  artifacthub.io/changes: |
+    - kind: added
+      description: Add a key to preserve configmap settings during upgrade
+    - kind: added
+      description: Make admission reports breaker threshold configurable
+  artifacthub.io/links: |
+    - name: Documentation
+      url: https://kyverno.io/docs
+  artifacthub.io/operator: "false"
+  artifacthub.io/prerelease: "false"
+apiVersion: v2
+appVersion: v1.12.5
+dependencies:
+- condition: grafana.enabled
+  name: grafana
+  repository: ""
+  version: 3.2.6
+- condition: crds.install
+  name: crds
+  repository: ""
+  version: 3.2.6
+description: Kubernetes Native Policy Management
+home: https://kyverno.io/
+icon: https://github.com/kyverno/kyverno/raw/main/img/logo.png
+keywords:
+- kubernetes
+- nirmata
+- policy agent
+- policy
+- validating webhook
+- admission controller
+- mutation
+- mutate
+- validate
+- generate
+- supply chain
+- security
+kubeVersion: '>=1.25.0-0'
+maintainers:
+- name: Nirmata
+  url: https://kyverno.io/
+name: kyverno
+sources:
+- https://github.com/kyverno/kyverno
+type: application
+version: 3.2.6
+
+
+========== 5.2: INSTALL GATEKEEPER ==========
+Release "gatekeeper" does not exist. Installing it now.
+NAME: gatekeeper
+LAST DEPLOYED: Thu Nov 26 18:19:05 2026
+NAMESPACE: gatekeeper-system
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NAME                                             READY   STATUS    RESTARTS   AGE   IP               NODE                NOMINATED NODE   READINESS GATES
+gatekeeper-audit-78cdfcc9f9-5862r                1/1     Running   0          13s   192.168.74.138   secure-lab-worker   <none>           <none>
+gatekeeper-controller-manager-54657846d8-sph97   1/1     Running   0          13s   192.168.74.139   secure-lab-worker   <none>           <none>
+NAME      	NAMESPACE        	REVISION	UPDATED                               	STATUS  	CHART            	APP VERSION
+gatekeeper	gatekeeper-system	1       	2026-11-26 18:19:05.16154266 +0000 UTC	deployed	gatekeeper-3.16.3	v3.16.3    
+PASS: Gatekeeper installed
+
+========== CREATE CONSTRAINT TEMPLATE ==========
+constrainttemplate.templates.gatekeeper.sh/k8srequiredlabels created
+customresourcedefinition.apiextensions.k8s.io/k8srequiredlabels.constraints.gatekeeper.sh condition met
+
+========== CREATE OWNERSHIP CONSTRAINT ==========
+k8srequiredlabels.constraints.gatekeeper.sh/ns-must-have-owner created
+
+========== WAIT FOR CONSTRAINT PROPAGATION ==========
+Error from server (Forbidden): admission webhook "validation.gatekeeper.sh" denied the request: [ns-must-have-owner] you must provide labels: {"owner"}
+PASS: Namespace without owner label rejected
+
+========== VERIFY LABELLED NAMESPACE ACCEPTED ==========
+namespace/test-labelled created
+true
+PASS: Compliant namespace accepted
+
+========== GATEKEEPER AUDIT VERIFICATION ==========
+Waiting for audit cycle: 1
+Waiting for audit cycle: 2
+Waiting for audit cycle: 3
+Waiting for audit cycle: 4
+Waiting for audit cycle: 5
+Waiting for audit cycle: 6
+Waiting for audit cycle: 7
+Waiting for audit cycle: 8
+Waiting for audit cycle: 9
+Waiting for audit cycle: 10
+Audit violations: 6
+PASS: Gatekeeper audit results captured
+
+========== 5.3: REMOVE GATEKEEPER ==========
+k8srequiredlabels.constraints.gatekeeper.sh "ns-must-have-owner" deleted
+constrainttemplate.templates.gatekeeper.sh "k8srequiredlabels" deleted
+namespace "test-labelled" deleted
+release "gatekeeper" uninstalled
+namespace "gatekeeper-system" deleted
+Remaining Gatekeeper webhooks: 0
+PASS: Gatekeeper removed without residual webhooks
+
+========== VERIFY EXISTING SECURITY CONTROLS ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   47m   v1.30.0
+secure-lab-worker          Ready    <none>          46m   v1.30.0
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/api          1/1     1            1           4m38s
+deployment.apps/rogue        1/1     1            1           4m38s
+deployment.apps/web-client   1/1     1            1           4m38s
+
+NAME                                                 POD-SELECTOR   AGE
+networkpolicy.networking.k8s.io/allow-dns-egress     <none>         2m29s
+networkpolicy.networking.k8s.io/api-allow-from-web   app=api        2m29s
+networkpolicy.networking.k8s.io/default-deny-all     <none>         2m46s
+networkpolicy.networking.k8s.io/web-allow-to-api     app=web        2m29s
+PASS: Application connectivity preserved
+
+========== TASK 5A RESULT ==========
+PASS: Containerd proxy remediation
+PASS: Gatekeeper installation
+PASS: ConstraintTemplate enforcement
+PASS: Namespace ownership policy
+PASS: Compliant namespace accepted
+PASS: Audit evidence captured
+PASS: Gatekeeper securely removed
+PASS: Task 5A completed

@@ -1,0 +1,11 @@
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+Non-authoritative answer:
+Name:	lab-registry-tls
+Address: 172.18.0.5
+
+Non-authoritative answer:
+Name:	lab-registry-tls
+Address: fc00:f853:ccd:e793::5
+

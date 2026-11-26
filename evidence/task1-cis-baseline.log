@@ -1,0 +1,72 @@
+========== VERIFY CLUSTER ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   30m   v1.30.0
+secure-lab-worker          Ready    <none>          30m   v1.30.0
+ok
+========== CREATE BENCHMARK JOB ==========
+
+========== VALIDATE MANIFEST ==========
+job.batch/kube-bench-master created (server dry run)
+
+========== RUN CIS BENCHMARK ==========
+job.batch/kube-bench-master created
+job.batch/kube-bench-master condition met
+
+========== SAVE BASELINE REPORT ==========
+
+========== BENCHMARK SUMMARY ==========
+1.3.1 Edit the Controller Manager pod specification file /etc/kubernetes/manifests/kube-controller-manager.yaml
+on the control plane node and set the --terminated-pod-gc-threshold to an appropriate threshold,
+for example, --terminated-pod-gc-threshold=10
+
+1.3.2 Edit the Controller Manager pod specification file /etc/kubernetes/manifests/kube-controller-manager.yaml
+on the control plane node and set the below parameter.
+--profiling=false
+
+1.4.1 Edit the Scheduler pod specification file /etc/kubernetes/manifests/kube-scheduler.yaml file
+on the control plane node and set the below parameter.
+--profiling=false
+
+
+== Summary master ==
+41 checks PASS
+8 checks FAIL
+11 checks WARN
+0 checks INFO
+
+== Summary total ==
+41 checks PASS
+8 checks FAIL
+11 checks WARN
+0 checks INFO
+
+
+========== FAILED CONTROLS ==========
+[FAIL] 1.1.12 Ensure that the etcd data directory ownership is set to etcd:etcd (Automated)
+[FAIL] 1.2.5 Ensure that the --kubelet-certificate-authority argument is set as appropriate (Automated)
+[FAIL] 1.2.16 Ensure that the --profiling argument is set to false (Automated)
+[FAIL] 1.2.18 Ensure that the --audit-log-maxage argument is set to 30 or as appropriate (Automated)
+[FAIL] 1.2.19 Ensure that the --audit-log-maxbackup argument is set to 10 or as appropriate (Automated)
+[FAIL] 1.2.20 Ensure that the --audit-log-maxsize argument is set to 100 or as appropriate (Automated)
+[FAIL] 1.3.2 Ensure that the --profiling argument is set to false (Automated)
+[FAIL] 1.4.1 Ensure that the --profiling argument is set to false (Automated)
+
+========== PROFILING CONTROLS ==========
+[FAIL] 1.2.16 Ensure that the --profiling argument is set to false (Automated)
+[FAIL] 1.3.2 Ensure that the --profiling argument is set to false (Automated)
+[FAIL] 1.4.1 Ensure that the --profiling argument is set to false (Automated)
+--profiling=false
+--profiling=false
+--profiling=false
+
+========== RESULT COUNTS ==========
+PASS   41
+FAIL   8
+WARN   11
+INFO   5
+
+========== VERIFY EVIDENCE ==========
+-rw-rw-r-- 1 ubuntu ubuntu 11K Nov 26 18:03 kube-bench-before.txt
+c0c880e8bd1770eb86800e3e3339f6404b488e8257334a50127843abc9bd5c1f  kube-bench-before.txt
+PASS: Baseline CIS benchmark executed
+PASS: Baseline evidence preserved

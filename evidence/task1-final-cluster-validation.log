@@ -1,0 +1,66 @@
+========== VERIFY CURRENT NODE STATUS ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   27m   v1.30.0
+secure-lab-worker          Ready    <none>          27m   v1.30.0
+node/secure-lab-control-plane condition met
+node/secure-lab-worker condition met
+
+========== VERIFY CALICO DAEMONSET ==========
+NAME          DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE
+calico-node   2         2         2       2            2           kubernetes.io/os=linux   26m
+true
+
+========== RESTART CALICO CONTROLLER ==========
+deployment.apps/calico-kube-controllers restarted
+Waiting for deployment "calico-kube-controllers" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "calico-kube-controllers" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "calico-kube-controllers" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "calico-kube-controllers" rollout to finish: 0 of 1 updated replicas are available...
+deployment "calico-kube-controllers" successfully rolled out
+
+========== VERIFY COREDNS ==========
+deployment "coredns" successfully rolled out
+
+========== VERIFY STORAGE PROVISIONER ==========
+deployment "local-path-provisioner" successfully rolled out
+
+========== FINAL CLUSTER STATUS ==========
+NAME                       STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+secure-lab-control-plane   Ready    control-plane   27m   v1.30.0   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.15
+secure-lab-worker          Ready    <none>          27m   v1.30.0   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.15
+NAMESPACE            NAME                                               READY   STATUS    RESTARTS      AGE
+kube-system          calico-kube-controllers-57cb8ffb77-xbrzc           1/1     Running   0             2s
+kube-system          calico-node-qcz5m                                  1/1     Running   0             73s
+kube-system          calico-node-tqwdr                                  1/1     Running   0             73s
+kube-system          coredns-7db6d8ff4d-9jtp9                           1/1     Running   0             27m
+kube-system          coredns-7db6d8ff4d-k65vv                           1/1     Running   0             27m
+kube-system          etcd-secure-lab-control-plane                      1/1     Running   0             27m
+kube-system          kube-apiserver-secure-lab-control-plane            1/1     Running   0             27m
+kube-system          kube-controller-manager-secure-lab-control-plane   1/1     Running   0             27m
+kube-system          kube-proxy-ggj2g                                   1/1     Running   0             27m
+kube-system          kube-proxy-vds8f                                   1/1     Running   0             27m
+kube-system          kube-scheduler-secure-lab-control-plane            1/1     Running   0             27m
+local-path-storage   local-path-provisioner-988d74bc-9dbr4              1/1     Running   1 (32s ago)   27m
+
+========== STRICT NODE VALIDATION ==========
+true
+
+========== VERIFY API SERVER ==========
+ok
+========== VERIFY AUDIT LOG ==========
+-rw------- 1 root root 7.2M Nov 26 18:00 /var/log/kubernetes/audit.log
+
+========== RESOURCE STATUS ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.7Gi       187Mi        20Mi       2.2Gi       2.1Gi
+Swap:          4.0Gi       1.0Gi       3.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   20G  9.0G  68% /
+
+PASS: Kubernetes nodes 2/2 Ready
+PASS: Calico DaemonSet 2/2 Ready
+PASS: Calico controller operational
+PASS: CoreDNS operational
+PASS: Storage provisioner operational
+PASS: Audit logging operational
+PASS: Task 1.5 fully completed

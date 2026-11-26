@@ -1,0 +1,44 @@
+# Downloaded executables and archives
+/bin/
+*.tar.gz
+*.tgz
+*.zip
+
+# Private certificates and cryptographic keys
+/certs/
+*.key
+*.pem
+*.p12
+*.pfx
+*.csr
+
+# Kubernetes encryption material
+/cluster/policies/encryption-config.yaml
+
+# Raw audit data
+/audit.log
+/audit.log.*
+
+# Credentials and authentication
+.env
+.env.*
+!.env.example
+.kube/
+*kubeconfig*
+*credentials.json
+*token.txt
+*secret-values*
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+__pycache__/
+.venv/
+.cache/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

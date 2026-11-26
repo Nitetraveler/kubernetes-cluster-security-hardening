@@ -1,0 +1,47 @@
+========== CREATE SECURE-LAB CLUSTER ==========
+Creating cluster "secure-lab" ...
+ • Ensuring node image (kindest/node:v1.30.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.30.0) 🖼
+ • Preparing nodes 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+Set kubectl context to "kind-secure-lab"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-secure-lab
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+
+========== VERIFY CLUSTER ==========
+secure-lab
+secure-lab-control-plane
+secure-lab-worker
+kind-secure-lab
+
+========== INITIAL NODE STATUS ==========
+NAME                       STATUS     ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+secure-lab-control-plane   NotReady   control-plane   23s   v1.30.0   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.15
+secure-lab-worker          NotReady   <none>          4s    v1.30.0   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.15
+
+========== VERIFY API SERVER SECURITY FLAGS ==========
+    - --audit-log-maxage=7
+    - --audit-log-maxbackup=3
+    - --audit-log-maxsize=50
+    - --audit-log-path=/var/log/kubernetes/audit.log
+    - --audit-policy-file=/etc/kubernetes/policies/audit-policy.yaml
+    - --encryption-provider-config=/etc/kubernetes/policies/encryption-config.yaml
+
+========== VERIFY CONTAINERD REGISTRY CONFIG ==========
+--- secure-lab-control-plane ---
+      config_path = "/etc/containerd/certs.d"
+--- secure-lab-worker ---
+      config_path = "/etc/containerd/certs.d"
+
+PASS: Two-node cluster created

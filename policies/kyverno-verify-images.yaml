@@ -1,0 +1,38 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-shop-images
+spec:
+  validationFailureAction: Enforce
+  background: false
+  rules:
+    - name: verify-storefront-signature
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - shop
+      verifyImages:
+        - imageReferences:
+            - "lab-registry:5000/*"
+          type: Cosign
+          imageRegistryCredentials:
+            allowInsecureRegistry: true
+          mutateDigest: true
+          verifyDigest: true
+          required: true
+          attestors:
+            - count: 1
+              entries:
+                - keys:
+                    rekor:
+                      ignoreTlog: true
+                    ctlog:
+                      ignoreSCT: true
+                    publicKeys: |-
+                      -----BEGIN PUBLIC KEY-----
+                      MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAENYQYU+glCe/tu2e8okYpKqfTGTQD
+                      LJjOK1fZ0oMMkAiUbkvbSgqHDRDZhvBMt/8G0qMHP3MJgjv0N03Mic2+VA==
+                      -----END PUBLIC KEY-----

@@ -1,0 +1,509 @@
+apiVersion: v1
+items:
+- apiVersion: wgpolicyk8s.io/v1alpha2
+  kind: PolicyReport
+  metadata:
+    creationTimestamp: "2026-11-26T18:22:44Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/managed-by: kyverno
+    name: 068b8cd2-8b89-4080-a6d0-ebd901678f08
+    namespace: shop
+    ownerReferences:
+    - apiVersion: apps/v1
+      kind: ReplicaSet
+      name: api-75db598466
+      uid: 068b8cd2-8b89-4080-a6d0-ebd901678f08
+    resourceVersion: "6211"
+    uid: 38308c83-66d7-4a01-a33d-721d63bdecf7
+  results:
+  - message: validation rule 'autogen-require-explicit-tag' passed.
+    policy: disallow-latest-tag
+    result: pass
+    rule: autogen-require-explicit-tag
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717354
+  - message: validation rule 'autogen-check-resources' passed.
+    policy: require-requests-limits
+    result: pass
+    rule: autogen-check-resources
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717354
+  - message: validation rule 'autogen-approved-registries' passed.
+    policy: restrict-image-registries
+    result: pass
+    rule: autogen-approved-registries
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717354
+  scope:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: api-75db598466
+    namespace: shop
+    uid: 068b8cd2-8b89-4080-a6d0-ebd901678f08
+  summary:
+    error: 0
+    fail: 0
+    pass: 3
+    skip: 0
+    warn: 0
+- apiVersion: wgpolicyk8s.io/v1alpha2
+  kind: PolicyReport
+  metadata:
+    creationTimestamp: "2026-11-26T18:22:13Z"
+    generation: 2
+    labels:
+      app.kubernetes.io/managed-by: kyverno
+    name: 47eb3e28-2f48-4103-b55c-f72c36e93eab
+    namespace: shop
+    ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: rogue
+      uid: 47eb3e28-2f48-4103-b55c-f72c36e93eab
+    resourceVersion: "6189"
+    uid: 5c53250e-faa5-4263-bba9-514bf8e86e92
+  results:
+  - message: validation rule 'autogen-require-explicit-tag' passed.
+    policy: disallow-latest-tag
+    result: pass
+    rule: autogen-require-explicit-tag
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  - message: validation rule 'autogen-check-resources' passed.
+    policy: require-requests-limits
+    result: pass
+    rule: autogen-check-resources
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  - message: validation rule 'autogen-approved-registries' passed.
+    policy: restrict-image-registries
+    result: pass
+    rule: autogen-approved-registries
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  scope:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: rogue
+    namespace: shop
+    uid: 47eb3e28-2f48-4103-b55c-f72c36e93eab
+  summary:
+    error: 0
+    fail: 0
+    pass: 3
+    skip: 0
+    warn: 0
+- apiVersion: wgpolicyk8s.io/v1alpha2
+  kind: PolicyReport
+  metadata:
+    creationTimestamp: "2026-11-26T18:22:12Z"
+    generation: 2
+    labels:
+      app.kubernetes.io/managed-by: kyverno
+    name: 4a0f8081-5b8e-4753-8930-ce3e7838e753
+    namespace: shop
+    ownerReferences:
+    - apiVersion: apps/v1
+      kind: ReplicaSet
+      name: web-client-57745475fc
+      uid: 4a0f8081-5b8e-4753-8930-ce3e7838e753
+    resourceVersion: "6203"
+    uid: 5acea653-8525-41bd-9f9f-f7e662c8ee76
+  results:
+  - message: validation rule 'autogen-require-explicit-tag' passed.
+    policy: disallow-latest-tag
+    result: pass
+    rule: autogen-require-explicit-tag
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  - message: validation rule 'autogen-check-resources' passed.
+    policy: require-requests-limits
+    result: pass
+    rule: autogen-check-resources
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  - message: validation rule 'autogen-approved-registries' passed.
+    policy: restrict-image-registries
+    result: pass
+    rule: autogen-approved-registries
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  scope:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: web-client-57745475fc
+    namespace: shop
+    uid: 4a0f8081-5b8e-4753-8930-ce3e7838e753
+  summary:
+    error: 0
+    fail: 0
+    pass: 3
+    skip: 0
+    warn: 0
+- apiVersion: wgpolicyk8s.io/v1alpha2
+  kind: PolicyReport
+  metadata:
+    creationTimestamp: "2026-11-26T18:22:12Z"
+    generation: 2
+    labels:
+      app.kubernetes.io/managed-by: kyverno
+    name: 4d0a3dfd-b69e-43b0-b17f-911ab8b9e385
+    namespace: shop
+    ownerReferences:
+    - apiVersion: apps/v1
+      kind: ReplicaSet
+      name: api-86c8bbff7d
+      uid: 4d0a3dfd-b69e-43b0-b17f-911ab8b9e385
+    resourceVersion: "6198"
+    uid: 4d09ee7f-4b4a-42ab-9b99-4b53da0905e1
+  results:
+  - message: validation rule 'autogen-require-explicit-tag' passed.
+    policy: disallow-latest-tag
+    result: pass
+    rule: autogen-require-explicit-tag
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  - message: validation rule 'autogen-check-resources' passed.
+    policy: require-requests-limits
+    result: pass
+    rule: autogen-check-resources
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  - message: validation rule 'autogen-approved-registries' passed.
+    policy: restrict-image-registries
+    result: pass
+    rule: autogen-approved-registries
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  scope:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: api-86c8bbff7d
+    namespace: shop
+    uid: 4d0a3dfd-b69e-43b0-b17f-911ab8b9e385
+  summary:
+    error: 0
+    fail: 0
+    pass: 3
+    skip: 0
+    warn: 0
+- apiVersion: wgpolicyk8s.io/v1alpha2
+  kind: PolicyReport
+  metadata:
+    creationTimestamp: "2026-11-26T18:22:12Z"
+    generation: 2
+    labels:
+      app.kubernetes.io/managed-by: kyverno
+    name: 8381bddb-64d4-4eee-9f1e-5af5a1120d23
+    namespace: shop
+    ownerReferences:
+    - apiVersion: apps/v1
+      kind: ReplicaSet
+      name: rogue-67485c777
+      uid: 8381bddb-64d4-4eee-9f1e-5af5a1120d23
+    resourceVersion: "6199"
+    uid: a8207c09-80f5-41db-9c46-1fb39e71986e
+  results:
+  - message: validation rule 'autogen-require-explicit-tag' passed.
+    policy: disallow-latest-tag
+    result: pass
+    rule: autogen-require-explicit-tag
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  - message: validation rule 'autogen-check-resources' passed.
+    policy: require-requests-limits
+    result: pass
+    rule: autogen-check-resources
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  - message: validation rule 'autogen-approved-registries' passed.
+    policy: restrict-image-registries
+    result: pass
+    rule: autogen-approved-registries
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  scope:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: rogue-67485c777
+    namespace: shop
+    uid: 8381bddb-64d4-4eee-9f1e-5af5a1120d23
+  summary:
+    error: 0
+    fail: 0
+    pass: 3
+    skip: 0
+    warn: 0
+- apiVersion: wgpolicyk8s.io/v1alpha2
+  kind: PolicyReport
+  metadata:
+    creationTimestamp: "2026-11-26T18:22:13Z"
+    generation: 2
+    labels:
+      app.kubernetes.io/managed-by: kyverno
+    name: 98c92007-221f-4c4d-bc54-9c0c04ee08c0
+    namespace: shop
+    ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: web-client
+      uid: 98c92007-221f-4c4d-bc54-9c0c04ee08c0
+    resourceVersion: "6191"
+    uid: ed0b3220-faf0-41dc-8ba1-51dfed347888
+  results:
+  - message: validation rule 'autogen-require-explicit-tag' passed.
+    policy: disallow-latest-tag
+    result: pass
+    rule: autogen-require-explicit-tag
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  - message: validation rule 'autogen-check-resources' passed.
+    policy: require-requests-limits
+    result: pass
+    rule: autogen-check-resources
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  - message: validation rule 'autogen-approved-registries' passed.
+    policy: restrict-image-registries
+    result: pass
+    rule: autogen-approved-registries
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  scope:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: web-client
+    namespace: shop
+    uid: 98c92007-221f-4c4d-bc54-9c0c04ee08c0
+  summary:
+    error: 0
+    fail: 0
+    pass: 3
+    skip: 0
+    warn: 0
+- apiVersion: wgpolicyk8s.io/v1alpha2
+  kind: PolicyReport
+  metadata:
+    creationTimestamp: "2026-11-26T18:22:12Z"
+    generation: 2
+    labels:
+      app.kubernetes.io/managed-by: kyverno
+    name: 9b3e1acf-9f64-4081-b907-c79de8ec195b
+    namespace: shop
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: rogue-67485c777-kqlj6
+      uid: 9b3e1acf-9f64-4081-b907-c79de8ec195b
+    resourceVersion: "6194"
+    uid: 35e8bc89-9e43-47d6-89cf-f2512ae6f127
+  results:
+  - message: validation rule 'require-explicit-tag' passed.
+    policy: disallow-latest-tag
+    result: pass
+    rule: require-explicit-tag
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  - message: validation rule 'check-resources' passed.
+    policy: require-requests-limits
+    result: pass
+    rule: check-resources
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  - message: validation rule 'approved-registries' passed.
+    policy: restrict-image-registries
+    result: pass
+    rule: approved-registries
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  scope:
+    apiVersion: v1
+    kind: Pod
+    name: rogue-67485c777-kqlj6
+    namespace: shop
+    uid: 9b3e1acf-9f64-4081-b907-c79de8ec195b
+  summary:
+    error: 0
+    fail: 0
+    pass: 3
+    skip: 0
+    warn: 0
+- apiVersion: wgpolicyk8s.io/v1alpha2
+  kind: PolicyReport
+  metadata:
+    creationTimestamp: "2026-11-26T18:22:12Z"
+    generation: 2
+    labels:
+      app.kubernetes.io/managed-by: kyverno
+    name: a8bebffe-99ce-4dac-8534-47bda80854c7
+    namespace: shop
+    ownerReferences:
+    - apiVersion: v1
+      kind: Pod
+      name: web-client-57745475fc-2dm5c
+      uid: a8bebffe-99ce-4dac-8534-47bda80854c7
+    resourceVersion: "6196"
+    uid: 62fe89ff-f024-4806-83a9-d81a005e1f5b
+  results:
+  - message: validation rule 'require-explicit-tag' passed.
+    policy: disallow-latest-tag
+    result: pass
+    rule: require-explicit-tag
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  - message: validation rule 'check-resources' passed.
+    policy: require-requests-limits
+    result: pass
+    rule: check-resources
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  - message: validation rule 'approved-registries' passed.
+    policy: restrict-image-registries
+    result: pass
+    rule: approved-registries
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717352
+  scope:
+    apiVersion: v1
+    kind: Pod
+    name: web-client-57745475fc-2dm5c
+    namespace: shop
+    uid: a8bebffe-99ce-4dac-8534-47bda80854c7
+  summary:
+    error: 0
+    fail: 0
+    pass: 3
+    skip: 0
+    warn: 0
+- apiVersion: wgpolicyk8s.io/v1alpha2
+  kind: PolicyReport
+  metadata:
+    creationTimestamp: "2026-11-26T18:22:13Z"
+    generation: 3
+    labels:
+      app.kubernetes.io/managed-by: kyverno
+    name: fa219e9b-07f5-4863-b796-47885036126f
+    namespace: shop
+    ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: api
+      uid: fa219e9b-07f5-4863-b796-47885036126f
+    resourceVersion: "6187"
+    uid: 145510ad-f46e-46ba-8caa-0d9b1aac0500
+  results:
+  - message: validation rule 'autogen-require-explicit-tag' passed.
+    policy: disallow-latest-tag
+    result: pass
+    rule: autogen-require-explicit-tag
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717351
+  - message: validation rule 'autogen-check-resources' passed.
+    policy: require-requests-limits
+    result: pass
+    rule: autogen-check-resources
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717351
+  - message: validation rule 'autogen-approved-registries' passed.
+    policy: restrict-image-registries
+    result: pass
+    rule: autogen-approved-registries
+    scored: true
+    source: kyverno
+    timestamp:
+      nanos: 0
+      seconds: 1795717351
+  scope:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: api
+    namespace: shop
+    uid: fa219e9b-07f5-4863-b796-47885036126f
+  summary:
+    error: 0
+    fail: 0
+    pass: 3
+    skip: 0
+    warn: 0
+kind: List
+metadata:
+  resourceVersion: ""

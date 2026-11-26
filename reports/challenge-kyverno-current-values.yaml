@@ -1,0 +1,1272 @@
+COMPUTED VALUES:
+admissionController:
+  antiAffinity:
+    enabled: true
+  apiPriorityAndFairness: false
+  caCertificates:
+    data: null
+    volume: {}
+  container:
+    extraArgs: {}
+    extraEnvVars: []
+    image:
+      pullPolicy: IfNotPresent
+      registry: ghcr.io
+      repository: kyverno/kyverno
+      tag: null
+    resources:
+      limits:
+        memory: 384Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      privileged: false
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+  createSelfSignedCert: false
+  dnsPolicy: ClusterFirst
+  extraContainers: []
+  extraInitContainers: []
+  featuresOverride:
+    admissionReports:
+      backPressureThreshold: 1000
+  hostNetwork: false
+  imagePullSecrets: []
+  initContainer:
+    extraArgs: {}
+    extraEnvVars: []
+    image:
+      pullPolicy: null
+      registry: ghcr.io
+      repository: kyverno/kyvernopre
+      tag: null
+    resources:
+      limits:
+        cpu: 100m
+        memory: 256Mi
+      requests:
+        cpu: 10m
+        memory: 64Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      privileged: false
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+  livenessProbe:
+    failureThreshold: 2
+    httpGet:
+      path: /health/liveness
+      port: 9443
+      scheme: HTTPS
+    initialDelaySeconds: 15
+    periodSeconds: 30
+    successThreshold: 1
+    timeoutSeconds: 5
+  metering:
+    collector: ""
+    config: prometheus
+    creds: ""
+    disabled: false
+    port: 8000
+  metricsService:
+    annotations: {}
+    create: true
+    nodePort: null
+    port: 8000
+    type: ClusterIP
+  networkPolicy:
+    enabled: false
+    ingressFrom: []
+  nodeAffinity: {}
+  nodeSelector: {}
+  podAffinity: {}
+  podAnnotations: {}
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+    - podAffinityTerm:
+        labelSelector:
+          matchExpressions:
+          - key: app.kubernetes.io/component
+            operator: In
+            values:
+            - admission-controller
+        topologyKey: kubernetes.io/hostname
+      weight: 1
+  podDisruptionBudget:
+    enabled: false
+    maxUnavailable: null
+    minAvailable: 1
+  podLabels: {}
+  podSecurityContext: {}
+  priorityClassName: ""
+  priorityLevelConfigurationSpec:
+    limited:
+      limitResponse:
+        queuing:
+          queueLengthLimit: 50
+        type: Queue
+      nominalConcurrencyShares: 10
+    type: Limited
+  profiling:
+    enabled: false
+    nodePort: null
+    port: 6060
+    serviceType: ClusterIP
+  rbac:
+    clusterRole:
+      extraResources: []
+    coreClusterRole:
+      extraResources:
+      - apiGroups:
+        - '*'
+        resources:
+        - '*'
+        verbs:
+        - get
+        - list
+        - watch
+    create: true
+    serviceAccount:
+      annotations: {}
+      name: null
+  readinessProbe:
+    failureThreshold: 6
+    httpGet:
+      path: /health/readiness
+      port: 9443
+      scheme: HTTPS
+    initialDelaySeconds: 5
+    periodSeconds: 10
+    successThreshold: 1
+    timeoutSeconds: 5
+  replicas: null
+  revisionHistoryLimit: 10
+  service:
+    annotations: {}
+    nodePort: null
+    port: 443
+    type: ClusterIP
+  serviceMonitor:
+    additionalLabels: {}
+    enabled: false
+    interval: 30s
+    metricRelabelings: []
+    namespace: null
+    relabelings: []
+    scrapeTimeout: 25s
+    secure: false
+    tlsConfig: {}
+  sigstoreVolume:
+    emptyDir: {}
+  startupProbe:
+    failureThreshold: 20
+    httpGet:
+      path: /health/liveness
+      port: 9443
+      scheme: HTTPS
+    initialDelaySeconds: 2
+    periodSeconds: 6
+  tolerations: []
+  topologySpreadConstraints: []
+  tracing:
+    address: null
+    creds: ""
+    enabled: false
+    port: null
+  tufRootMountPath: /.sigstore
+  updateStrategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 40%
+    type: RollingUpdate
+  webhookServer:
+    port: 9443
+apiVersionOverride:
+  podDisruptionBudget: null
+backgroundController:
+  antiAffinity:
+    enabled: true
+  caCertificates:
+    data: null
+    volume: {}
+  dnsPolicy: ClusterFirst
+  enabled: true
+  extraArgs: {}
+  extraEnvVars: []
+  featuresOverride: {}
+  hostNetwork: false
+  image:
+    pullPolicy: IfNotPresent
+    registry: ghcr.io
+    repository: kyverno/background-controller
+    tag: null
+  imagePullSecrets: []
+  metering:
+    collector: ""
+    config: prometheus
+    creds: ""
+    disabled: false
+    port: 8000
+  metricsService:
+    annotations: {}
+    create: true
+    nodePort: null
+    port: 8000
+    type: ClusterIP
+  networkPolicy:
+    enabled: false
+    ingressFrom: []
+  nodeAffinity: {}
+  nodeSelector: {}
+  podAffinity: {}
+  podAnnotations: {}
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+    - podAffinityTerm:
+        labelSelector:
+          matchExpressions:
+          - key: app.kubernetes.io/component
+            operator: In
+            values:
+            - background-controller
+        topologyKey: kubernetes.io/hostname
+      weight: 1
+  podDisruptionBudget:
+    enabled: false
+    maxUnavailable: null
+    minAvailable: 1
+  podLabels: {}
+  podSecurityContext: {}
+  priorityClassName: ""
+  profiling:
+    enabled: false
+    nodePort: null
+    port: 6060
+    serviceType: ClusterIP
+  rbac:
+    clusterRole:
+      extraResources: []
+    coreClusterRole:
+      extraResources:
+      - apiGroups:
+        - '*'
+        resources:
+        - '*'
+        verbs:
+        - get
+        - list
+        - watch
+      - apiGroups:
+        - networking.k8s.io
+        resources:
+        - ingresses
+        - ingressclasses
+        - networkpolicies
+        verbs:
+        - create
+        - update
+        - patch
+        - delete
+      - apiGroups:
+        - rbac.authorization.k8s.io
+        resources:
+        - rolebindings
+        - roles
+        verbs:
+        - create
+        - update
+        - patch
+        - delete
+      - apiGroups:
+        - ""
+        resources:
+        - configmaps
+        - secrets
+        - resourcequotas
+        - limitranges
+        verbs:
+        - create
+        - update
+        - patch
+        - delete
+    create: true
+    serviceAccount:
+      annotations: {}
+      name: null
+  replicas: null
+  resources:
+    limits:
+      memory: 128Mi
+    requests:
+      cpu: 100m
+      memory: 64Mi
+  revisionHistoryLimit: 10
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+      - ALL
+    privileged: false
+    readOnlyRootFilesystem: true
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+  serviceMonitor:
+    additionalLabels: {}
+    enabled: false
+    interval: 30s
+    metricRelabelings: []
+    namespace: null
+    relabelings: []
+    scrapeTimeout: 25s
+    secure: false
+    tlsConfig: {}
+  tolerations: []
+  topologySpreadConstraints: []
+  tracing:
+    address: null
+    creds: ""
+    enabled: false
+    port: null
+  updateStrategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 40%
+    type: RollingUpdate
+cleanupController:
+  antiAffinity:
+    enabled: true
+  createSelfSignedCert: false
+  dnsPolicy: ClusterFirst
+  enabled: true
+  extraArgs: {}
+  extraEnvVars: []
+  featuresOverride: {}
+  hostNetwork: false
+  image:
+    pullPolicy: IfNotPresent
+    registry: ghcr.io
+    repository: kyverno/cleanup-controller
+    tag: null
+  imagePullSecrets: []
+  livenessProbe:
+    failureThreshold: 2
+    httpGet:
+      path: /health/liveness
+      port: 9443
+      scheme: HTTPS
+    initialDelaySeconds: 15
+    periodSeconds: 30
+    successThreshold: 1
+    timeoutSeconds: 5
+  metering:
+    collector: ""
+    config: prometheus
+    creds: ""
+    disabled: false
+    port: 8000
+  metricsService:
+    annotations: {}
+    create: true
+    nodePort: null
+    port: 8000
+    type: ClusterIP
+  networkPolicy:
+    enabled: false
+    ingressFrom: []
+  nodeAffinity: {}
+  nodeSelector: {}
+  podAffinity: {}
+  podAnnotations: {}
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+    - podAffinityTerm:
+        labelSelector:
+          matchExpressions:
+          - key: app.kubernetes.io/component
+            operator: In
+            values:
+            - cleanup-controller
+        topologyKey: kubernetes.io/hostname
+      weight: 1
+  podDisruptionBudget:
+    enabled: false
+    maxUnavailable: null
+    minAvailable: 1
+  podLabels: {}
+  podSecurityContext: {}
+  priorityClassName: ""
+  profiling:
+    enabled: false
+    nodePort: null
+    port: 6060
+    serviceType: ClusterIP
+  rbac:
+    clusterRole:
+      extraResources: []
+    create: true
+    serviceAccount:
+      annotations: {}
+      name: null
+  readinessProbe:
+    failureThreshold: 6
+    httpGet:
+      path: /health/readiness
+      port: 9443
+      scheme: HTTPS
+    initialDelaySeconds: 5
+    periodSeconds: 10
+    successThreshold: 1
+    timeoutSeconds: 5
+  replicas: null
+  resources:
+    limits:
+      memory: 128Mi
+    requests:
+      cpu: 100m
+      memory: 64Mi
+  revisionHistoryLimit: 10
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+      - ALL
+    privileged: false
+    readOnlyRootFilesystem: true
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+  server:
+    port: 9443
+  service:
+    annotations: {}
+    nodePort: null
+    port: 443
+    type: ClusterIP
+  serviceMonitor:
+    additionalLabels: {}
+    enabled: false
+    interval: 30s
+    metricRelabelings: []
+    namespace: null
+    relabelings: []
+    scrapeTimeout: 25s
+    secure: false
+    tlsConfig: {}
+  startupProbe:
+    failureThreshold: 20
+    httpGet:
+      path: /health/liveness
+      port: 9443
+      scheme: HTTPS
+    initialDelaySeconds: 2
+    periodSeconds: 6
+  tolerations: []
+  topologySpreadConstraints: []
+  tracing:
+    address: null
+    creds: ""
+    enabled: false
+    port: null
+  updateStrategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 40%
+    type: RollingUpdate
+  webhookServer:
+    port: 9443
+cleanupJobs:
+  admissionReports:
+    backoffLimit: 3
+    enabled: true
+    history:
+      failure: 1
+      success: 1
+    image:
+      pullPolicy: null
+      registry: null
+      repository: bitnami/kubectl
+      tag: 1.28.5
+    imagePullSecrets: []
+    nodeAffinity: {}
+    nodeSelector: {}
+    podAffinity: {}
+    podAnnotations: {}
+    podAntiAffinity: {}
+    podLabels: {}
+    podSecurityContext: {}
+    priorityClassName: ""
+    resources: {}
+    schedule: '*/10 * * * *'
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      privileged: false
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+    threshold: 10000
+    tolerations: []
+  clusterAdmissionReports:
+    backoffLimit: 3
+    enabled: true
+    history:
+      failure: 1
+      success: 1
+    image:
+      pullPolicy: null
+      registry: null
+      repository: bitnami/kubectl
+      tag: 1.28.5
+    imagePullSecrets: []
+    nodeAffinity: {}
+    nodeSelector: {}
+    podAffinity: {}
+    podAnnotations: {}
+    podAntiAffinity: {}
+    podLabels: {}
+    podSecurityContext: {}
+    priorityClassName: ""
+    resources: {}
+    schedule: '*/10 * * * *'
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      privileged: false
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+    threshold: 10000
+    tolerations: []
+  clusterEphemeralReports:
+    backoffLimit: 3
+    enabled: true
+    history:
+      failure: 1
+      success: 1
+    image:
+      pullPolicy: null
+      registry: null
+      repository: bitnami/kubectl
+      tag: 1.28.5
+    imagePullSecrets: []
+    nodeAffinity: {}
+    nodeSelector: {}
+    podAffinity: {}
+    podAnnotations: {}
+    podAntiAffinity: {}
+    podLabels: {}
+    podSecurityContext: {}
+    priorityClassName: ""
+    resources: {}
+    schedule: '*/10 * * * *'
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      privileged: false
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+    threshold: 10000
+    tolerations: []
+    ttlSecondsAfterFinished: ""
+  ephemeralReports:
+    backoffLimit: 3
+    enabled: true
+    history:
+      failure: 1
+      success: 1
+    image:
+      pullPolicy: null
+      registry: null
+      repository: bitnami/kubectl
+      tag: 1.28.5
+    imagePullSecrets: []
+    nodeAffinity: {}
+    nodeSelector: {}
+    podAffinity: {}
+    podAnnotations: {}
+    podAntiAffinity: {}
+    podLabels: {}
+    podSecurityContext: {}
+    priorityClassName: ""
+    resources: {}
+    schedule: '*/10 * * * *'
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      privileged: false
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+    threshold: 10000
+    tolerations: []
+    ttlSecondsAfterFinished: ""
+  updateRequests:
+    backoffLimit: 3
+    enabled: true
+    history:
+      failure: 1
+      success: 1
+    image:
+      pullPolicy: null
+      registry: null
+      repository: bitnami/kubectl
+      tag: 1.28.5
+    imagePullSecrets: []
+    nodeAffinity: {}
+    nodeSelector: {}
+    podAffinity: {}
+    podAnnotations: {}
+    podAntiAffinity: {}
+    podLabels: {}
+    podSecurityContext: {}
+    priorityClassName: ""
+    resources: {}
+    schedule: '*/10 * * * *'
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      privileged: false
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+    threshold: 10000
+    tolerations: []
+    ttlSecondsAfterFinished: ""
+config:
+  annotations: {}
+  create: true
+  defaultRegistry: docker.io
+  enableDefaultRegistryMutation: true
+  excludeClusterRoles: []
+  excludeGroups:
+  - system:nodes
+  excludeKyvernoNamespace: true
+  excludeRoles: []
+  excludeUsernames: []
+  generateSuccessEvents: false
+  matchConditions: []
+  name: null
+  preserve: true
+  resourceFilters:
+  - '[Event,*,*]'
+  - '[*/*,kube-system,*]'
+  - '[*/*,kube-public,*]'
+  - '[*/*,kube-node-lease,*]'
+  - '[Node,*,*]'
+  - '[Node/*,*,*]'
+  - '[APIService,*,*]'
+  - '[APIService/*,*,*]'
+  - '[TokenReview,*,*]'
+  - '[SubjectAccessReview,*,*]'
+  - '[SelfSubjectAccessReview,*,*]'
+  - '[Binding,*,*]'
+  - '[Pod/binding,*,*]'
+  - '[ReplicaSet,*,*]'
+  - '[ReplicaSet/*,*,*]'
+  - '[AdmissionReport,*,*]'
+  - '[AdmissionReport/*,*,*]'
+  - '[ClusterAdmissionReport,*,*]'
+  - '[ClusterAdmissionReport/*,*,*]'
+  - '[BackgroundScanReport,*,*]'
+  - '[BackgroundScanReport/*,*,*]'
+  - '[ClusterBackgroundScanReport,*,*]'
+  - '[ClusterBackgroundScanReport/*,*,*]'
+  - '[ClusterRole,*,{{ template "kyverno.admission-controller.roleName" . }}]'
+  - '[ClusterRole,*,{{ template "kyverno.admission-controller.roleName" . }}:core]'
+  - '[ClusterRole,*,{{ template "kyverno.admission-controller.roleName" . }}:additional]'
+  - '[ClusterRole,*,{{ template "kyverno.background-controller.roleName" . }}]'
+  - '[ClusterRole,*,{{ template "kyverno.background-controller.roleName" . }}:core]'
+  - '[ClusterRole,*,{{ template "kyverno.background-controller.roleName" . }}:additional]'
+  - '[ClusterRole,*,{{ template "kyverno.cleanup-controller.roleName" . }}]'
+  - '[ClusterRole,*,{{ template "kyverno.cleanup-controller.roleName" . }}:core]'
+  - '[ClusterRole,*,{{ template "kyverno.cleanup-controller.roleName" . }}:additional]'
+  - '[ClusterRole,*,{{ template "kyverno.reports-controller.roleName" . }}]'
+  - '[ClusterRole,*,{{ template "kyverno.reports-controller.roleName" . }}:core]'
+  - '[ClusterRole,*,{{ template "kyverno.reports-controller.roleName" . }}:additional]'
+  - '[ClusterRoleBinding,*,{{ template "kyverno.admission-controller.roleName" . }}]'
+  - '[ClusterRoleBinding,*,{{ template "kyverno.background-controller.roleName" .
+    }}]'
+  - '[ClusterRoleBinding,*,{{ template "kyverno.cleanup-controller.roleName" . }}]'
+  - '[ClusterRoleBinding,*,{{ template "kyverno.reports-controller.roleName" . }}]'
+  - '[ServiceAccount,{{ include "kyverno.namespace" . }},{{ template "kyverno.admission-controller.serviceAccountName"
+    . }}]'
+  - '[ServiceAccount/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.admission-controller.serviceAccountName"
+    . }}]'
+  - '[ServiceAccount,{{ include "kyverno.namespace" . }},{{ template "kyverno.background-controller.serviceAccountName"
+    . }}]'
+  - '[ServiceAccount/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.background-controller.serviceAccountName"
+    . }}]'
+  - '[ServiceAccount,{{ include "kyverno.namespace" . }},{{ template "kyverno.cleanup-controller.serviceAccountName"
+    . }}]'
+  - '[ServiceAccount/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.cleanup-controller.serviceAccountName"
+    . }}]'
+  - '[ServiceAccount,{{ include "kyverno.namespace" . }},{{ template "kyverno.reports-controller.serviceAccountName"
+    . }}]'
+  - '[ServiceAccount/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.reports-controller.serviceAccountName"
+    . }}]'
+  - '[Role,{{ include "kyverno.namespace" . }},{{ template "kyverno.admission-controller.roleName"
+    . }}]'
+  - '[Role,{{ include "kyverno.namespace" . }},{{ template "kyverno.background-controller.roleName"
+    . }}]'
+  - '[Role,{{ include "kyverno.namespace" . }},{{ template "kyverno.cleanup-controller.roleName"
+    . }}]'
+  - '[Role,{{ include "kyverno.namespace" . }},{{ template "kyverno.reports-controller.roleName"
+    . }}]'
+  - '[RoleBinding,{{ include "kyverno.namespace" . }},{{ template "kyverno.admission-controller.roleName"
+    . }}]'
+  - '[RoleBinding,{{ include "kyverno.namespace" . }},{{ template "kyverno.background-controller.roleName"
+    . }}]'
+  - '[RoleBinding,{{ include "kyverno.namespace" . }},{{ template "kyverno.cleanup-controller.roleName"
+    . }}]'
+  - '[RoleBinding,{{ include "kyverno.namespace" . }},{{ template "kyverno.reports-controller.roleName"
+    . }}]'
+  - '[ConfigMap,{{ include "kyverno.namespace" . }},{{ template "kyverno.config.configMapName"
+    . }}]'
+  - '[ConfigMap,{{ include "kyverno.namespace" . }},{{ template "kyverno.config.metricsConfigMapName"
+    . }}]'
+  - '[Deployment,{{ include "kyverno.namespace" . }},{{ template "kyverno.admission-controller.name"
+    . }}]'
+  - '[Deployment/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.admission-controller.name"
+    . }}]'
+  - '[Deployment,{{ include "kyverno.namespace" . }},{{ template "kyverno.background-controller.name"
+    . }}]'
+  - '[Deployment/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.background-controller.name"
+    . }}]'
+  - '[Deployment,{{ include "kyverno.namespace" . }},{{ template "kyverno.cleanup-controller.name"
+    . }}]'
+  - '[Deployment/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.cleanup-controller.name"
+    . }}]'
+  - '[Deployment,{{ include "kyverno.namespace" . }},{{ template "kyverno.reports-controller.name"
+    . }}]'
+  - '[Deployment/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.reports-controller.name"
+    . }}]'
+  - '[Pod,{{ include "kyverno.namespace" . }},{{ template "kyverno.admission-controller.name"
+    . }}-*]'
+  - '[Pod/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.admission-controller.name"
+    . }}-*]'
+  - '[Pod,{{ include "kyverno.namespace" . }},{{ template "kyverno.background-controller.name"
+    . }}-*]'
+  - '[Pod/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.background-controller.name"
+    . }}-*]'
+  - '[Pod,{{ include "kyverno.namespace" . }},{{ template "kyverno.cleanup-controller.name"
+    . }}-*]'
+  - '[Pod/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.cleanup-controller.name"
+    . }}-*]'
+  - '[Pod,{{ include "kyverno.namespace" . }},{{ template "kyverno.reports-controller.name"
+    . }}-*]'
+  - '[Pod/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.reports-controller.name"
+    . }}-*]'
+  - '[Job,{{ include "kyverno.namespace" . }},{{ template "kyverno.fullname" . }}-hook-pre-delete]'
+  - '[Job/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.fullname" . }}-hook-pre-delete]'
+  - '[NetworkPolicy,{{ include "kyverno.namespace" . }},{{ template "kyverno.admission-controller.name"
+    . }}]'
+  - '[NetworkPolicy/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.admission-controller.name"
+    . }}]'
+  - '[NetworkPolicy,{{ include "kyverno.namespace" . }},{{ template "kyverno.background-controller.name"
+    . }}]'
+  - '[NetworkPolicy/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.background-controller.name"
+    . }}]'
+  - '[NetworkPolicy,{{ include "kyverno.namespace" . }},{{ template "kyverno.cleanup-controller.name"
+    . }}]'
+  - '[NetworkPolicy/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.cleanup-controller.name"
+    . }}]'
+  - '[NetworkPolicy,{{ include "kyverno.namespace" . }},{{ template "kyverno.reports-controller.name"
+    . }}]'
+  - '[NetworkPolicy/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.reports-controller.name"
+    . }}]'
+  - '[PodDisruptionBudget,{{ include "kyverno.namespace" . }},{{ template "kyverno.admission-controller.name"
+    . }}]'
+  - '[PodDisruptionBudget/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.admission-controller.name"
+    . }}]'
+  - '[PodDisruptionBudget,{{ include "kyverno.namespace" . }},{{ template "kyverno.background-controller.name"
+    . }}]'
+  - '[PodDisruptionBudget/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.background-controller.name"
+    . }}]'
+  - '[PodDisruptionBudget,{{ include "kyverno.namespace" . }},{{ template "kyverno.cleanup-controller.name"
+    . }}]'
+  - '[PodDisruptionBudget/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.cleanup-controller.name"
+    . }}]'
+  - '[PodDisruptionBudget,{{ include "kyverno.namespace" . }},{{ template "kyverno.reports-controller.name"
+    . }}]'
+  - '[PodDisruptionBudget/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.reports-controller.name"
+    . }}]'
+  - '[Service,{{ include "kyverno.namespace" . }},{{ template "kyverno.admission-controller.serviceName"
+    . }}]'
+  - '[Service/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.admission-controller.serviceName"
+    . }}]'
+  - '[Service,{{ include "kyverno.namespace" . }},{{ template "kyverno.admission-controller.serviceName"
+    . }}-metrics]'
+  - '[Service/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.admission-controller.serviceName"
+    . }}-metrics]'
+  - '[Service,{{ include "kyverno.namespace" . }},{{ template "kyverno.background-controller.name"
+    . }}-metrics]'
+  - '[Service/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.background-controller.name"
+    . }}-metrics]'
+  - '[Service,{{ include "kyverno.namespace" . }},{{ template "kyverno.cleanup-controller.name"
+    . }}]'
+  - '[Service/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.cleanup-controller.name"
+    . }}]'
+  - '[Service,{{ include "kyverno.namespace" . }},{{ template "kyverno.cleanup-controller.name"
+    . }}-metrics]'
+  - '[Service/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.cleanup-controller.name"
+    . }}-metrics]'
+  - '[Service,{{ include "kyverno.namespace" . }},{{ template "kyverno.reports-controller.name"
+    . }}-metrics]'
+  - '[Service/*,{{ include "kyverno.namespace" . }},{{ template "kyverno.reports-controller.name"
+    . }}-metrics]'
+  - '[ServiceMonitor,{{ if .Values.admissionController.serviceMonitor.namespace }}{{
+    .Values.admissionController.serviceMonitor.namespace }}{{ else }}{{ template "kyverno.namespace"
+    . }}{{ end }},{{ template "kyverno.admission-controller.name" . }}]'
+  - '[ServiceMonitor,{{ if .Values.admissionController.serviceMonitor.namespace }}{{
+    .Values.admissionController.serviceMonitor.namespace }}{{ else }}{{ template "kyverno.namespace"
+    . }}{{ end }},{{ template "kyverno.background-controller.name" . }}]'
+  - '[ServiceMonitor,{{ if .Values.admissionController.serviceMonitor.namespace }}{{
+    .Values.admissionController.serviceMonitor.namespace }}{{ else }}{{ template "kyverno.namespace"
+    . }}{{ end }},{{ template "kyverno.cleanup-controller.name" . }}]'
+  - '[ServiceMonitor,{{ if .Values.admissionController.serviceMonitor.namespace }}{{
+    .Values.admissionController.serviceMonitor.namespace }}{{ else }}{{ template "kyverno.namespace"
+    . }}{{ end }},{{ template "kyverno.reports-controller.name" . }}]'
+  - '[Secret,{{ include "kyverno.namespace" . }},{{ template "kyverno.admission-controller.serviceName"
+    . }}.{{ template "kyverno.namespace" . }}.svc.*]'
+  - '[Secret,{{ include "kyverno.namespace" . }},{{ template "kyverno.cleanup-controller.name"
+    . }}.{{ template "kyverno.namespace" . }}.svc.*]'
+  resourceFiltersExclude: []
+  resourceFiltersExcludeNamespaces: []
+  resourceFiltersInclude: []
+  resourceFiltersIncludeNamespaces: []
+  webhookAnnotations:
+    admissions.enforcer/disabled: "true"
+  webhookLabels: {}
+  webhooks:
+  - namespaceSelector:
+      matchExpressions:
+      - key: kubernetes.io/metadata.name
+        operator: NotIn
+        values:
+        - kube-system
+crds:
+  annotations: {}
+  customLabels: {}
+  global:
+    caCertificates:
+      data: null
+      volume: {}
+    extraEnvVars: []
+    image:
+      registry: null
+    nodeSelector: {}
+  groups:
+    kyverno:
+      admissionreports: true
+      backgroundscanreports: true
+      cleanuppolicies: true
+      clusteradmissionreports: true
+      clusterbackgroundscanreports: true
+      clustercleanuppolicies: true
+      clusterpolicies: true
+      globalcontextentries: true
+      policies: true
+      policyexceptions: true
+      updaterequests: true
+    reports:
+      clusterephemeralreports: true
+      ephemeralreports: true
+    wgpolicyk8s:
+      clusterpolicyreports: true
+      policyreports: true
+  install: true
+  migration:
+    enabled: true
+    image:
+      pullPolicy: IfNotPresent
+      registry: ghcr.io
+      repository: kyverno/kyverno-cli
+      tag: null
+    imagePullSecrets: []
+    nodeAffinity: {}
+    nodeSelector: {}
+    podAffinity: {}
+    podAnnotations: {}
+    podAntiAffinity: {}
+    podLabels: {}
+    podSecurityContext: {}
+    resources:
+    - admissionreports.kyverno.io
+    - backgroundscanreports.kyverno.io
+    - cleanuppolicies.kyverno.io
+    - clusteradmissionreports.kyverno.io
+    - clusterbackgroundscanreports.kyverno.io
+    - clustercleanuppolicies.kyverno.io
+    - clusterpolicies.kyverno.io
+    - globalcontextentries.kyverno.io
+    - policies.kyverno.io
+    - policyexceptions.kyverno.io
+    - updaterequests.kyverno.io
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      privileged: false
+      readOnlyRootFilesystem: true
+      runAsGroup: 65534
+      runAsNonRoot: true
+      runAsUser: 65534
+      seccompProfile:
+        type: RuntimeDefault
+    tolerations: []
+  templating:
+    debug: false
+    enabled: false
+    version: null
+customLabels: {}
+existingImagePullSecrets: []
+features:
+  admissionReports:
+    enabled: true
+  aggregateReports:
+    enabled: true
+  autoUpdateWebhooks:
+    enabled: true
+  backgroundScan:
+    backgroundScanInterval: 1h
+    backgroundScanWorkers: 2
+    enabled: true
+    skipResourceFilters: true
+  configMapCaching:
+    enabled: true
+  deferredLoading:
+    enabled: true
+  dumpPayload:
+    enabled: false
+  forceFailurePolicyIgnore:
+    enabled: false
+  generateValidatingAdmissionPolicy:
+    enabled: false
+  globalContext:
+    maxApiCallResponseLength: 2000000
+  logging:
+    format: text
+    verbosity: 2
+  omitEvents:
+    eventTypes:
+    - PolicyApplied
+    - PolicySkipped
+  policyExceptions:
+    enabled: true
+    namespace: ""
+  policyReports:
+    enabled: true
+  protectManagedResources:
+    enabled: false
+  registryClient:
+    allowInsecure: false
+    credentialHelpers:
+    - default
+    - google
+    - amazon
+    - azure
+    - github
+  reports:
+    chunkSize: 0
+  ttlController:
+    reconciliationInterval: 1m
+  tuf:
+    enabled: false
+    mirror: null
+    root: null
+  validatingAdmissionPolicyReports:
+    enabled: false
+fullnameOverride: null
+global:
+  caCertificates:
+    data: null
+    volume: {}
+  extraEnvVars: []
+  image:
+    registry: null
+  nodeSelector: {}
+grafana:
+  annotations: {}
+  configMapName: '{{ include "kyverno.fullname" . }}-grafana'
+  enabled: false
+  grafanaDashboard:
+    create: false
+    matchLabels:
+      dashboards: grafana
+  labels:
+    grafana_dashboard: "1"
+  namespace: null
+imagePullSecrets: {}
+metricsConfig:
+  annotations: {}
+  bucketBoundaries:
+  - 0.005
+  - 0.01
+  - 0.025
+  - 0.05
+  - 0.1
+  - 0.25
+  - 0.5
+  - 1
+  - 2.5
+  - 5
+  - 10
+  - 15
+  - 20
+  - 25
+  - 30
+  create: true
+  metricsExposure: null
+  metricsRefreshInterval: null
+  name: null
+  namespaces:
+    exclude: []
+    include: []
+nameOverride: null
+namespaceOverride: null
+policyReportsCleanup:
+  enabled: true
+  image:
+    pullPolicy: null
+    registry: null
+    repository: bitnami/kubectl
+    tag: 1.28.5
+  imagePullSecrets: []
+  nodeAffinity: {}
+  nodeSelector: {}
+  podAffinity: {}
+  podAnnotations: {}
+  podAntiAffinity: {}
+  podLabels: {}
+  podSecurityContext: {}
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+      - ALL
+    privileged: false
+    readOnlyRootFilesystem: true
+    runAsGroup: 65534
+    runAsNonRoot: true
+    runAsUser: 65534
+    seccompProfile:
+      type: RuntimeDefault
+  tolerations: []
+reportsController:
+  antiAffinity:
+    enabled: true
+  apiPriorityAndFairness: false
+  caCertificates:
+    data: null
+    volume: {}
+  dnsPolicy: ClusterFirst
+  enabled: true
+  extraArgs: {}
+  extraEnvVars: []
+  featuresOverride: {}
+  hostNetwork: false
+  image:
+    pullPolicy: IfNotPresent
+    registry: ghcr.io
+    repository: kyverno/reports-controller
+    tag: null
+  imagePullSecrets: []
+  metering:
+    collector: null
+    config: prometheus
+    creds: null
+    disabled: false
+    port: 8000
+  metricsService:
+    annotations: {}
+    create: true
+    nodePort: null
+    port: 8000
+    type: ClusterIP
+  networkPolicy:
+    enabled: false
+    ingressFrom: []
+  nodeAffinity: {}
+  nodeSelector: {}
+  podAffinity: {}
+  podAnnotations: {}
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+    - podAffinityTerm:
+        labelSelector:
+          matchExpressions:
+          - key: app.kubernetes.io/component
+            operator: In
+            values:
+            - reports-controller
+        topologyKey: kubernetes.io/hostname
+      weight: 1
+  podDisruptionBudget:
+    enabled: false
+    maxUnavailable: null
+    minAvailable: 1
+  podLabels: {}
+  podSecurityContext: {}
+  priorityClassName: ""
+  priorityLevelConfigurationSpec:
+    limited:
+      limitResponse:
+        queuing:
+          queueLengthLimit: 50
+        type: Queue
+      nominalConcurrencyShares: 10
+    type: Limited
+  profiling:
+    enabled: false
+    nodePort: null
+    port: 6060
+    serviceType: ClusterIP
+  rbac:
+    clusterRole:
+      extraResources: []
+    coreClusterRole:
+      extraResources:
+      - apiGroups:
+        - '*'
+        resources:
+        - '*'
+        verbs:
+        - get
+        - list
+        - watch
+    create: true
+    serviceAccount:
+      annotations: {}
+      name: null
+  replicas: null
+  resources:
+    limits:
+      memory: 128Mi
+    requests:
+      cpu: 100m
+      memory: 64Mi
+  revisionHistoryLimit: 10
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+      - ALL
+    privileged: false
+    readOnlyRootFilesystem: true
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+  serviceMonitor:
+    additionalLabels: {}
+    enabled: false
+    interval: 30s
+    metricRelabelings: []
+    namespace: null
+    relabelings: []
+    scrapeTimeout: 25s
+    secure: false
+    tlsConfig: {}
+  sigstoreVolume:
+    emptyDir: {}
+  tolerations: []
+  topologySpreadConstraints: []
+  tracing:
+    address: null
+    creds: null
+    enabled: false
+    port: null
+  tufRootMountPath: /.sigstore
+  updateStrategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 40%
+    type: RollingUpdate
+templating:
+  debug: false
+  enabled: false
+  version: null
+test:
+  image:
+    pullPolicy: null
+    registry: null
+    repository: busybox
+    tag: "1.35"
+  resources:
+    limits:
+      cpu: 100m
+      memory: 256Mi
+    requests:
+      cpu: 10m
+      memory: 64Mi
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+      - ALL
+    privileged: false
+    readOnlyRootFilesystem: true
+    runAsGroup: 65534
+    runAsNonRoot: true
+    runAsUser: 65534
+    seccompProfile:
+      type: RuntimeDefault
+upgrade:
+  fromV2: false
+webhooksCleanup:
+  enabled: true
+  image:
+    pullPolicy: null
+    registry: null
+    repository: bitnami/kubectl
+    tag: 1.28.5
+  imagePullSecrets: []
+  nodeAffinity: {}
+  nodeSelector: {}
+  podAffinity: {}
+  podAnnotations: {}
+  podAntiAffinity: {}
+  podLabels: {}
+  podSecurityContext: {}
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+      - ALL
+    privileged: false
+    readOnlyRootFilesystem: true
+    runAsGroup: 65534
+    runAsNonRoot: true
+    runAsUser: 65534
+    seccompProfile:
+      type: RuntimeDefault
+  tolerations: []

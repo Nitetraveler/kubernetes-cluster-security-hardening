@@ -1,0 +1,17 @@
+{
+  "registry": "lab-registry-tls:5443",
+  "transport": "HTTPS",
+  "certificate_trust": true,
+  "global_insecure_registry": false,
+  "signature_enforcement": "Enforce",
+  "signed_digest": "sha256:e378331f93fbdcbe9b57f341efa7a4897aecffcf7aa842fe6d7a3693b80267e8",
+  "unsigned_digest": "sha256:6edf82f18d1ac25a285d2ac0e1febd7fdf6ab1d2bed57b2e063cb270ee255fa4",
+  "signed_admission": "PASS",
+  "unsigned_admission": "DENIED",
+  "unsigned_exit_code": 1,
+  "digest_mutation": "PASS",
+  "signed_runtime": "PASS",
+  "runtime_uid": 101,
+  "verification_scope": "lab-registry-tls:5443/*",
+  "result": "PASS"
+}

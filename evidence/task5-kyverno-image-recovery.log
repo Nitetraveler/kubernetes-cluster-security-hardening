@@ -1,0 +1,41 @@
+========== VERIFY BLOCKED JOB IMAGE ==========
+bitnami/kubectl:1.28.5
+========== PULL LEGACY KUBECTL IMAGE ==========
+1.28.5: Pulling from bitnamilegacy/kubectl
+ea02ce709d81: Pulling fs layer
+ea02ce709d81: Download complete
+ea02ce709d81: Pull complete
+Digest: sha256:cfd03da61658004f1615e5401ba8bde3cc4ba3f87afff0ed8875c5d1b0b09e4a
+Status: Downloaded newer image for bitnamilegacy/kubectl:1.28.5
+docker.io/bitnamilegacy/kubectl:1.28.5
+
+========== VERIFY KUBECTL VERSION ==========
+Client Version: v1.28.5
+Kustomize Version: v5.0.4-0.20230601165947-6ce0bf390ce3
+
+========== RESTORE EXPECTED IMAGE REFERENCE ==========
+
+========== IMPORT IMAGE INTO KIND NODES ==========
+unpacking docker.io/bitnami/kubectl:1.28.5 (sha256:eb38d6c0f6b37fa31334478889a0997028327007005a47172c3d33e88ed16a74)...done
+PASS: Cleanup image available on secure-lab-control-plane
+unpacking docker.io/bitnami/kubectl:1.28.5 (sha256:eb38d6c0f6b37fa31334478889a0997028327007005a47172c3d33e88ed16a74)...done
+PASS: Cleanup image available on secure-lab-worker
+
+========== VERIFY IMAGE PULL POLICY ==========
+IfNotPresent
+
+========== RETRY BLOCKED CLEANUP POD ==========
+pod "kyverno-clean-reports-dpnjx" deleted from kyverno namespace
+job.batch/kyverno-clean-reports condition met
+PASS: Cleanup Job completed
+
+========== VERIFY KYVERNO CONTROLLERS ==========
+NAME                                             READY   STATUS      RESTARTS   AGE
+kyverno-admission-controller-776987899-f5759     1/1     Running     0          6m15s
+kyverno-background-controller-86b9f95c96-4tjsg   1/1     Running     0          6m15s
+kyverno-clean-reports-vvj6h                      0/1     Completed   0          6s
+kyverno-cleanup-controller-7bbfc97569-cswx5      1/1     Running     0          6m15s
+kyverno-reports-controller-665ccb5b65-wcmbg      1/1     Running     0          6m15s
+NAME   	NAMESPACE	REVISION	UPDATED                                	STATUS         	CHART        	APP VERSION
+kyverno	kyverno  	2       	2026-11-26 18:22:29.497111712 +0000 UTC	pending-upgrade	kyverno-3.2.6	v1.12.5    
+PASS: Kyverno image recovery completed

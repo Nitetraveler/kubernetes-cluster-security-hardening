@@ -1,0 +1,310 @@
+========== CHALLENGE PREFLIGHT ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   74m   v1.30.0
+secure-lab-worker          Ready    <none>          74m   v1.30.0
+ok
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+api          1/1     1            1           32m
+rogue        1/1     1            1           32m
+storefront   1/1     1            1           13m
+web-client   1/1     1            1           32m
+NAME                        ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE   MESSAGE
+disallow-latest-tag         true        true         Enforce           True    25m   Ready
+require-requests-limits     true        true         Enforce           True    25m   Ready
+restrict-image-registries   true        true         Enforce           True    25m   Ready
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   2         2         2       2            2           <none>          3m28s
+
+========== VERIFY PREVIOUS EVIDENCE ==========
+PASS: evidence/task6a-checksums.txt
+PASS: evidence/task6b-checksums.txt
+PASS: evidence/task7a-checksums.txt
+PASS: evidence/task7b-runtime-checksums.txt
+PASS: evidence/task7b-audit-checksums.txt
+
+========== VERIFY LOCAL REGISTRY ==========
+Registry running: true
+true
+
+========== CONNECT REGISTRY TO KIND NETWORK ==========
+Internal registry IP: 172.18.0.4
+
+========== CONFIGURE NODE REGISTRY ACCESS ==========
+---------- secure-lab-control-plane ----------
+      config_path = "/etc/containerd/certs.d"
+fc00:f853:ccd:e793::4 lab-registry
+server = "http://lab-registry:5000"
+
+[host."http://lab-registry:5000"]
+  capabilities = ["pull", "resolve"]
+PASS: Registry configuration installed
+---------- secure-lab-worker ----------
+      config_path = "/etc/containerd/certs.d"
+fc00:f853:ccd:e793::4 lab-registry
+server = "http://lab-registry:5000"
+
+[host."http://lab-registry:5000"]
+  capabilities = ["pull", "resolve"]
+PASS: Registry configuration installed
+
+========== VERIFY SIGNED IMAGE PULL ==========
+---------- secure-lab-control-plane ----------
+Image is up to date for sha256:b75196db7026967153c9b2e782b617b73cd923e879a13fa6cdf8f37e28227bd0
+PASS: Signed image accessible from secure-lab-control-plane
+---------- secure-lab-worker ----------
+Image is up to date for sha256:b75196db7026967153c9b2e782b617b73cd923e879a13fa6cdf8f37e28227bd0
+PASS: Signed image accessible from secure-lab-worker
+
+========== VERIFY REGISTRY SIGNATURE ARTIFACT ==========
+{
+  "name": "shop-web",
+  "tags": [
+    "1.0.1",
+    "sha256-e378331f93fbdcbe9b57f341efa7a4897aecffcf7aa842fe6d7a3693b80267e8.sig",
+    "1.0.0"
+  ]
+}
+true
+PASS: Cosign signature artifact present
+
+========== INSPECT KYVERNO VERIFICATION SCHEMA ==========
+GROUP:      kyverno.io
+KIND:       ClusterPolicy
+VERSION:    v1
+
+FIELD: verifyImages <[]Object>
+
+
+DESCRIPTION:
+    VerifyImages is used to verify image signatures and mutate them to add a
+    digest
+    ImageVerification validates that images that match the specified pattern
+    are signed with the supplied public key. Once the image is verified it is
+    mutated to include the SHA digest retrieved during the registration.
+    
+FIELDS:
+  additionalExtensions	<map[string]string>
+    Deprecated.
+
+  annotations	<map[string]string>
+    Deprecated. Use annotations per Attestor instead.
+
+  attestations	<[]Object>
+    Attestations are optional checks for signed in-toto Statements used to
+    verify the image.
+    See https://github.com/in-toto/attestation. Kyverno fetches signed
+    attestations from the
+    OCI registry and decodes them into a list of Statement declarations.
+
+  attestors	<[]Object>
+    Attestors specified the required attestors (i.e. authorities)
+
+  image	<string>
+    Deprecated. Use ImageReferences instead.
+
+  imageReferences	<[]string>
+    ImageReferences is a list of matching image reference patterns. At least one
+    pattern in the
+    list must match the image for the rule to apply. Each image reference
+    consists of a registry
+    address (defaults to docker.io), repository, image, and tag (defaults to
+    latest).
+    Wildcards ('*' and '?') are allowed. See:
+    https://kubernetes.io/docs/concepts/containers/images.
+
+  imageRegistryCredentials	<Object>
+    ImageRegistryCredentials provides credentials that will be used for
+    authentication with registry.
+
+  issuer	<string>
+    Deprecated. Use KeylessAttestor instead.
+
+  key	<string>
+    Deprecated. Use StaticKeyAttestor instead.
+
+  mutateDigest	<boolean>
+    MutateDigest enables replacement of image tags with digests.
+    Defaults to true.
+
+  repository	<string>
+    Repository is an optional alternate OCI repository to use for image
+    signatures and attestations that match this rule.
+    If specified Repository will override the default OCI image repository
+    configured for the installation.
+    The repository can also be overridden per Attestor or Attestation.
+
+  required	<boolean>
+    Required validates that images are verified i.e. have matched passed a
+    signature or attestation check.
+
+  roots	<string>
+    Deprecated. Use KeylessAttestor instead.
+
+  skipImageReferences	<[]string>
+    SkipImageReferences is a list of matching image reference patterns that
+    should be skipped.
+    At least one pattern in the list must match the image for the rule to be
+    skipped. Each image reference
+    consists of a registry address (defaults to docker.io), repository, image,
+    and tag (defaults to latest).
+    Wildcards ('*' and '?') are allowed. See:
+    https://kubernetes.io/docs/concepts/containers/images.
+
+  subject	<string>
+    Deprecated. Use KeylessAttestor instead.
+
+  type	<string>
+  enum: Cosign, Notary
+    Type specifies the method of signature validation. The allowed options
+    are Cosign and Notary. By default Cosign is used if a type is not specified.
+
+  useCache	<boolean>
+    UseCache enables caching of image verify responses for this rule.
+
+  verifyDigest	<boolean>
+    VerifyDigest validates that images have a digest.
+
+
+
+========== INSPECT ATTESTOR CONFIGURATION ==========
+GROUP:      kyverno.io
+KIND:       ClusterPolicy
+VERSION:    v1
+
+FIELD: keys <Object>
+
+
+DESCRIPTION:
+    Keys specifies one or more public keys.
+    
+FIELDS:
+  ctlog	<Object>
+    CTLog (certificate timestamp log) provides a configuration for validation of
+    Signed Certificate
+    Timestamps (SCTs). If the value is unset, the default behavior by Cosign is
+    used.
+
+  kms	<string>
+    KMS provides the URI to the public key stored in a Key Management System.
+    See:
+    https://github.com/sigstore/cosign/blob/main/KMS.md
+
+  publicKeys	<string>
+    Keys is a set of X.509 public keys used to verify image signatures. The keys
+    can be directly
+    specified or can be a variable reference to a key specified in a ConfigMap
+    (see
+    https://kyverno.io/docs/writing-policies/variables/), or reference a
+    standard Kubernetes Secret
+    elsewhere in the cluster by specifying it in the format
+    "k8s://<namespace>/<secret_name>".
+    The named Secret must specify a key `cosign.pub` containing the public key
+    used for
+    verification, (see
+    https://github.com/sigstore/cosign/blob/main/KMS.md#kubernetes-secret).
+    When multiple keys are specified each key is processed as a separate
+    staticKey entry
+    (.attestors[*].entries.keys) within the set of attestors and the count is
+    applied across the keys.
+
+  rekor	<Object>
+    Rekor provides configuration for the Rekor transparency log service. If an
+    empty object
+    is provided the public instance of Rekor (https://rekor.sigstore.dev) is
+    used.
+
+  secret	<Object>
+    Reference to a Secret resource that contains a public key
+
+  signatureAlgorithm	<string>
+    Specify signature algorithm for public keys. Supported values are sha224,
+    sha256, sha384 and sha512.
+
+
+
+========== INSPECT KYVERNO REGISTRY SETTINGS ==========
+10:    extraArgs: {}
+43:    extraArgs: {}
+206:  extraArgs: {}
+354:  extraArgs: {}
+1094:  extraArgs: {}
+
+========== VERIFY CLUSTER DNS CONFIGURATION ==========
+.:53 {
+    errors
+    health {
+       lameduck 5s
+    }
+    ready
+    kubernetes cluster.local in-addr.arpa ip6.arpa {
+       pods insecure
+       fallthrough in-addr.arpa ip6.arpa
+       ttl 30
+    }
+    prometheus :9153
+    forward . /etc/resolv.conf {
+       max_concurrent 1000
+    }
+    cache 30
+    loop
+    reload
+    loadbalance
+}
+
+
+========== TEST REGISTRY DNS FROM SANDBOX ==========
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+** server can't find lab-registry.sandbox.svc.cluster.local: NXDOMAIN
+
+** server can't find lab-registry.svc.cluster.local: NXDOMAIN
+
+** server can't find lab-registry.cluster.local: NXDOMAIN
+
+** server can't find lab-registry.cluster.local: NXDOMAIN
+
+** server can't find lab-registry.svc.cluster.local: NXDOMAIN
+
+** server can't find lab-registry.sandbox.svc.cluster.local: NXDOMAIN
+
+** server can't find lab-registry.ec2.internal: NXDOMAIN
+
+** server can't find lab-registry.ec2.internal: NXDOMAIN
+
+command terminated with exit code 1
+
+========== TEST REGISTRY HTTP FROM SANDBOX ==========
+{"repositories":["shop-web"]}
+
+
+========== VERIFY EXISTING SECURITY CONTROLS ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   74m   v1.30.0
+secure-lab-worker          Ready    <none>          74m   v1.30.0
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+api          1/1     1            1           32m
+rogue        1/1     1            1           32m
+storefront   1/1     1            1           13m
+web-client   1/1     1            1           32m
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   2         2         2       2            2           <none>          3m34s
+NAME                        ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE   MESSAGE
+disallow-latest-tag         true        true         Enforce           True    26m   Ready
+require-requests-limits     true        true         Enforce           True    26m   Ready
+restrict-image-registries   true        true         Enforce           True    26m   Ready
+
+========== RESOURCE MONITORING ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.5Gi       197Mi        13Mi       1.4Gi       1.3Gi
+Swap:          4.0Gi       1.5Gi       2.5Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   25G  3.8G  87% /
+
+========== CHALLENGE PREFLIGHT RESULT ==========
+PASS: Previous evidence preserved
+PASS: Registry connected to kind network
+PASS: Signed image accessible from both nodes
+PASS: Signature artifact verified
+PASS: Kyverno schema inspected
+PASS: Challenge registry preflight completed

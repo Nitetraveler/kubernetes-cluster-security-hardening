@@ -1,0 +1,55 @@
+========== VERIFY HOST IMAGES ==========
+PASS: calico/cni:v3.28.0 linux/amd64
+PASS: calico/node:v3.28.0 linux/amd64
+PASS: calico/kube-controllers:v3.28.0 linux/amd64
+
+========== VERIFY DISK SPACE ==========
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   17G   12G  61% /
+
+========== DIRECT AMD64 IMAGE IMPORT ==========
+Importing calico/cni:v3.28.0 into secure-lab-control-plane
+unpacking docker.io/calico/cni:v3.28.0 (sha256:7a3a5cf6c79243ba2de9eef8cb20fac7c46ef75b858956b9884b0ce87b9a354d)...done
+PASS: secure-lab-control-plane - calico/cni:v3.28.0
+Importing calico/cni:v3.28.0 into secure-lab-worker
+unpacking docker.io/calico/cni:v3.28.0 (sha256:7a3a5cf6c79243ba2de9eef8cb20fac7c46ef75b858956b9884b0ce87b9a354d)...done
+PASS: secure-lab-worker - calico/cni:v3.28.0
+Importing calico/node:v3.28.0 into secure-lab-control-plane
+unpacking docker.io/calico/node:v3.28.0 (sha256:3c0e24adecc39e89780e807400def972deb0ec9de9fbbbaceade072a8c6ae94f)...done
+PASS: secure-lab-control-plane - calico/node:v3.28.0
+Importing calico/node:v3.28.0 into secure-lab-worker
+unpacking docker.io/calico/node:v3.28.0 (sha256:3c0e24adecc39e89780e807400def972deb0ec9de9fbbbaceade072a8c6ae94f)...done
+PASS: secure-lab-worker - calico/node:v3.28.0
+Importing calico/kube-controllers:v3.28.0 into secure-lab-control-plane
+unpacking docker.io/calico/kube-controllers:v3.28.0 (sha256:206926f6f12f01eab89dd5f8f1e2b33b7b8f2174a85e7dab69cd9008d6062f0f)...done
+PASS: secure-lab-control-plane - calico/kube-controllers:v3.28.0
+Importing calico/kube-controllers:v3.28.0 into secure-lab-worker
+unpacking docker.io/calico/kube-controllers:v3.28.0 (sha256:206926f6f12f01eab89dd5f8f1e2b33b7b8f2174a85e7dab69cd9008d6062f0f)...done
+PASS: secure-lab-worker - calico/kube-controllers:v3.28.0
+
+========== STRICT IMAGE VERIFICATION ==========
+--- secure-lab-control-plane ---
+docker.io/calico/cni                            v3.28.0              107014d9f4c89       94.5MB
+docker.io/calico/kube-controllers               v3.28.0              428d92b022539       35MB
+docker.io/calico/node                           v3.28.0              4e42b6f329bc1       115MB
+--- secure-lab-worker ---
+docker.io/calico/cni                            v3.28.0              107014d9f4c89       94.5MB
+docker.io/calico/kube-controllers               v3.28.0              428d92b022539       35MB
+docker.io/calico/node                           v3.28.0              4e42b6f329bc1       115MB
+PASS: All six node-image checks passed
+
+========== RECOVER CALICO PODS ==========
+pod "calico-node-5slwp" deleted
+pod "calico-node-78c2m" deleted
+
+========== WAIT FOR CALICO ==========
+Waiting for daemon set "calico-node" rollout to finish: 0 of 2 updated pods are available...
+Waiting for daemon set "calico-node" rollout to finish: 1 of 2 updated pods are available...
+daemon set "calico-node" successfully rolled out
+
+========== WAIT FOR BOTH NODES ==========
+node/secure-lab-control-plane condition met
+node/secure-lab-worker condition met
+
+========== VERIFY CALICO CONTROLLERS ==========
+error: deployment "calico-kube-controllers" exceeded its progress deadline

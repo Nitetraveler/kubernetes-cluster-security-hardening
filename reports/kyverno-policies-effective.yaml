@@ -1,0 +1,332 @@
+apiVersion: v1
+items:
+- apiVersion: kyverno.io/v1
+  kind: ClusterPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"kyverno.io/v1","kind":"ClusterPolicy","metadata":{"annotations":{},"name":"disallow-latest-tag"},"spec":{"background":true,"rules":[{"match":{"any":[{"resources":{"kinds":["Pod"],"namespaces":["shop"]}}]},"name":"require-explicit-tag","validate":{"message":"Images must use an explicit tag other than latest.","pattern":{"spec":{"containers":[{"image":"*:* \u0026 !*:latest"}]}}}}],"validationFailureAction":"Enforce"}}
+    creationTimestamp: "2026-11-26T18:22:01Z"
+    generation: 1
+    name: disallow-latest-tag
+    resourceVersion: "5926"
+    uid: 810726d8-3d99-46a5-8879-e33c2b828533
+  spec:
+    admission: true
+    background: true
+    rules:
+    - match:
+        any:
+        - resources:
+            kinds:
+            - Pod
+            namespaces:
+            - shop
+      name: require-explicit-tag
+      skipBackgroundRequests: true
+      validate:
+        message: Images must use an explicit tag other than latest.
+        pattern:
+          spec:
+            containers:
+            - image: '*:* & !*:latest'
+    validationFailureAction: Enforce
+  status:
+    autogen:
+      rules:
+      - exclude:
+          resources: {}
+        generate:
+          clone: {}
+          cloneList: {}
+        match:
+          any:
+          - resources:
+              kinds:
+              - DaemonSet
+              - Deployment
+              - Job
+              - ReplicaSet
+              - ReplicationController
+              - StatefulSet
+              namespaces:
+              - shop
+          resources: {}
+        mutate: {}
+        name: autogen-require-explicit-tag
+        skipBackgroundRequests: true
+        validate:
+          message: Images must use an explicit tag other than latest.
+          pattern:
+            spec:
+              template:
+                spec:
+                  containers:
+                  - image: '*:* & !*:latest'
+      - exclude:
+          resources: {}
+        generate:
+          clone: {}
+          cloneList: {}
+        match:
+          any:
+          - resources:
+              kinds:
+              - CronJob
+              namespaces:
+              - shop
+          resources: {}
+        mutate: {}
+        name: autogen-cronjob-require-explicit-tag
+        skipBackgroundRequests: true
+        validate:
+          message: Images must use an explicit tag other than latest.
+          pattern:
+            spec:
+              jobTemplate:
+                spec:
+                  template:
+                    spec:
+                      containers:
+                      - image: '*:* & !*:latest'
+    conditions:
+    - lastTransitionTime: "2026-11-26T18:22:01Z"
+      message: Ready
+      reason: Succeeded
+      status: "True"
+      type: Ready
+    ready: true
+    rulecount:
+      generate: 0
+      mutate: 0
+      validate: 1
+      verifyimages: 0
+    validatingadmissionpolicy:
+      generated: false
+      message: ""
+- apiVersion: kyverno.io/v1
+  kind: ClusterPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"kyverno.io/v1","kind":"ClusterPolicy","metadata":{"annotations":{},"name":"require-requests-limits"},"spec":{"background":true,"rules":[{"match":{"any":[{"resources":{"kinds":["Pod"],"namespaces":["shop"]}}]},"name":"check-resources","validate":{"message":"CPU and memory requests and memory limits are required.","pattern":{"spec":{"containers":[{"resources":{"limits":{"memory":"?*"},"requests":{"cpu":"?*","memory":"?*"}}}]}}}}],"validationFailureAction":"Enforce"}}
+    creationTimestamp: "2026-11-26T18:22:01Z"
+    generation: 1
+    name: require-requests-limits
+    resourceVersion: "5928"
+    uid: c7c49901-a216-4f8d-8c2d-3d640d9ec01f
+  spec:
+    admission: true
+    background: true
+    rules:
+    - match:
+        any:
+        - resources:
+            kinds:
+            - Pod
+            namespaces:
+            - shop
+      name: check-resources
+      skipBackgroundRequests: true
+      validate:
+        message: CPU and memory requests and memory limits are required.
+        pattern:
+          spec:
+            containers:
+            - resources:
+                limits:
+                  memory: ?*
+                requests:
+                  cpu: ?*
+                  memory: ?*
+    validationFailureAction: Enforce
+  status:
+    autogen:
+      rules:
+      - exclude:
+          resources: {}
+        generate:
+          clone: {}
+          cloneList: {}
+        match:
+          any:
+          - resources:
+              kinds:
+              - DaemonSet
+              - Deployment
+              - Job
+              - ReplicaSet
+              - ReplicationController
+              - StatefulSet
+              namespaces:
+              - shop
+          resources: {}
+        mutate: {}
+        name: autogen-check-resources
+        skipBackgroundRequests: true
+        validate:
+          message: CPU and memory requests and memory limits are required.
+          pattern:
+            spec:
+              template:
+                spec:
+                  containers:
+                  - resources:
+                      limits:
+                        memory: ?*
+                      requests:
+                        cpu: ?*
+                        memory: ?*
+      - exclude:
+          resources: {}
+        generate:
+          clone: {}
+          cloneList: {}
+        match:
+          any:
+          - resources:
+              kinds:
+              - CronJob
+              namespaces:
+              - shop
+          resources: {}
+        mutate: {}
+        name: autogen-cronjob-check-resources
+        skipBackgroundRequests: true
+        validate:
+          message: CPU and memory requests and memory limits are required.
+          pattern:
+            spec:
+              jobTemplate:
+                spec:
+                  template:
+                    spec:
+                      containers:
+                      - resources:
+                          limits:
+                            memory: ?*
+                          requests:
+                            cpu: ?*
+                            memory: ?*
+    conditions:
+    - lastTransitionTime: "2026-11-26T18:22:01Z"
+      message: Ready
+      reason: Succeeded
+      status: "True"
+      type: Ready
+    ready: true
+    rulecount:
+      generate: 0
+      mutate: 0
+      validate: 1
+      verifyimages: 0
+    validatingadmissionpolicy:
+      generated: false
+      message: ""
+- apiVersion: kyverno.io/v1
+  kind: ClusterPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"kyverno.io/v1","kind":"ClusterPolicy","metadata":{"annotations":{},"name":"restrict-image-registries"},"spec":{"background":true,"rules":[{"match":{"any":[{"resources":{"kinds":["Pod"],"namespaces":["shop"]}}]},"name":"approved-registries","validate":{"message":"Images must come from an approved registry.","pattern":{"spec":{"containers":[{"image":"localhost:5001/* | nginxinc/* | curlimages/*"}]}}}}],"validationFailureAction":"Enforce"}}
+    creationTimestamp: "2026-11-26T18:22:02Z"
+    generation: 1
+    name: restrict-image-registries
+    resourceVersion: "5933"
+    uid: e85bc9da-87ee-40d5-bf5a-3261d1813f53
+  spec:
+    admission: true
+    background: true
+    rules:
+    - match:
+        any:
+        - resources:
+            kinds:
+            - Pod
+            namespaces:
+            - shop
+      name: approved-registries
+      skipBackgroundRequests: true
+      validate:
+        message: Images must come from an approved registry.
+        pattern:
+          spec:
+            containers:
+            - image: localhost:5001/* | nginxinc/* | curlimages/*
+    validationFailureAction: Enforce
+  status:
+    autogen:
+      rules:
+      - exclude:
+          resources: {}
+        generate:
+          clone: {}
+          cloneList: {}
+        match:
+          any:
+          - resources:
+              kinds:
+              - DaemonSet
+              - Deployment
+              - Job
+              - ReplicaSet
+              - ReplicationController
+              - StatefulSet
+              namespaces:
+              - shop
+          resources: {}
+        mutate: {}
+        name: autogen-approved-registries
+        skipBackgroundRequests: true
+        validate:
+          message: Images must come from an approved registry.
+          pattern:
+            spec:
+              template:
+                spec:
+                  containers:
+                  - image: localhost:5001/* | nginxinc/* | curlimages/*
+      - exclude:
+          resources: {}
+        generate:
+          clone: {}
+          cloneList: {}
+        match:
+          any:
+          - resources:
+              kinds:
+              - CronJob
+              namespaces:
+              - shop
+          resources: {}
+        mutate: {}
+        name: autogen-cronjob-approved-registries
+        skipBackgroundRequests: true
+        validate:
+          message: Images must come from an approved registry.
+          pattern:
+            spec:
+              jobTemplate:
+                spec:
+                  template:
+                    spec:
+                      containers:
+                      - image: localhost:5001/* | nginxinc/* | curlimages/*
+    conditions:
+    - lastTransitionTime: "2026-11-26T18:22:02Z"
+      message: Ready
+      reason: Succeeded
+      status: "True"
+      type: Ready
+    ready: true
+    rulecount:
+      generate: 0
+      mutate: 0
+      validate: 1
+      verifyimages: 0
+    validatingadmissionpolicy:
+      generated: false
+      message: ""
+kind: List
+metadata:
+  resourceVersion: ""

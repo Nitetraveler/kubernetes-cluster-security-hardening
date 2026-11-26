@@ -1,0 +1,38 @@
+{
+  "sandbox_exec": {
+    "event_count": 2,
+    "users": [
+      "kubernetes-admin"
+    ],
+    "status_codes": [
+      101
+    ],
+    "result": "PASS"
+  },
+  "developer_denials": {
+    "event_count": 3,
+    "users": [
+      "dev-alice"
+    ],
+    "status_codes": [
+      403
+    ],
+    "result": "PASS"
+  },
+  "secret_deletion": {
+    "event_count": 1,
+    "users": [
+      "kubernetes-admin"
+    ],
+    "status_codes": [
+      200
+    ],
+    "result": "PASS"
+  },
+  "secret_confidentiality": {
+    "plaintext_exposed": false,
+    "encoded_secret_exposed": false,
+    "metadata_only": true,
+    "result": "PASS"
+  }
+}

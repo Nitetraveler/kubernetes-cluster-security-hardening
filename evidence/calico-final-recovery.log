@@ -1,0 +1,5 @@
+========== RECOVER CALICO ==========
+pod "calico-node-nkwz4" deleted
+pod "calico-node-xsrhr" deleted
+Waiting for daemon set "calico-node" rollout to finish: 0 of 2 updated pods are available...
+error: timed out waiting for the condition

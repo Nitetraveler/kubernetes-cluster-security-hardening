@@ -1,0 +1,2 @@
+
+[{"critical":{"identity":{"docker-reference":"localhost:5001/shop-web"},"image":{"docker-manifest-digest":"sha256:e378331f93fbdcbe9b57f341efa7a4897aecffcf7aa842fe6d7a3693b80267e8"},"type":"cosign container image signature"},"optional":null}]

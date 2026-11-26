@@ -1,0 +1,8 @@
+Error from server: error when creating "policies/tests/challenge/challenge-signed.json": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Deployment/shop/challenge-signed was blocked due to the following policies 
+
+verify-shop-images:
+  autogen-verify-storefront-signature: 'failed to verify image lab-registry:5000/shop-web:1.0.0:
+    .attestors[0].entries[0].keys: Get "https://lab-registry:5000/v2/": http: server
+    gave HTTP response to HTTPS client'

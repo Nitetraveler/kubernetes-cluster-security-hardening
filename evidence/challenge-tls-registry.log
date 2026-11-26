@@ -1,0 +1,83 @@
+========== PRESERVE PREVIOUS FAILURE EVIDENCE ==========
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+
+========== VERIFY ORIGINAL REGISTRY ==========
+true
+
+========== GENERATE LAB TLS CERTIFICATE ==========
+..............+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.........+........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.+......+.+......+.....+...+......+.+..+............+...............+.............+..+......+...+.+...+...+.....+...+.+...+.....+.............+..+.+..+...+....+...+.........+.........+..+............+..........+....................+...+....+......+........+.........+.+.........+..+.........+......+.+............+.....+.......+...+.....+......+.+...+........+.............+.....+................+...............+.....+.+............+...+...+......+.........+.....+.+.........+.....+....+.....+......+.......+.....+...+.......+..+......+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+...+...+.....+...+.........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*...............+.......+...+..................+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-----
+subject=CN = lab-registry-tls
+notBefore=Nov 26 18:55:42 2026 GMT
+notAfter=Dec 26 18:55:42 2026 GMT
+
+========== CREATE HTTPS PROXY CONFIGURATION ==========
+
+========== START TLS REGISTRY PROXY ==========
+4dc1fe70aa9f78d90f19e05ed27c6000f3a023ac93e3cf4312bca6ea40953106
+TLS proxy running: true
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+========== VERIFY TRUSTED HTTPS CONNECTION ==========
+true
+PASS: HTTPS registry operational
+
+========== VERIFY ORIGINAL SIGNATURE ARTIFACT ==========
+{
+  "name": "shop-web",
+  "tags": [
+    "1.0.1",
+    "sha256-e378331f93fbdcbe9b57f341efa7a4897aecffcf7aa842fe6d7a3693b80267e8.sig",
+    "1.0.0"
+  ]
+}
+true
+PASS: Original signature artifact preserved
+
+========== VERIFY IMAGE DIGEST THROUGH HTTPS ==========
+Expected digest: sha256:e378331f93fbdcbe9b57f341efa7a4897aecffcf7aa842fe6d7a3693b80267e8
+Actual digest:   sha256:e378331f93fbdcbe9b57f341efa7a4897aecffcf7aa842fe6d7a3693b80267e8
+PASS: Original signed image digest preserved
+
+========== VERIFY ORIGINAL HTTP REGISTRY ==========
+true
+
+========== VERIFY INTERNAL TLS PROXY ADDRESS ==========
+TLS registry IP: 172.18.0.5
+
+========== VERIFY EXISTING LAB HEALTH ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   82m   v1.30.0
+secure-lab-worker          Ready    <none>          82m   v1.30.0
+ok
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+api          1/1     1            1           39m
+rogue        1/1     1            1           39m
+storefront   1/1     1            1           21m
+web-client   1/1     1            1           39m
+NAME                        ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE     MESSAGE
+disallow-latest-tag         true        true         Enforce           True    33m     Ready
+require-requests-limits     true        true         Enforce           True    33m     Ready
+restrict-image-registries   true        true         Enforce           True    33m     Ready
+verify-shop-images          true        false        Enforce           True    3m29s   Ready
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   2         2         2       2            2           <none>          11m
+PASS: Previous evidence preserved
+
+========== RESOURCE MONITORING ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.5Gi       152Mi        14Mi       1.4Gi       1.3Gi
+Swap:          4.0Gi       1.4Gi       2.6Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   25G  3.7G  87% /
+
+========== TLS REGISTRY RECOVERY RESULT ==========
+PASS: TLS certificate generated
+PASS: HTTPS registry proxy operational
+PASS: Trusted HTTPS connection verified
+PASS: Original image digest preserved
+PASS: Original signature artifact preserved
+PASS: Original registry preserved
+PASS: Previous lab evidence preserved

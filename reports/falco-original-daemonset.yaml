@@ -1,0 +1,235 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  annotations:
+    deprecated.daemonset.template.generation: "1"
+    meta.helm.sh/release-name: falco
+    meta.helm.sh/release-namespace: falco
+  creationTimestamp: "2026-11-26T18:35:38Z"
+  generation: 1
+  labels:
+    app.kubernetes.io/instance: falco
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: falco
+    app.kubernetes.io/version: 0.38.2
+    helm.sh/chart: falco-4.8.3
+  name: falco
+  namespace: falco
+  resourceVersion: "9299"
+  uid: 077a9f81-b229-4102-ae51-16aeca573aa3
+spec:
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: falco
+      app.kubernetes.io/name: falco
+  template:
+    metadata:
+      annotations:
+        checksum/certs: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        checksum/config: 4ab538a9230fa0d1f0ef1c8d14c27a5a642f249b220f4097cb44e052e2c2b868
+        checksum/rules: 971f52c41ad39c1e2214f276a6deebc9a672033128c584caa88880833c7a6304
+      creationTimestamp: null
+      labels:
+        app.kubernetes.io/instance: falco
+        app.kubernetes.io/name: falco
+      name: falco
+    spec:
+      containers:
+      - args:
+        - /usr/bin/falco
+        - --cri
+        - /var/run/docker.sock
+        - --cri
+        - /run/containerd/containerd.sock
+        - --cri
+        - /run/crio/crio.sock
+        - -pk
+        env:
+        - name: HOST_ROOT
+          value: /host
+        - name: FALCO_HOSTNAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: FALCO_K8S_NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        image: docker.io/falcosecurity/falco-no-driver:0.38.2
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8765
+            scheme: HTTP
+          initialDelaySeconds: 60
+          periodSeconds: 15
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: falco
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8765
+            scheme: HTTP
+          initialDelaySeconds: 30
+          periodSeconds: 15
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: "1"
+            memory: 768Mi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        securityContext:
+          privileged: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        tty: true
+        volumeMounts:
+        - mountPath: /etc/falco
+          name: rulesfiles-install-dir
+        - mountPath: /usr/share/falco/plugins
+          name: plugins-install-dir
+        - mountPath: /root/.falco
+          name: root-falco-fs
+        - mountPath: /host/proc
+          name: proc-fs
+        - mountPath: /host/etc
+          name: etc-fs
+          readOnly: true
+        - mountPath: /host/var/run/
+          name: docker-socket
+        - mountPath: /host/run/containerd/
+          name: containerd-socket
+        - mountPath: /host/run/crio/
+          name: crio-socket
+        - mountPath: /etc/falco/falco.yaml
+          name: falco-yaml
+          subPath: falco.yaml
+        - mountPath: /etc/falco/rules.d
+          name: rules-volume
+      - args:
+        - artifact
+        - follow
+        - --log-format=json
+        image: docker.io/falcosecurity/falcoctl:0.9.0
+        imagePullPolicy: IfNotPresent
+        name: falcoctl-artifact-follow
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /plugins
+          name: plugins-install-dir
+        - mountPath: /rulesfiles
+          name: rulesfiles-install-dir
+        - mountPath: /etc/falcoctl
+          name: falcoctl-config-volume
+      dnsPolicy: ClusterFirst
+      initContainers:
+      - args:
+        - artifact
+        - install
+        - --log-format=json
+        image: docker.io/falcosecurity/falcoctl:0.9.0
+        imagePullPolicy: IfNotPresent
+        name: falcoctl-artifact-install
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /plugins
+          name: plugins-install-dir
+        - mountPath: /rulesfiles
+          name: rulesfiles-install-dir
+        - mountPath: /etc/falcoctl
+          name: falcoctl-config-volume
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: falco
+      serviceAccountName: falco
+      terminationGracePeriodSeconds: 30
+      tolerations:
+      - effect: NoSchedule
+        key: node-role.kubernetes.io/master
+      - effect: NoSchedule
+        key: node-role.kubernetes.io/control-plane
+      volumes:
+      - emptyDir: {}
+        name: plugins-install-dir
+      - emptyDir: {}
+        name: rulesfiles-install-dir
+      - emptyDir: {}
+        name: root-falco-fs
+      - hostPath:
+          path: /boot
+          type: ""
+        name: boot-fs
+      - hostPath:
+          path: /lib/modules
+          type: ""
+        name: lib-modules
+      - hostPath:
+          path: /usr
+          type: ""
+        name: usr-fs
+      - hostPath:
+          path: /etc
+          type: ""
+        name: etc-fs
+      - hostPath:
+          path: /var/run
+          type: ""
+        name: docker-socket
+      - hostPath:
+          path: /run/containerd
+          type: ""
+        name: containerd-socket
+      - hostPath:
+          path: /run/crio
+          type: ""
+        name: crio-socket
+      - hostPath:
+          path: /proc
+          type: ""
+        name: proc-fs
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: falcoctl.yaml
+            path: falcoctl.yaml
+          name: falco-falcoctl
+        name: falcoctl-config-volume
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: falco.yaml
+            path: falco.yaml
+          name: falco
+        name: falco-yaml
+      - configMap:
+          defaultMode: 420
+          name: falco-rules
+        name: rules-volume
+  updateStrategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+    type: RollingUpdate
+status:
+  currentNumberScheduled: 2
+  desiredNumberScheduled: 2
+  numberMisscheduled: 0
+  numberReady: 0
+  numberUnavailable: 2
+  observedGeneration: 1
+  updatedNumberScheduled: 2

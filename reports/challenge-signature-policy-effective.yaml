@@ -1,0 +1,154 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"kyverno.io/v1","kind":"ClusterPolicy","metadata":{"annotations":{},"name":"verify-shop-images"},"spec":{"background":false,"rules":[{"match":{"any":[{"resources":{"kinds":["Pod"],"namespaces":["shop"]}}]},"name":"verify-storefront-signature","verifyImages":[{"attestors":[{"count":1,"entries":[{"keys":{"ctlog":{"ignoreSCT":true},"publicKeys":"-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAENYQYU+glCe/tu2e8okYpKqfTGTQD\nLJjOK1fZ0oMMkAiUbkvbSgqHDRDZhvBMt/8G0qMHP3MJgjv0N03Mic2+VA==\n-----END PUBLIC KEY-----","rekor":{"ignoreTlog":true}}}]}],"imageReferences":["lab-registry-tls:5443/*"],"imageRegistryCredentials":{"allowInsecureRegistry":false},"mutateDigest":true,"required":true,"type":"Cosign","verifyDigest":true}]}],"validationFailureAction":"Enforce"}}
+  creationTimestamp: "2026-11-26T18:52:18Z"
+  generation: 2
+  name: verify-shop-images
+  resourceVersion: "14836"
+  uid: 6ac58b1a-fe7d-4351-b53d-7857c8066056
+spec:
+  admission: true
+  background: false
+  rules:
+  - match:
+      any:
+      - resources:
+          kinds:
+          - Pod
+          namespaces:
+          - shop
+    name: verify-storefront-signature
+    skipBackgroundRequests: true
+    verifyImages:
+    - attestors:
+      - count: 1
+        entries:
+        - keys:
+            ctlog:
+              ignoreSCT: true
+            publicKeys: |-
+              -----BEGIN PUBLIC KEY-----
+              MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAENYQYU+glCe/tu2e8okYpKqfTGTQD
+              LJjOK1fZ0oMMkAiUbkvbSgqHDRDZhvBMt/8G0qMHP3MJgjv0N03Mic2+VA==
+              -----END PUBLIC KEY-----
+            rekor:
+              ignoreTlog: true
+            signatureAlgorithm: sha256
+      imageReferences:
+      - lab-registry-tls:5443/*
+      imageRegistryCredentials:
+        allowInsecureRegistry: false
+      mutateDigest: true
+      required: true
+      type: Cosign
+      useCache: true
+      verifyDigest: true
+  validationFailureAction: Enforce
+status:
+  autogen:
+    rules:
+    - exclude:
+        resources: {}
+      generate:
+        clone: {}
+        cloneList: {}
+      match:
+        any:
+        - resources:
+            kinds:
+            - DaemonSet
+            - Deployment
+            - Job
+            - ReplicaSet
+            - ReplicationController
+            - StatefulSet
+            namespaces:
+            - shop
+        resources: {}
+      mutate: {}
+      name: autogen-verify-storefront-signature
+      skipBackgroundRequests: true
+      validate: {}
+      verifyImages:
+      - attestors:
+        - count: 1
+          entries:
+          - keys:
+              ctlog:
+                ignoreSCT: true
+              publicKeys: |-
+                -----BEGIN PUBLIC KEY-----
+                MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAENYQYU+glCe/tu2e8okYpKqfTGTQD
+                LJjOK1fZ0oMMkAiUbkvbSgqHDRDZhvBMt/8G0qMHP3MJgjv0N03Mic2+VA==
+                -----END PUBLIC KEY-----
+              rekor:
+                ignoreTlog: true
+                url: ""
+              signatureAlgorithm: sha256
+        imageReferences:
+        - lab-registry-tls:5443/*
+        imageRegistryCredentials: {}
+        mutateDigest: true
+        required: true
+        type: Cosign
+        useCache: true
+        verifyDigest: true
+    - exclude:
+        resources: {}
+      generate:
+        clone: {}
+        cloneList: {}
+      match:
+        any:
+        - resources:
+            kinds:
+            - CronJob
+            namespaces:
+            - shop
+        resources: {}
+      mutate: {}
+      name: autogen-cronjob-verify-storefront-signature
+      skipBackgroundRequests: true
+      validate: {}
+      verifyImages:
+      - attestors:
+        - count: 1
+          entries:
+          - keys:
+              ctlog:
+                ignoreSCT: true
+              publicKeys: |-
+                -----BEGIN PUBLIC KEY-----
+                MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAENYQYU+glCe/tu2e8okYpKqfTGTQD
+                LJjOK1fZ0oMMkAiUbkvbSgqHDRDZhvBMt/8G0qMHP3MJgjv0N03Mic2+VA==
+                -----END PUBLIC KEY-----
+              rekor:
+                ignoreTlog: true
+                url: ""
+              signatureAlgorithm: sha256
+        imageReferences:
+        - lab-registry-tls:5443/*
+        imageRegistryCredentials: {}
+        mutateDigest: true
+        required: true
+        type: Cosign
+        useCache: true
+        verifyDigest: true
+  conditions:
+  - lastTransitionTime: "2026-11-26T18:52:18Z"
+    message: Ready
+    reason: Succeeded
+    status: "True"
+    type: Ready
+  ready: true
+  rulecount:
+    generate: 0
+    mutate: 0
+    validate: 0
+    verifyimages: 1
+  validatingadmissionpolicy:
+    generated: false
+    message: ""

@@ -1,0 +1,156 @@
+========== VERIFY CHALLENGE PREFLIGHT ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   84m   v1.30.0
+secure-lab-worker          Ready    <none>          84m   v1.30.0
+ok
+PASS: Signed and unsigned digests are distinct
+
+========== VERIFY ACTIVE SIGNATURE POLICY ==========
+true
+PASS: Mandatory signature verification enabled
+
+========== VERIFY UNSIGNED IMAGE EXISTS ==========
+true
+
+========== TEST UNSIGNED IMAGE REJECTION ==========
+Error from server: error when creating "policies/tests/challenge/challenge-unsigned-tls.json": admission webhook "mutate.kyverno.svc-fail" denied the request: 
+
+resource Deployment/shop/challenge-unsigned was blocked due to the following policies 
+
+verify-shop-images:
+  autogen-verify-storefront-signature: 'failed to verify image lab-registry-tls:5443/shop-web:1.0.1:
+    .attestors[0].entries[0].keys: no signatures found'
+Unsigned admission exit code: 1
+    .attestors[0].entries[0].keys: no signatures found'
+PASS: Unsigned image rejected by signature verification
+
+========== RETEST SIGNED IMAGE ADMISSION ==========
+true
+PASS: Signed image admitted with verified digest
+
+========== DEPLOY SIGNED APPLICATION ==========
+deployment.apps/challenge-signed created
+Waiting for deployment "challenge-signed" rollout to finish: 0 of 1 updated replicas are available...
+deployment "challenge-signed" successfully rolled out
+
+========== VERIFY RUNNING SIGNED WORKLOAD ==========
+true
+PASS: Running workload uses verified signed digest
+
+========== VERIFY APPLICATION FUNCTIONALITY ==========
+uid=101(nginx) gid=101(nginx) groups=101(nginx)
+PASS: Application running as non-root
+<html><body><h1>ShopFast Storefront v1.0.0</h1></body></html>
+PASS: Signed storefront operational
+
+========== VERIFY UNSIGNED DEPLOYMENT ABSENT ==========
+PASS: Unsigned deployment absent
+
+========== VERIFY STRICT KYVERNO REGISTRY SECURITY ==========
+true
+PASS: Global insecure registry access disabled
+
+========== VERIFY EXISTING LAB WORKLOADS ==========
+deployment "api" successfully rolled out
+deployment "rogue" successfully rolled out
+deployment "storefront" successfully rolled out
+deployment "web-client" successfully rolled out
+deployment "challenge-signed" successfully rolled out
+PASS: Original application connectivity preserved
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   84m   v1.30.0
+secure-lab-worker          Ready    <none>          84m   v1.30.0
+NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+api                1/1     1            1           42m
+challenge-signed   1/1     1            1           4s
+rogue              1/1     1            1           42m
+storefront         1/1     1            1           23m
+web-client         1/1     1            1           42m
+NAME                 POD-SELECTOR   AGE
+allow-dns-egress     <none>         40m
+api-allow-from-web   app=api        40m
+default-deny-all     <none>         40m
+web-allow-to-api     app=web        40m
+NAME                        ADMISSION   BACKGROUND   VALIDATE ACTION   READY   AGE    MESSAGE
+disallow-latest-tag         true        true         Enforce           True    36m    Ready
+require-requests-limits     true        true         Enforce           True    36m    Ready
+restrict-image-registries   true        true         Enforce           True    36m    Ready
+verify-shop-images          true        false        Enforce           True    6m3s   Ready
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   2         2         2       2            2           <none>          13m
+
+========== SAVE EFFECTIVE CHALLENGE CONFIGURATION ==========
+
+========== GENERATE CHALLENGE SUMMARY ==========
+{
+  "registry": "lab-registry-tls:5443",
+  "transport": "HTTPS",
+  "certificate_trust": true,
+  "global_insecure_registry": false,
+  "signature_enforcement": "Enforce",
+  "signed_digest": "sha256:e378331f93fbdcbe9b57f341efa7a4897aecffcf7aa842fe6d7a3693b80267e8",
+  "unsigned_digest": "sha256:6edf82f18d1ac25a285d2ac0e1febd7fdf6ab1d2bed57b2e063cb270ee255fa4",
+  "signed_admission": "PASS",
+  "unsigned_admission": "DENIED",
+  "unsigned_exit_code": 1,
+  "digest_mutation": "PASS",
+  "signed_runtime": "PASS",
+  "runtime_uid": 101,
+  "verification_scope": "lab-registry-tls:5443/*",
+  "result": "PASS"
+}
+
+========== GENERATE CHALLENGE EVIDENCE CHECKSUMS ==========
+cluster/registry/nginx-tls.conf: OK
+cluster/registry/Corefile.tls: OK
+cluster/registry/coredns-tls-patch.json: OK
+cluster/registry/tls/hosts.toml: OK
+cluster/registry/kyverno-registry-ca.yaml: OK
+cluster/registry/kyverno-tls-patch.json: OK
+policies/kyverno-verify-images-tls.yaml: OK
+policies/kyverno-registries-tls.yaml: OK
+policies/tests/challenge/challenge-signed-tls.json: OK
+policies/tests/challenge/challenge-unsigned-tls.json: OK
+reports/challenge-tls-registry-catalog.json: OK
+reports/challenge-tls-registry-tags.json: OK
+reports/challenge-signed-tls-admission.json: OK
+reports/challenge-unsigned-tls-admission.log: OK
+reports/challenge-signed-deployment.json: OK
+reports/challenge-signed-pods.json: OK
+reports/challenge-signed-http-response.html: OK
+reports/challenge-signature-policy-effective.yaml: OK
+reports/challenge-registry-policy-effective.yaml: OK
+reports/challenge-kyverno-tls-effective.json: OK
+reports/challenge-validation-summary.json: OK
+
+========== VERIFY ALL EXISTING EVIDENCE CHECKSUMS ==========
+PASS: evidence/task3-checksums.txt
+PASS: evidence/task4-checksums.txt
+PASS: evidence/task5-checksums.txt
+PASS: evidence/task6a-checksums.txt
+PASS: evidence/task6b-checksums.txt
+PASS: evidence/task7a-checksums.txt
+PASS: evidence/task7b-runtime-checksums.txt
+PASS: evidence/task7b-audit-checksums.txt
+PASS: evidence/challenge-dns-checksums.txt
+
+========== RESOURCE MONITORING ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.5Gi       183Mi        14Mi       1.3Gi       1.2Gi
+Swap:          4.0Gi       1.4Gi       2.6Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   25G  3.7G  88% /
+
+========== CHALLENGE FINAL RESULT ==========
+PASS: Trusted HTTPS registry
+PASS: Strict registry security
+PASS: Mandatory signature enforcement
+PASS: Signed image admission
+PASS: Unsigned image rejection
+PASS: Verified digest mutation
+PASS: Signed application deployment
+PASS: Non-root application runtime
+PASS: Application functionality
+PASS: Original workloads preserved
+PASS: Challenge evidence integrity
+PASS: Challenge functional tests completed

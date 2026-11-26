@@ -1,0 +1,105 @@
+========== BEFORE CACHE OPTIMIZATION ==========
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   25G  3.6G  88% /
+3.3G	/home/ubuntu/.cache/trivy
+1.8G	/home/ubuntu/.cache/trivy/db
+1.5G	/home/ubuntu/.cache/trivy/java-db
+3.1M	/home/ubuntu/.cache/trivy/policy/content
+3.1M	/home/ubuntu/.cache/trivy/policy
+1.1M	/home/ubuntu/.cache/trivy/fanal
+
+========== VERIFY SCAN EVIDENCE ==========
+supply-chain/shop-web/index.html: OK
+supply-chain/shop-web/Dockerfile: OK
+supply-chain/ci-gate.sh: OK
+reports/trivy-nginx-legacy.json: OK
+reports/trivy-nginx-hardened.json: OK
+reports/image-vulnerability-summary.json: OK
+reports/ci-gate-legacy.log: OK
+reports/ci-gate-storefront-before.log: OK
+reports/ci-gate-storefront.log: OK
+reports/Dockerfile.storefront-before: OK
+reports/trivy-storefront-gate.json: OK
+reports/storefront-remediation-summary.json: OK
+
+========== VERIFY NO ACTIVE TRIVY SCANS ==========
+PASS: No active Trivy scans
+
+========== VERIFY CACHE CLEANUP SUPPORT ==========
+Remove cached files
+
+Usage:
+  trivy clean [flags]
+
+Examples:
+  # Remove all caches
+  $ trivy clean --all
+
+  # Remove scan cache
+  $ trivy clean --scan-cache
+
+  # Remove vulnerability database
+  $ trivy clean --vuln-db
+
+
+Clean Flags
+  -a, --all             remove all caches
+      --checks-bundle   remove checks bundle
+      --java-db         remove Java database
+      --scan-cache      remove scan cache (container and VM image analysis results)
+      --vex-repo        remove VEX repositories
+      --vuln-db         remove vulnerability database
+
+Global Flags:
+      --cacert string             Path to PEM-encoded CA certificate file
+      --cache-dir string          cache directory (default "/home/ubuntu/.cache/trivy")
+  -c, --config string             config path (default "trivy.yaml")
+  -d, --debug                     debug mode
+      --generate-default-config   write the default config to trivy-default.yaml
+      --insecure                  allow insecure server connections
+  -q, --quiet                     suppress progress bar and log output
+      --timeout duration          timeout (default 5m0s)
+  -v, --version                   show version
+
+========== REMOVE CACHED SCAN DATA ==========
+2026-11-26T18:33:19Z	INFO	Removing scan cache...
+
+========== REMOVE UNUSED JAVA DATABASE ==========
+2026-11-26T18:33:19Z	INFO	Removing Java database...
+
+========== VERIFY VULNERABILITY DATABASE ==========
+PASS: Main vulnerability database preserved
+
+========== VERIFY REMAINING CACHE ==========
+1.8G	/home/ubuntu/.cache/trivy
+
+========== VERIFY ALL TASK 6A EVIDENCE ==========
+supply-chain/shop-web/index.html: OK
+supply-chain/shop-web/Dockerfile: OK
+supply-chain/ci-gate.sh: OK
+reports/trivy-nginx-legacy.json: OK
+reports/trivy-nginx-hardened.json: OK
+reports/image-vulnerability-summary.json: OK
+reports/ci-gate-legacy.log: OK
+reports/ci-gate-storefront-before.log: OK
+reports/ci-gate-storefront.log: OK
+reports/Dockerfile.storefront-before: OK
+reports/trivy-storefront-gate.json: OK
+reports/storefront-remediation-summary.json: OK
+
+========== VERIFY STOREFRONT IMAGE ==========
+Image=sha256:e378331f93fbdcbe9b57f341efa7a4897aecffcf7aa842fe6d7a3693b80267e8 User=101
+
+========== VERIFY CLUSTER ==========
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   59m   v1.30.0
+secure-lab-worker          Ready    <none>          59m   v1.30.0
+ok
+
+========== FINAL DISK CAPACITY ==========
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   23G  5.1G  83% /
+Available disk: 5.02 GiB
+PASS: At least 5 GiB available
+
+PASS: Trivy cache optimization completed

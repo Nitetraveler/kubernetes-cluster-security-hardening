@@ -1,0 +1,68 @@
+========== VERIFY BASELINE EVIDENCE ==========
+kube-bench-before.txt: OK
+
+========== BACK UP STATIC POD MANIFESTS ==========
+PASS: kube-apiserver backup preserved
+PASS: kube-controller-manager backup preserved
+PASS: kube-scheduler backup preserved
+
+========== HARDEN kube-apiserver ==========
+    - --profiling=false
+Waiting for replacement static pod...
+pod/kube-apiserver-secure-lab-control-plane condition met
+true
+PASS: kube-apiserver profiling disabled
+PASS: kube-apiserver replacement pod Ready
+
+========== HARDEN kube-controller-manager ==========
+    - --profiling=false
+Waiting for replacement static pod...
+pod/kube-controller-manager-secure-lab-control-plane condition met
+true
+PASS: kube-controller-manager profiling disabled
+PASS: kube-controller-manager replacement pod Ready
+
+========== HARDEN kube-scheduler ==========
+    - --profiling=false
+Waiting for replacement static pod...
+pod/kube-scheduler-secure-lab-control-plane condition met
+true
+PASS: kube-scheduler profiling disabled
+PASS: kube-scheduler replacement pod Ready
+
+========== VERIFY API SERVER HEALTH ==========
+ok
+
+========== VERIFY AUDIT AND ENCRYPTION FLAGS ==========
+    - --audit-log-maxage=7
+    - --audit-log-maxbackup=3
+    - --audit-log-maxsize=50
+    - --audit-log-path=/var/log/kubernetes/audit.log
+    - --audit-policy-file=/etc/kubernetes/policies/audit-policy.yaml
+    - --encryption-provider-config=/etc/kubernetes/policies/encryption-config.yaml
+
+========== VERIFY CLUSTER ==========
+node/secure-lab-control-plane condition met
+node/secure-lab-worker condition met
+NAME                       STATUS   ROLES           AGE   VERSION
+secure-lab-control-plane   Ready    control-plane   33m   v1.30.0
+secure-lab-worker          Ready    <none>          33m   v1.30.0
+NAME                                               READY   STATUS    RESTARTS   AGE
+calico-kube-controllers-57cb8ffb77-xbrzc           1/1     Running   0          5m57s
+calico-node-qcz5m                                  1/1     Running   0          7m8s
+calico-node-tqwdr                                  1/1     Running   0          7m8s
+coredns-7db6d8ff4d-9jtp9                           1/1     Running   0          33m
+coredns-7db6d8ff4d-k65vv                           1/1     Running   0          33m
+etcd-secure-lab-control-plane                      1/1     Running   0          33m
+kube-apiserver-secure-lab-control-plane            1/1     Running   0          95s
+kube-controller-manager-secure-lab-control-plane   1/1     Running   0          56s
+kube-proxy-ggj2g                                   1/1     Running   0          33m
+kube-proxy-vds8f                                   1/1     Running   0          33m
+kube-scheduler-secure-lab-control-plane            1/1     Running   0          21s
+
+========== VERIFY AUDIT LOG ==========
+
+PASS: API server profiling disabled
+PASS: Controller manager profiling disabled
+PASS: Scheduler profiling disabled
+PASS: Control-plane hardening completed

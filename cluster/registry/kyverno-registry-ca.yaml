@@ -1,0 +1,27 @@
+apiVersion: v1
+data:
+  ca.crt: |
+    -----BEGIN CERTIFICATE-----
+    MIIDRjCCAi6gAwIBAgIUOyyWm/63MBz797Z1Zp0/vj5LjQ8wDQYJKoZIhvcNAQEL
+    BQAwGzEZMBcGA1UEAwwQbGFiLXJlZ2lzdHJ5LXRsczAeFw0yNjExMjYxODU1NDJa
+    Fw0yNjEyMjYxODU1NDJaMBsxGTAXBgNVBAMMEGxhYi1yZWdpc3RyeS10bHMwggEi
+    MA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDIZeRyPUQ26WSFptxV2EU7MN+l
+    ipJ4xAjsWtK00chL6q7dtcE+qrUyFHWyTBmt7X6nv1YATI53zSJYrWKf7+7mvN1G
+    jP2C0qED5IOsDo4/VESmFbMEOJdKBXbrrkiCjw0AKicTWuR4oWlAhTLxzRuvqikd
+    GzNm7lKTJ8zM8X5aCp+rOXxnTmlwNRAx4Xj8gQJiv5qeR8SKNlaDNMAgdxvS1ms+
+    Nr/Gl08BzftciHZkvT83ttlkLZs2MaCWmWceyo6vSAnexATxB/uIw0LFMf4zXbAd
+    5N+81KqmKZ59CHFowMyuZozlpPb0dcKhTy9tYqR0mfc3MM2BRgKeYlF/WY6fAgMB
+    AAGjgYEwfzAdBgNVHQ4EFgQUCDRGI0oGfCtjdh7aSrYsiKb4yCgwHwYDVR0jBBgw
+    FoAUCDRGI0oGfCtjdh7aSrYsiKb4yCgwDwYDVR0TAQH/BAUwAwEB/zAsBgNVHREE
+    JTAjghBsYWItcmVnaXN0cnktdGxzgglsb2NhbGhvc3SHBH8AAAEwDQYJKoZIhvcN
+    AQELBQADggEBAH6SdpFHvbtjcMSskCXQn/l0iNhLD6vj6bqtZje0gJPOBph12dJZ
+    cn5JhGEWUSFKDYAeTggIcYwE3rbu72iC09mNx9vP9FxlCXZjXKubY6cUwNcbFNEn
+    xtwDHs+pZQ6wwN+Mv3wtYNUCbeRwadt3KbBmEY66t/QsWW+5IyYr9vZD/MyLslq8
+    ltBW6VwTf+wG4MtGmvAoroORtNOdm2yYbQoo8zblz/JxStpdK79NO2bRQzXnAst4
+    pyNuj25/FiuEFl2hOY+yKklGyFgizhRIYaGqmOGDbWa28E681vS13F5x534b/tqM
+    T/gSAgAbIwJpcA23GSwVKtggTVvgFN2LEt8=
+    -----END CERTIFICATE-----
+kind: ConfigMap
+metadata:
+  name: lab-registry-ca
+  namespace: kyverno

@@ -1,0 +1,255 @@
+========== VERIFY FINAL VALIDATION RESULTS ==========
+Result: 31 passed, 0 failed
+Challenge-aware result: 10 passed, 0 failed
+
+========== INITIALIZE GIT REPOSITORY ==========
+Initialized empty Git repository in /home/ubuntu/k8s-sec-lab/.git/
+
+========== CREATE SECURITY EXCLUSIONS ==========
+
+========== VERIFY SENSITIVE FILE EXCLUSIONS ==========
+PASS: Excluded bin/trivy
+PASS: Excluded bin/cosign
+PASS: Excluded audit.log
+PASS: Excluded certs/dev-alice.key
+PASS: Excluded certs/registry-tls/tls.key
+PASS: Excluded supply-chain/cosign.key
+PASS: Excluded cluster/policies/encryption-config.yaml
+
+========== VERIFY PUBLIC SIGNING KEY ==========
+PASS: Public signing key eligible for submission
+
+========== PREPARE DOCUMENTATION DIRECTORIES ==========
+
+========== VERIFY EXISTING EVIDENCE ==========
+PASS: evidence/challenge-dns-checksums.txt
+PASS: evidence/challenge-final-checksums.txt
+PASS: evidence/cis-benchmark-checksums.txt
+PASS: evidence/official-validation-checksums.txt
+PASS: evidence/task3-checksums.txt
+PASS: evidence/task4-checksums.txt
+PASS: evidence/task5-checksums.txt
+PASS: evidence/task6a-checksums.txt
+PASS: evidence/task6b-checksums.txt
+PASS: evidence/task7a-checksums.txt
+PASS: evidence/task7b-audit-checksums.txt
+PASS: evidence/task7b-runtime-checksums.txt
+
+========== RECORD CHALLENGE VALIDATION CHECKSUMS ==========
+validate-challenge-aware.sh: OK
+evidence/final-challenge-aware-validation.log: OK
+
+========== VERIFY AUTHOR CREDIT ==========
+Tariq Hussain
+
+========== REVIEW REPOSITORY CANDIDATES ==========
+.gitignore
+cluster/calico.yaml
+cluster/kind-config.yaml
+cluster/policies/audit-policy.yaml
+cluster/registry/Corefile
+cluster/registry/Corefile.before-tls
+cluster/registry/Corefile.current
+cluster/registry/Corefile.tls
+cluster/registry/coredns-original.yaml
+cluster/registry/coredns-patch.json
+cluster/registry/coredns-tls-patch.json
+cluster/registry/hosts.toml
+cluster/registry/kyverno-http-patch.json
+cluster/registry/kyverno-registry-ca.yaml
+cluster/registry/kyverno-tls-patch.json
+cluster/registry/nginx-tls.conf
+cluster/registry/tls/hosts.toml
+evidence/calico-final-recovery.log
+evidence/calico-host-pull.log
+evidence/calico-kind-import.log
+evidence/challenge-dns-checksums.txt
+evidence/challenge-dns-diagnostics.log
+evidence/challenge-dns-validation.log
+evidence/challenge-final-checksums.txt
+evidence/challenge-final-validation.log
+evidence/challenge-http-recovery.log
+evidence/challenge-policy-preparation.log
+evidence/challenge-registry-preflight.log
+evidence/challenge-signature-validation.log
+evidence/challenge-tls-registry.log
+evidence/challenge-tls-trust-validation.log
+evidence/cis-benchmark-checksums.txt
+evidence/consolidated-challenge-checksums.txt
+evidence/download-cosign.log
+evidence/download-helm.log
+evidence/download-kind.log
+evidence/download-kubectl.log
+evidence/download-kubesec.log
+evidence/download-trivy.log
+evidence/final-challenge-aware-validation.log
+evidence/final-validation-preflight.log
+evidence/git-initialization.log
+evidence/image-prepull.log
+evidence/official-validation-checksums.txt
+evidence/official-validation.log
+evidence/task1-calico-diagnostics.log
+evidence/task1-calico-image-recovery.log
+evidence/task1-calico-recovery-validation.log
+evidence/task1-calico-validation.log
+evidence/task1-cis-after.log
+evidence/task1-cis-baseline.log
+evidence/task1-cluster-creation.log
+evidence/task1-control-plane-hardening.log
+evidence/task1-final-cluster-validation.log
+evidence/task1-final-validation.log
+evidence/task1-kube-bench-image.log
+evidence/task1-platform-import-recovery.log
+evidence/task2-developer-csr.log
+evidence/task2-encryption-at-rest.log
+evidence/task2-final-rbac-validation.log
+evidence/task3-checksums.txt
+evidence/task3-final-validation.log
+evidence/task3-scanner-recovery.log
+evidence/task4-checksums.txt
+evidence/task4-final-validation.log
+evidence/task5-checksums.txt
+evidence/task5-gatekeeper-validation.log
+evidence/task5-kyverno-image-recovery.log
+evidence/task5-kyverno-validation.log
+evidence/task6a-checksums.txt
+evidence/task6a-disk-cleanup.log
+evidence/task6a-remediation.log
+evidence/task6a-trivy-cache-cleanup.log
+evidence/task6a-validation.log
+evidence/task6b-checksums.txt
+evidence/task6b-final-validation.log
+evidence/task7a-checksums.txt
+evidence/task7a-falco-diagnostics.log
+evidence/task7a-falco-installation.log
+evidence/task7a-falco-recovery.log
+evidence/task7a-helm-interruption.log
+evidence/task7b-audit-checksums.txt
+evidence/task7b-final-audit-validation.log
+evidence/task7b-runtime-checksums.txt
+evidence/task7b-runtime-detection.log
+evidence/tool-versions.log
+falco/chart-version-original.txt
+falco/chart-version.txt
+falco/values-v0.38.2.yaml
+falco/values.yaml
+kube-bench-after.txt
+kube-bench-before.txt
+manifests/api-deploy.yaml
+manifests/insecure-pod.yaml
+manifests/kube-bench-master.yaml
+manifests/netpol-allow.yaml
+manifests/netpol-default-deny.yaml
+manifests/rbac-ci.yaml
+manifests/rbac-devs.yaml
+manifests/runtime-attacker.yaml
+manifests/shop-app.yaml
+manifests/storefront.yaml
+policies/gk-constraint-ns-owner.yaml
+policies/gk-template-requiredlabels.yaml
+policies/kyverno-baseline.yaml
+policies/kyverno-registries-challenge.yaml
+policies/kyverno-registries-tls.yaml
+policies/kyverno-registries.yaml
+policies/kyverno-verify-images-tls.yaml
+policies/kyverno-verify-images.yaml
+policies/tests/challenge/challenge-signed-tls.json
+policies/tests/challenge/challenge-signed.json
+policies/tests/challenge/challenge-unsigned-tls.json
+policies/tests/challenge/challenge-unsigned.json
+policies/tests/t1.json
+policies/tests/t2.json
+policies/tests/t3.json
+policies/tests/t4.json
+reports/Dockerfile.storefront-before
+reports/audit-alice-denial.log
+reports/audit-analysis-summary.json
+reports/audit-q1-exec.jsonl
+reports/audit-q2-rbac-denials.jsonl
+reports/audit-q3-secret-deletion.jsonl
+reports/challenge-admission-diagnostics.log
+reports/challenge-http-failure-diagnostics.log
+reports/challenge-http-recovery-diagnostics.log
+reports/challenge-http-recovery-failed.log
+reports/challenge-kyverno-admission-before.json
+reports/challenge-kyverno-admission-command.json
+reports/challenge-kyverno-before-tls.json
+reports/challenge-kyverno-cli-help.txt
+reports/challenge-kyverno-configmap.yaml
+reports/challenge-kyverno-current-values.yaml
+reports/challenge-kyverno-tls-effective.json
+reports/challenge-registry-dns-test.json
+reports/challenge-registry-policy-effective.yaml
+reports/challenge-registry-tags.json
+reports/challenge-signature-policy-effective.yaml
+reports/challenge-signed-admission-errors.log
+reports/challenge-signed-admission.json
+reports/challenge-signed-deployment.json
+reports/challenge-signed-http-failure.log
+reports/challenge-signed-http-response.html
+reports/challenge-signed-pods.json
+reports/challenge-signed-tls-admission.json
+reports/challenge-signed-tls-errors.log
+reports/challenge-tls-dns.log
+reports/challenge-tls-registry-catalog.json
+reports/challenge-tls-registry-tags.json
+reports/challenge-unsigned-tls-admission.log
+reports/challenge-validation-summary.json
+reports/challenge-verifyimages-schema.txt
+reports/ci-gate-legacy.log
+reports/ci-gate-storefront-before.log
+reports/ci-gate-storefront.log
+reports/cosign-signed-verification.json
+reports/cosign-tampered-verification.log
+reports/falco-available-versions.json
+reports/falco-compatibility.md
+reports/falco-daemonset-effective.yaml
+reports/falco-new-chart-defaults.yaml
+reports/falco-original-daemonset.yaml
+reports/falco-original-values.yaml
+reports/falco-recovery-rendered.yaml
+reports/falco-runtime-events.log
+reports/falco-startup.log
+reports/gatekeeper-constraint-audit.yaml
+reports/gatekeeper-template-effective.yaml
+reports/image-vulnerability-summary.json
+reports/kubesec-hardened.json
+reports/kubesec-hardened.stderr.log
+reports/kubesec-insecure.json
+reports/kubesec-insecure.stderr.log
+reports/kyverno-policies-effective.yaml
+reports/kyverno-policyreports.yaml
+reports/networkpolicies-effective.yaml
+reports/registry-catalog.json
+reports/registry-tags-signed.json
+reports/storefront-effective.yaml
+reports/storefront-http-response.html
+reports/storefront-remediation-summary.json
+reports/trivy-hardened-config.json
+reports/trivy-insecure-config.json
+reports/trivy-nginx-hardened.json
+reports/trivy-nginx-legacy.json
+reports/trivy-storefront-gate.json
+supply-chain/ci-gate.sh
+supply-chain/cosign.pub
+supply-chain/digest.txt
+supply-chain/shop-web/Dockerfile
+supply-chain/shop-web/index.html
+supply-chain/tampered-digest.txt
+validate-challenge-aware.sh
+validate.sh
+
+========== ESTIMATE REPOSITORY CONTENT SIZE ==========
+Candidate files: 195
+Candidate size: 2.11 MiB
+
+========== VERIFY NOTHING STAGED ==========
+PASS: No files staged before security review
+
+========== REPOSITORY INITIALIZATION RESULT ==========
+PASS: Git repository initialized
+PASS: Author credit configured
+PASS: Sensitive file exclusions configured
+PASS: Public signing key preserved
+PASS: Previous evidence integrity verified
+PASS: Documentation directories prepared

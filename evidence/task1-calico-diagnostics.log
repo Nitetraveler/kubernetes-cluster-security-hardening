@@ -1,0 +1,141 @@
+========== CLUSTER STATUS ==========
+secure-lab
+kind-secure-lab
+NAME                       STATUS     ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+secure-lab-control-plane   NotReady   control-plane   8m28s   v1.30.0   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.15
+secure-lab-worker          NotReady   <none>          8m9s    v1.30.0   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.15
+
+========== SYSTEM POD STATUS ==========
+NAME                                               READY   STATUS                  RESTARTS   AGE     IP           NODE                       NOMINATED NODE   READINESS GATES
+calico-kube-controllers-564985c589-2b7wf           0/1     Pending                 0          7m53s   <none>       <none>                     <none>           <none>
+calico-node-s2tn5                                  0/1     Init:ImagePullBackOff   0          7m53s   172.18.0.3   secure-lab-worker          <none>           <none>
+calico-node-zv9tq                                  0/1     Init:ImagePullBackOff   0          7m53s   172.18.0.2   secure-lab-control-plane   <none>           <none>
+coredns-7db6d8ff4d-9jtp9                           0/1     Pending                 0          8m10s   <none>       <none>                     <none>           <none>
+coredns-7db6d8ff4d-k65vv                           0/1     Pending                 0          8m10s   <none>       <none>                     <none>           <none>
+etcd-secure-lab-control-plane                      1/1     Running                 0          8m25s   172.18.0.2   secure-lab-control-plane   <none>           <none>
+kube-apiserver-secure-lab-control-plane            1/1     Running                 0          8m26s   172.18.0.2   secure-lab-control-plane   <none>           <none>
+kube-controller-manager-secure-lab-control-plane   1/1     Running                 0          8m25s   172.18.0.2   secure-lab-control-plane   <none>           <none>
+kube-proxy-ggj2g                                   1/1     Running                 0          8m9s    172.18.0.3   secure-lab-worker          <none>           <none>
+kube-proxy-vds8f                                   1/1     Running                 0          8m10s   172.18.0.2   secure-lab-control-plane   <none>           <none>
+kube-scheduler-secure-lab-control-plane            1/1     Running                 0          8m25s   172.18.0.2   secure-lab-control-plane   <none>           <none>
+
+========== CALICO DAEMONSET ==========
+NAME          DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE
+calico-node   2         2         0       2            0           kubernetes.io/os=linux   7m53s
+
+========== CALICO POD CONTAINER STATUS ==========
+calico-node-s2tn5	upgrade-ipam	waiting	ImagePullBackOff	Back-off pulling image "docker.io/calico/cni:v3.28.0"
+calico-node-s2tn5	install-cni	waiting	PodInitializing	-
+calico-node-s2tn5	mount-bpffs	waiting	PodInitializing	-
+calico-node-s2tn5	calico-node	waiting	PodInitializing	-
+calico-node-zv9tq	upgrade-ipam	waiting	ImagePullBackOff	Back-off pulling image "docker.io/calico/cni:v3.28.0"
+calico-node-zv9tq	install-cni	waiting	PodInitializing	-
+calico-node-zv9tq	mount-bpffs	waiting	PodInitializing	-
+calico-node-zv9tq	calico-node	waiting	PodInitializing	-
+
+========== CALICO POD EVENTS ==========
+--- pod/calico-node-s2tn5 ---
+Events:
+  Type     Reason     Age                     From               Message
+  ----     ------     ----                    ----               -------
+  Normal   Scheduled  7m54s                   default-scheduler  Successfully assigned kube-system/calico-node-s2tn5 to secure-lab-worker
+  Normal   Pulling    6m24s (x4 over 7m54s)   kubelet            Pulling image "docker.io/calico/cni:v3.28.0"
+  Warning  Failed     6m24s (x4 over 7m54s)   kubelet            Failed to pull image "docker.io/calico/cni:v3.28.0": failed to pull and unpack image "docker.io/calico/cni:v3.28.0": failed to resolve reference "docker.io/calico/cni:v3.28.0": failed to do request: Head "https://registry-1.docker.io/v2/calico/cni/manifests/v3.28.0": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+  Warning  Failed     6m24s (x4 over 7m54s)   kubelet            Error: ErrImagePull
+  Warning  Failed     6m13s (x6 over 7m53s)   kubelet            Error: ImagePullBackOff
+  Normal   BackOff    2m49s (x21 over 7m53s)  kubelet            Back-off pulling image "docker.io/calico/cni:v3.28.0"
+--- pod/calico-node-zv9tq ---
+Events:
+  Type     Reason     Age                     From               Message
+  ----     ------     ----                    ----               -------
+  Normal   Scheduled  7m54s                   default-scheduler  Successfully assigned kube-system/calico-node-zv9tq to secure-lab-control-plane
+  Normal   Pulling    6m16s (x4 over 7m54s)   kubelet            Pulling image "docker.io/calico/cni:v3.28.0"
+  Warning  Failed     6m16s (x4 over 7m54s)   kubelet            Failed to pull image "docker.io/calico/cni:v3.28.0": failed to pull and unpack image "docker.io/calico/cni:v3.28.0": failed to resolve reference "docker.io/calico/cni:v3.28.0": failed to do request: Head "https://registry-1.docker.io/v2/calico/cni/manifests/v3.28.0": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+  Warning  Failed     6m16s (x4 over 7m54s)   kubelet            Error: ErrImagePull
+  Warning  Failed     6m4s (x6 over 7m54s)    kubelet            Error: ImagePullBackOff
+  Normal   BackOff    2m42s (x20 over 7m54s)  kubelet            Back-off pulling image "docker.io/calico/cni:v3.28.0"
+
+========== RECENT CLUSTER EVENTS ==========
+default              8m10s       Normal    NodeHasSufficientMemory   node/secure-lab-worker                                 Node secure-lab-worker status is now: NodeHasSufficientMemory
+kube-system          8m8s        Normal    Created                   pod/kube-proxy-vds8f                                   Created container kube-proxy
+default              8m8s        Normal    NodeHasSufficientMemory   node/secure-lab-worker                                 Node secure-lab-worker status is now: NodeHasSufficientMemory
+default              8m8s        Normal    NodeHasNoDiskPressure     node/secure-lab-worker                                 Node secure-lab-worker status is now: NodeHasNoDiskPressure
+default              8m8s        Normal    NodeHasSufficientPID      node/secure-lab-worker                                 Node secure-lab-worker status is now: NodeHasSufficientPID
+kube-system          8m8s        Normal    Started                   pod/kube-proxy-vds8f                                   Started container kube-proxy
+default              8m8s        Normal    Starting                  node/secure-lab-worker                                 Starting kubelet.
+default              8m7s        Normal    Starting                  node/secure-lab-control-plane                          
+default              8m8s        Normal    NodeAllocatableEnforced   node/secure-lab-worker                                 Updated Node Allocatable limit across pods
+default              8m7s        Normal    RegisteredNode            node/secure-lab-worker                                 Node secure-lab-worker event: Registered Node secure-lab-worker in Controller
+kube-system          8m7s        Normal    Pulled                    pod/kube-proxy-ggj2g                                   Container image "registry.k8s.io/kube-proxy:v1.30.0" already present on machine
+default              8m3s        Normal    Starting                  node/secure-lab-worker                                 
+kube-system          8m4s        Normal    Started                   pod/kube-proxy-ggj2g                                   Started container kube-proxy
+kube-system          8m4s        Normal    Created                   pod/kube-proxy-ggj2g                                   Created container kube-proxy
+kube-system          7m55s       Normal    NoPods                    poddisruptionbudget/calico-kube-controllers            No matching pods found
+kube-system          7m54s       Normal    Scheduled                 pod/calico-node-zv9tq                                  Successfully assigned kube-system/calico-node-zv9tq to secure-lab-control-plane
+kube-system          7m54s       Normal    Scheduled                 pod/calico-node-s2tn5                                  Successfully assigned kube-system/calico-node-s2tn5 to secure-lab-worker
+kube-system          2m42s       Normal    BackOff                   pod/calico-node-zv9tq                                  Back-off pulling image "docker.io/calico/cni:v3.28.0"
+kube-system          6m4s        Warning   Failed                    pod/calico-node-zv9tq                                  Error: ImagePullBackOff
+kube-system          7m54s       Normal    SuccessfulCreate          daemonset/calico-node                                  Created pod: calico-node-zv9tq
+kube-system          6m16s       Warning   Failed                    pod/calico-node-zv9tq                                  Failed to pull image "docker.io/calico/cni:v3.28.0": failed to pull and unpack image "docker.io/calico/cni:v3.28.0": failed to resolve reference "docker.io/calico/cni:v3.28.0": failed to do request: Head "https://registry-1.docker.io/v2/calico/cni/manifests/v3.28.0": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+kube-system          6m16s       Normal    Pulling                   pod/calico-node-zv9tq                                  Pulling image "docker.io/calico/cni:v3.28.0"
+kube-system          2m24s       Warning   FailedScheduling          pod/calico-kube-controllers-564985c589-2b7wf           0/2 nodes are available: 2 node(s) had untolerated taint {node.kubernetes.io/not-ready: }. preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
+kube-system          7m54s       Normal    SuccessfulCreate          replicaset/calico-kube-controllers-564985c589          Created pod: calico-kube-controllers-564985c589-2b7wf
+kube-system          7m54s       Normal    SuccessfulCreate          daemonset/calico-node                                  Created pod: calico-node-s2tn5
+kube-system          6m24s       Warning   Failed                    pod/calico-node-s2tn5                                  Error: ErrImagePull
+kube-system          6m24s       Warning   Failed                    pod/calico-node-s2tn5                                  Failed to pull image "docker.io/calico/cni:v3.28.0": failed to pull and unpack image "docker.io/calico/cni:v3.28.0": failed to resolve reference "docker.io/calico/cni:v3.28.0": failed to do request: Head "https://registry-1.docker.io/v2/calico/cni/manifests/v3.28.0": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+kube-system          6m24s       Normal    Pulling                   pod/calico-node-s2tn5                                  Pulling image "docker.io/calico/cni:v3.28.0"
+kube-system          6m16s       Warning   Failed                    pod/calico-node-zv9tq                                  Error: ErrImagePull
+kube-system          7m54s       Normal    ScalingReplicaSet         deployment/calico-kube-controllers                     Scaled up replica set calico-kube-controllers-564985c589 to 1
+kube-system          2m49s       Normal    BackOff                   pod/calico-node-s2tn5                                  Back-off pulling image "docker.io/calico/cni:v3.28.0"
+kube-system          6m13s       Warning   Failed                    pod/calico-node-s2tn5                                  Error: ImagePullBackOff
+local-path-storage   2m54s       Warning   FailedScheduling          pod/local-path-provisioner-988d74bc-9dbr4              0/2 nodes are available: 2 node(s) had untolerated taint {node.kubernetes.io/not-ready: }. preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
+kube-system          2m54s       Warning   FailedScheduling          pod/coredns-7db6d8ff4d-k65vv                           0/2 nodes are available: 2 node(s) had untolerated taint {node.kubernetes.io/not-ready: }. preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
+kube-system          2m54s       Warning   FailedScheduling          pod/coredns-7db6d8ff4d-9jtp9                           0/2 nodes are available: 2 node(s) had untolerated taint {node.kubernetes.io/not-ready: }. preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
+
+========== HOST RESOURCE STATUS ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.9Gi       255Mi        32Mi       1.9Gi       1.8Gi
+Swap:          4.0Gi       335Mi       3.7Gi
+NAME      TYPE SIZE   USED PRIO
+/swapfile file   4G 335.6M   -1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   29G   17G   12G  58% /
+CONTAINER ID   NAME                       CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O       PIDS
+5fe49fcf1b84   secure-lab-control-plane   8.62%     555.6MiB / 3.742GiB   14.50%    613kB / 4.49MB   244MB / 525MB   147
+f4534d2e4353   secure-lab-worker          1.90%     95.91MiB / 3.742GiB   2.50%     1.03MB / 176kB   61.5MB / 90MB   55
+
+========== NODE CONTAINERD IMAGES ==========
+--- secure-lab-control-plane ---
+IMAGE                                           TAG                  IMAGE ID            SIZE
+docker.io/kindest/kindnetd                      v20240202-8f1494ea   4950bb10b3f87       27.8MB
+docker.io/kindest/local-path-helper             v20230510-486859a6   be300acfc8622       3.05MB
+docker.io/kindest/local-path-provisioner        v20240202-8f1494ea   0500518ebaa68       19.4MB
+registry.k8s.io/coredns/coredns                 v1.11.1              cbb01a7bd410d       18.2MB
+registry.k8s.io/etcd                            3.5.12-0             3861cfcd7c04c       57.2MB
+registry.k8s.io/kube-apiserver-amd64            v1.30.0              7f6c51674d5ef       89.4MB
+registry.k8s.io/kube-apiserver                  v1.30.0              7f6c51674d5ef       89.4MB
+registry.k8s.io/kube-controller-manager-amd64   v1.30.0              6abc94235f022       83.5MB
+registry.k8s.io/kube-controller-manager         v1.30.0              6abc94235f022       83.5MB
+registry.k8s.io/kube-proxy-amd64                v1.30.0              c4e12eee82f28       85.9MB
+registry.k8s.io/kube-proxy                      v1.30.0              c4e12eee82f28       85.9MB
+registry.k8s.io/kube-scheduler-amd64            v1.30.0              6c97f001b028e       63MB
+registry.k8s.io/kube-scheduler                  v1.30.0              6c97f001b028e       63MB
+registry.k8s.io/pause                           3.7                  221177c6082a8       311kB
+--- secure-lab-worker ---
+IMAGE                                           TAG                  IMAGE ID            SIZE
+docker.io/kindest/kindnetd                      v20240202-8f1494ea   4950bb10b3f87       27.8MB
+docker.io/kindest/local-path-helper             v20230510-486859a6   be300acfc8622       3.05MB
+docker.io/kindest/local-path-provisioner        v20240202-8f1494ea   0500518ebaa68       19.4MB
+registry.k8s.io/coredns/coredns                 v1.11.1              cbb01a7bd410d       18.2MB
+registry.k8s.io/etcd                            3.5.12-0             3861cfcd7c04c       57.2MB
+registry.k8s.io/kube-apiserver-amd64            v1.30.0              7f6c51674d5ef       89.4MB
+registry.k8s.io/kube-apiserver                  v1.30.0              7f6c51674d5ef       89.4MB
+registry.k8s.io/kube-controller-manager-amd64   v1.30.0              6abc94235f022       83.5MB
+registry.k8s.io/kube-controller-manager         v1.30.0              6abc94235f022       83.5MB
+registry.k8s.io/kube-proxy-amd64                v1.30.0              c4e12eee82f28       85.9MB
+registry.k8s.io/kube-proxy                      v1.30.0              c4e12eee82f28       85.9MB
+registry.k8s.io/kube-scheduler-amd64            v1.30.0              6c97f001b028e       63MB
+registry.k8s.io/kube-scheduler                  v1.30.0              6c97f001b028e       63MB
+registry.k8s.io/pause                           3.7                  221177c6082a8       311kB
+
+========== DIAGNOSTICS COMPLETE ==========

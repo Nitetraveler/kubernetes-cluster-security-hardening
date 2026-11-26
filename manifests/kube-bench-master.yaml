@@ -1,0 +1,53 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kube-bench-master
+  namespace: default
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      hostPID: true
+      nodeName: secure-lab-control-plane
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+      restartPolicy: Never
+      containers:
+        - name: kube-bench
+          image: aquasec/kube-bench:v0.8.0
+          imagePullPolicy: IfNotPresent
+          command:
+            - kube-bench
+            - run
+            - --targets
+            - master
+            - --benchmark
+            - cis-1.8
+          volumeMounts:
+            - name: etcd
+              mountPath: /var/lib/etcd
+              readOnly: true
+            - name: kubelet
+              mountPath: /var/lib/kubelet
+              readOnly: true
+            - name: kubernetes
+              mountPath: /etc/kubernetes
+              readOnly: true
+            - name: systemd
+              mountPath: /etc/systemd
+              readOnly: true
+      volumes:
+        - name: etcd
+          hostPath:
+            path: /var/lib/etcd
+        - name: kubelet
+          hostPath:
+            path: /var/lib/kubelet
+        - name: kubernetes
+          hostPath:
+            path: /etc/kubernetes
+        - name: systemd
+          hostPath:
+            path: /etc/systemd
